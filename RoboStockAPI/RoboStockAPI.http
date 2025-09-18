@@ -1,0 +1,6 @@
+@RoboStockAPI_HostAddress = http://localhost:5108
+
+GET {{RoboStockAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
