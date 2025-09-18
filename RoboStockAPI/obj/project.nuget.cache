@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0FfRvkbgwGA=",
+  "dgSpecHash": "79z6a3hjrPw=",
   "success": true,
-  "projectFilePath": "C:\\Users\\rickt\\source\\repos\\RoboStockAPI\\RoboStockAPI.csproj",
+  "projectFilePath": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\RoboStockAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\rickt\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\rickt\\.nuget\\packages\\microsoft.openapi\\1.6.14\\microsoft.openapi.1.6.14.nupkg.sha512",

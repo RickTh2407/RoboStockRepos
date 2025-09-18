@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\rickt\\source\\repos\\RoboStock\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostock\\dataaccesslayer\\dal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:dataaccesslayer\\dal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostock\\models\\box.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\box.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -91,19 +87,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "DAL.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\DataAccessLayer\\DAL.cs",
-              "RelativeDocumentMoniker": "DataAccessLayer\\DAL.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStock\\DataAccessLayer\\DAL.cs",
-              "RelativeToolTip": "DataAccessLayer\\DAL.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T10:46:04.485Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "Box.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Box.cs",
               "RelativeDocumentMoniker": "Models\\Box.cs",
@@ -116,7 +99,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Paternoster.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Paternoster.cs",
               "RelativeDocumentMoniker": "Models\\Paternoster.cs",
@@ -129,7 +112,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 6,
               "Title": "Reservation.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Reservation.cs",
               "RelativeDocumentMoniker": "Models\\Reservation.cs",
@@ -141,7 +124,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "Administrator.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Administrator.cs",
               "RelativeDocumentMoniker": "Models\\Administrator.cs",
@@ -153,7 +136,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 7,
               "Title": "Report.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Report.cs",
               "RelativeDocumentMoniker": "Models\\Report.cs",
@@ -165,7 +148,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "Component.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Component.cs",
               "RelativeDocumentMoniker": "Models\\Component.cs",
@@ -177,7 +160,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\User.cs",
               "RelativeDocumentMoniker": "Models\\User.cs",
@@ -189,7 +172,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "Order.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\Order.cs",
               "RelativeDocumentMoniker": "Models\\Order.cs",
@@ -202,7 +185,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "AccessLevel.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStock\\Models\\AccessLevel.cs",
               "RelativeDocumentMoniker": "Models\\AccessLevel.cs",

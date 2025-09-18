@@ -453,11 +453,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\rickt\\source\\repos\\RoboStockAPI\\RoboStockAPI.csproj",
+      "projectUniqueName": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\RoboStockAPI.csproj",
       "projectName": "RoboStockAPI",
-      "projectPath": "C:\\Users\\rickt\\source\\repos\\RoboStockAPI\\RoboStockAPI.csproj",
+      "projectPath": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\RoboStockAPI.csproj",
       "packagesPath": "C:\\Users\\rickt\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\rickt\\source\\repos\\RoboStockAPI\\obj\\",
+      "outputPath": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
