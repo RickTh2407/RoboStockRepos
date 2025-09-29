@@ -19,5 +19,6 @@ namespace RoboStock.Models
         public int ComponentId { get; set; }
         [NotMapped]
         public Component Component { get; set; }
+        public string Status { get; set; } = "Aangevraagd";
     }
 }

@@ -22,21 +22,6 @@ namespace RoboStock.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ComponentOrder", b =>
-                {
-                    b.Property<int>("ComponentsId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("OrdersId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ComponentsId", "OrdersId");
-
-                    b.HasIndex("OrdersId");
-
-                    b.ToTable("ComponentOrder");
-                });
-
             modelBuilder.Entity("RoboStock.Models.Box", b =>
                 {
                     b.Property<int>("Id")
@@ -44,6 +29,9 @@ namespace RoboStock.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ComponentId")
+                        .HasColumnType("int");
 
                     b.Property<int>("MaxCapacity")
                         .HasColumnType("int");
@@ -59,9 +47,16 @@ namespace RoboStock.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<int>("ReportId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("ComponentId");
+
                     b.HasIndex("PaternosterId");
+
+                    b.HasIndex("ReportId");
 
                     b.ToTable("Boxes");
 
@@ -69,10 +64,12 @@ namespace RoboStock.Migrations
                         new
                         {
                             Id = 1,
+                            ComponentId = 1,
                             MaxCapacity = 200,
                             MinCapacity = 5,
                             PaternosterId = 1,
-                            Position = "1"
+                            Position = "1",
+                            ReportId = 1
                         });
                 });
 
@@ -97,7 +94,17 @@ namespace RoboStock.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<int>("ReportId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ReportId1")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ReportId");
+
+                    b.HasIndex("ReportId1");
 
                     b.ToTable("Components");
 
@@ -106,24 +113,25 @@ namespace RoboStock.Migrations
                         {
                             Id = 1,
                             Amount = 1,
-                            Category = "Screws",
-                            Name = "Screw A"
+                            Category = "Schroef",
+                            Name = "Schroef A",
+                            ReportId = 1
                         });
                 });
 
-            modelBuilder.Entity("RoboStock.Models.ComponentBox", b =>
+            modelBuilder.Entity("RoboStock.Models.ComponentOrder", b =>
                 {
-                    b.Property<int>("BoxId")
+                    b.Property<int>("OrderId")
                         .HasColumnType("int");
 
                     b.Property<int>("ComponentId")
                         .HasColumnType("int");
 
-                    b.HasKey("BoxId", "ComponentId");
+                    b.HasKey("OrderId", "ComponentId");
 
                     b.HasIndex("ComponentId");
 
-                    b.ToTable("ComponentBox");
+                    b.ToTable("ComponentOrder");
                 });
 
             modelBuilder.Entity("RoboStock.Models.Order", b =>
@@ -133,6 +141,10 @@ namespace RoboStock.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -147,6 +159,7 @@ namespace RoboStock.Migrations
                         new
                         {
                             Id = 1,
+                            Status = "Incompleet",
                             UserId = 1
                         });
                 });
@@ -167,7 +180,17 @@ namespace RoboStock.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<int>("ReportId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ReportId1")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ReportId");
+
+                    b.HasIndex("ReportId1");
 
                     b.ToTable("PaternosterCabinets");
 
@@ -176,7 +199,8 @@ namespace RoboStock.Migrations
                         {
                             Id = 1,
                             Capacity = 100,
-                            Location = "A"
+                            Location = "A",
+                            ReportId = 1
                         });
                 });
 
@@ -187,6 +211,10 @@ namespace RoboStock.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("GeneratedAt")
                         .HasColumnType("datetime2");
@@ -204,8 +232,9 @@ namespace RoboStock.Migrations
                         new
                         {
                             Id = 1,
+                            Category = "Paternoster A",
                             GeneratedAt = new DateTime(2025, 1, 1, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            Type = "All Screws"
+                            Type = "Schroeven"
                         });
                 });
 
@@ -226,6 +255,10 @@ namespace RoboStock.Migrations
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ComponentId");
@@ -240,7 +273,8 @@ namespace RoboStock.Migrations
                             Id = 1,
                             Amount = 1,
                             ComponentId = 1,
-                            OrderId = 1
+                            OrderId = 1,
+                            Status = "Aangevraagd"
                         });
                 });
 
@@ -280,49 +314,65 @@ namespace RoboStock.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ComponentOrder", b =>
-                {
-                    b.HasOne("RoboStock.Models.Component", null)
-                        .WithMany()
-                        .HasForeignKey("ComponentsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("RoboStock.Models.Order", null)
-                        .WithMany()
-                        .HasForeignKey("OrdersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("RoboStock.Models.Box", b =>
                 {
-                    b.HasOne("RoboStock.Models.Paternoster", "Paternoster")
-                        .WithMany()
-                        .HasForeignKey("PaternosterId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Paternoster");
-                });
-
-            modelBuilder.Entity("RoboStock.Models.ComponentBox", b =>
-                {
-                    b.HasOne("RoboStock.Models.Box", "Box")
-                        .WithMany("Components")
-                        .HasForeignKey("BoxId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("RoboStock.Models.Component", "Component")
                         .WithMany("Boxes")
                         .HasForeignKey("ComponentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Box");
+                    b.HasOne("RoboStock.Models.Paternoster", "Paternoster")
+                        .WithMany("Boxes")
+                        .HasForeignKey("PaternosterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RoboStock.Models.Report", "Report")
+                        .WithMany("Boxes")
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Component");
+
+                    b.Navigation("Paternoster");
+
+                    b.Navigation("Report");
+                });
+
+            modelBuilder.Entity("RoboStock.Models.Component", b =>
+                {
+                    b.HasOne("RoboStock.Models.Report", "Report")
+                        .WithMany()
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RoboStock.Models.Report", null)
+                        .WithMany("Components")
+                        .HasForeignKey("ReportId1");
+
+                    b.Navigation("Report");
+                });
+
+            modelBuilder.Entity("RoboStock.Models.ComponentOrder", b =>
+                {
+                    b.HasOne("RoboStock.Models.Component", "Component")
+                        .WithMany("Orders")
+                        .HasForeignKey("ComponentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RoboStock.Models.Order", "Order")
+                        .WithMany("Components")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Component");
+
+                    b.Navigation("Order");
                 });
 
             modelBuilder.Entity("RoboStock.Models.Order", b =>
@@ -334,6 +384,21 @@ namespace RoboStock.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RoboStock.Models.Paternoster", b =>
+                {
+                    b.HasOne("RoboStock.Models.Report", "Report")
+                        .WithMany()
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RoboStock.Models.Report", null)
+                        .WithMany("Cabinets")
+                        .HasForeignKey("ReportId1");
+
+                    b.Navigation("Report");
                 });
 
             modelBuilder.Entity("RoboStock.Models.Reservation", b =>
@@ -355,21 +420,34 @@ namespace RoboStock.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("RoboStock.Models.Box", b =>
-                {
-                    b.Navigation("Components");
-                });
-
             modelBuilder.Entity("RoboStock.Models.Component", b =>
                 {
                     b.Navigation("Boxes");
+
+                    b.Navigation("Orders");
 
                     b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("RoboStock.Models.Order", b =>
                 {
+                    b.Navigation("Components");
+
                     b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("RoboStock.Models.Paternoster", b =>
+                {
+                    b.Navigation("Boxes");
+                });
+
+            modelBuilder.Entity("RoboStock.Models.Report", b =>
+                {
+                    b.Navigation("Boxes");
+
+                    b.Navigation("Cabinets");
+
+                    b.Navigation("Components");
                 });
 #pragma warning restore 612, 618
         }

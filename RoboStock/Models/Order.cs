@@ -9,12 +9,12 @@ namespace RoboStock.Models
         public int Id { get; set; }
 
         [Required]
-        public ICollection<Component>? Components { get; set; } = new List<Component>();
-        public ICollection<Reservation>? Reservations { get; set; } = new List<Reservation>();
-
+        public string Status { get; set; } = "Incompleet";
+        public ICollection<ComponentOrder> Components { get; set; } = new List<ComponentOrder>();
+        public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+        
         [ForeignKey("User")]
         public int UserId { get; set; }
-        [NotMapped]
         public User User { get; set; }
     }
 }

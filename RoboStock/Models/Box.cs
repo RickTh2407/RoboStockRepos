@@ -11,11 +11,17 @@ namespace RoboStock.Models
         public string Position { get; set; }
         public int MaxCapacity { get; set; }
         public int MinCapacity { get; set; }
-        public ICollection<ComponentBox> Components { get; set; } = new List<ComponentBox>();
         
+        [ForeignKey("Component")]
+        public int ComponentId { get; set; }
+        public Component Component { get; set; }
+
         [ForeignKey("Paternoster")]
         public int PaternosterId { get; set; }
-        [NotMapped]
         public Paternoster Paternoster { get; set; }
+
+        [ForeignKey("Report")]
+        public int ReportId { get; set; }
+        public Report Report { get; set; }
     }
 }

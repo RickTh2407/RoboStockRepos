@@ -8,7 +8,12 @@ namespace RoboStock.Models
         public int Id { get; set; }
         [Required]
         public string Type { get; set; }
+        public string Category { get; set; }
         public DateTime GeneratedAt { get; set; }
+
+        public ICollection<Component> Components { get; set; } = new List<Component>();
+        public ICollection<Box> Boxes { get; set; } = new List<Box>();
+        public ICollection<Paternoster> Cabinets { get; set; } = new List<Paternoster>();
 
 
         public void Generate()

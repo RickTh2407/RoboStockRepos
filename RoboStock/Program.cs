@@ -1,3 +1,5 @@
+using RoboStock.Data;
+
 namespace RoboStock
 {
     public class Program
@@ -8,6 +10,7 @@ namespace RoboStock
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<RoboStockDB>();
 
             var app = builder.Build();
 

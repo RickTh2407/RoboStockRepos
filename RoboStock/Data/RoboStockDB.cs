@@ -12,7 +12,7 @@ namespace RoboStock.Data
         public DbSet<Report> Reports { get; set; }
         public DbSet<Reservation> Reservations { get; set; }
         public DbSet<User> Users { get; set; }
-        public DbSet<ComponentBox> ComponentBox { get; set; }
+        public DbSet<ComponentOrder> ComponentOrder { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -28,13 +28,22 @@ namespace RoboStock.Data
                 .HasMaxLength(30);
 
             modelBuilder.Entity<Box>()
-                .HasOne(v => v.Paternoster)
-                .WithMany()
-                .HasForeignKey(v => v.PaternosterId);
+                .HasOne(v => v.Component)
+                .WithMany(c => c.Boxes)
+                .HasForeignKey(v => v.ComponentId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Box>()
-                .HasMany(v => v.Components);
-                
+                .HasOne(v => v.Paternoster)
+                .WithMany(c => c.Boxes)
+                .HasForeignKey(v => v.PaternosterId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Box>()
+                .HasOne(v => v.Report)
+                .WithMany(c => c.Boxes)
+                .HasForeignKey(v => v.ReportId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             //Data seed Box
             Box boxEntity = new Box()
@@ -43,23 +52,25 @@ namespace RoboStock.Data
                 Position = "1",
                 MaxCapacity = 200,
                 MinCapacity = 5,
-                PaternosterId = 1
+                PaternosterId = 1,
+                ComponentId = 1,
+                ReportId = 1
             };
             modelBuilder.Entity<Box>()
                 .HasData(boxEntity);
 
-            //Specify BoxComponent
-            modelBuilder.Entity<ComponentBox>()
-                .HasKey(v => new { v.BoxId, v.ComponentId });
+            //Specify ComponentOrder
+            modelBuilder.Entity<ComponentOrder>()
+                .HasKey(v => new { v.OrderId, v.ComponentId });
 
-            modelBuilder.Entity<ComponentBox>()
-                .HasOne(v => v.Box)
+            modelBuilder.Entity<ComponentOrder>()
+                .HasOne(v => v.Order)
                 .WithMany(c => c.Components)
-                .HasForeignKey(v => v.BoxId);
+                .HasForeignKey(v => v.OrderId);
 
-            modelBuilder.Entity<ComponentBox>()
+            modelBuilder.Entity<ComponentOrder>()
                 .HasOne(v => v.Component)
-                .WithMany(c => c.Boxes)
+                .WithMany(c => c.Orders)
                 .HasForeignKey(v => v.ComponentId);
 
             //Specify Component
@@ -71,13 +82,19 @@ namespace RoboStock.Data
                 .Property(v => v.Category)
                 .HasMaxLength(30);
 
+            modelBuilder.Entity<Component>()
+                .HasOne(v => v.Report)
+                .WithMany()
+                .HasForeignKey(v => v.ReportId);
+
             //Data seed Component
             Component componentEntity = new Component()
             {
                 Id = 1,
-                Name = "Screw A",
-                Category = "Screws",
+                Name = "Schroef A",
+                Category = "Schroef",
                 Amount = 1,
+                ReportId = 1
             };
             modelBuilder.Entity<Component>()
                 .HasData(componentEntity);
@@ -92,7 +109,8 @@ namespace RoboStock.Data
             Order orderEntity = new Order()
             {
                 Id = 1,
-                UserId = 1
+                UserId = 1,
+                Status = "Incompleet"
             };
             modelBuilder.Entity<Order>()
                 .HasData(orderEntity);
@@ -101,13 +119,19 @@ namespace RoboStock.Data
             modelBuilder.Entity<Paternoster>()
                 .Property(v => v.Location)
                 .HasMaxLength(10);
+            
+            modelBuilder.Entity<Paternoster>()
+                .HasOne(v => v.Report)
+                .WithMany()
+                .HasForeignKey(v => v.ReportId);
 
             //Data seed Paternoster
             Paternoster paternosterEntity = new Paternoster()
             {
                 Id = 1,
                 Location = "A",
-                Capacity = 100
+                Capacity = 100,
+                ReportId = 1
             };
             modelBuilder.Entity<Paternoster>()
                 .HasData(paternosterEntity);
@@ -121,7 +145,8 @@ namespace RoboStock.Data
             Report reportEntity = new Report()
             {
                 Id = 1,
-                Type = "All Screws",
+                Type = "Schroeven",
+                Category = "Paternoster A",
                 GeneratedAt = new DateTime(2025, 1, 1, 12, 0, 0)
             };
             modelBuilder.Entity<Report>()
@@ -144,7 +169,8 @@ namespace RoboStock.Data
                 Id = 1,
                 Amount = 1,
                 OrderId = 1,
-                ComponentId = 1
+                ComponentId = 1,
+                Status = "Aangevraagd"
             };
             modelBuilder.Entity<Reservation>()
                 .HasData(reservationEntity);

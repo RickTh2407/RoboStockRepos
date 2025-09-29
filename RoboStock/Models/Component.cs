@@ -12,8 +12,13 @@ namespace RoboStock.Models
         public string Name { get; set; }
         public string Category { get; set; }
         public int Amount { get; set; }
-        public ICollection<Order> Orders { get; set; } = new List<Order>();
+        
+        public ICollection<ComponentOrder> Orders { get; set; } = new List<ComponentOrder>();
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
-        public ICollection<ComponentBox> Boxes { get; set; } = new List<ComponentBox>();
+        public ICollection<Box> Boxes { get; set; } = new List<Box>();
+
+        [ForeignKey("Report")]
+        public int ReportId { get; set; }
+        public Report Report { get; set; }
     }
 }

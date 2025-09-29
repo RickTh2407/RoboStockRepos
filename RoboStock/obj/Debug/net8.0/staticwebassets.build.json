@@ -1,23 +1,11 @@
 {
   "Version": 1,
-  "Hash": "LGURCrJWVWfUVjs4EIHTx2iZaRB1xzDfyY0sIqJD7gg=",
+  "Hash": "u6Vc4o/BxCfvOJzz0MhZ8APSgcRQLM8DfV36M4Uc72o=",
   "Source": "RoboStock",
   "BasePath": "_content/RoboStock",
   "Mode": "Default",
   "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [
-    {
-      "Identity": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\RoboStockAPI.csproj",
-      "Version": 2,
-      "Source": "RoboStockAPI",
-      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
-      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
-      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework",
-      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
-      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
-      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework"
-    }
-  ],
+  "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [
     {
       "Name": "RoboStock\\wwwroot",
