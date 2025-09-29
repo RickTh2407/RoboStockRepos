@@ -2,6 +2,15 @@
 {
     public class Administrator : User
     {
-        public AccessLevel AccessLevel { get; set; }
+        public ICollection<Report> Reports { get; set; } = new List<Report>();
+
+        public void GenerateReport()
+        {
+            if (AccessLevel == AccessLevel.Administrator)
+            {
+                Report report = new Report();
+                report.Generate();
+            }
+        }
     }
 }

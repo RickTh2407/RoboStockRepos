@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "JPPPS2hhykTfI4wEheBNTZ6I7Kkz5R3vdAjK6T6Dt/M=",
+  "Source": "RoboStockAPI",
+  "BasePath": "_content/RoboStockAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
