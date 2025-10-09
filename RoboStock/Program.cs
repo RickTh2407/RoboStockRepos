@@ -12,6 +12,9 @@ namespace RoboStock
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<RoboStockDB>();
 
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddSession();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -22,6 +25,7 @@ namespace RoboStock
                 app.UseHsts();
             }
 
+            app.UseSession();
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
@@ -31,7 +35,7 @@ namespace RoboStock
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Users}/{action=Login}/{id?}");
 
             app.Run();
         }

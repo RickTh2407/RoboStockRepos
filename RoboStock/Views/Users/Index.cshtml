@@ -4,44 +4,81 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+
+<h1>Alle Accounts</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-primary">Maak een nieuw account aan</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                Naam
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Password)
+                Wachtwoord
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.AccessLevel)
+                Account type
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+    @foreach (var item in Model)
+    {
         <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+
             <td>
-                @Html.DisplayFor(modelItem => item.Name)
+                <span class="password-mask" id="pwd-@item.Id">••••••••</span>
+                <span class="password-real d-none" id="real-@item.Id">@item.Password</span>
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-secondary ms-2 toggle-password"
+                        data-id="@item.Id"
+                        title="Toon of verberg wachtwoord">
+                    <i class="bi bi-eye"></i>
+                </button>
             </td>
+
+            <td>@Html.DisplayFor(modelItem => item.AccessLevel)</td>
+
             <td>
-                @Html.DisplayFor(modelItem => item.Password)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.AccessLevel)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function () {
+                const id = this.dataset.id;
+                const mask = document.getElementById(`pwd-${id}`);
+                const real = document.getElementById(`real-${id}`);
+                const icon = this.querySelector('i');
+
+                const showing = !real.classList.contains('d-none');
+
+                if (showing) {
+                    // Hide again
+                    real.classList.add('d-none');
+                    mask.classList.remove('d-none');
+                    icon.classList.remove('bi-eye-slash');
+                    icon.classList.add('bi-eye');
+                } else {
+                    // Reveal
+                    real.classList.remove('d-none');
+                    mask.classList.add('d-none');
+                    icon.classList.remove('bi-eye');
+                    icon.classList.add('bi-eye-slash');
+                }
+            });
+        });
+    </script>
+}

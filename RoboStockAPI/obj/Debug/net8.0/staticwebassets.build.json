@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "059Dh7n9Cf4mw6HB1g77AqEdBtJy3RCgYrwR7l0SVW8=",
+  "Hash": "7YVrygGlmL21yPyvU0YTNX/cgqCT/7ook/HH1SEPCVE=",
   "Source": "RoboStockAPI",
   "BasePath": "_content/RoboStockAPI",
   "Mode": "Default",
@@ -972,6 +972,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\RoboStock.bundle.scp.css"
+    },
+    {
+      "Identity": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\MorphTheme_Bootswatch.css",
+      "SourceId": "RoboStock",
+      "SourceType": "Project",
+      "ContentRoot": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\",
+      "BasePath": "_content/RoboStock",
+      "RelativePath": "css/MorphTheme_Bootswatch#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "cjv4e748cp",
+      "Integrity": "qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\MorphTheme_Bootswatch.css"
     },
     {
       "Identity": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\site.css",
@@ -4877,6 +4898,88 @@
         {
           "Name": "label",
           "Value": "_content/RoboStock/css/bootstrap-utilities.rtl.css"
+        }
+      ]
+    },
+    {
+      "Route": "_content/RoboStock/css/MorphTheme_Bootswatch.cjv4e748cp.css",
+      "AssetFile": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\MorphTheme_Bootswatch.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "254482"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 30 Sep 2025 14:40:46 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "cjv4e748cp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE="
+        },
+        {
+          "Name": "label",
+          "Value": "_content/RoboStock/css/MorphTheme_Bootswatch.css"
+        }
+      ]
+    },
+    {
+      "Route": "_content/RoboStock/css/MorphTheme_Bootswatch.css",
+      "AssetFile": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\MorphTheme_Bootswatch.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "254482"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 30 Sep 2025 14:40:46 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE="
         }
       ]
     },
@@ -10811,7 +10914,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 26 Sep 2025 12:40:03 GMT"
+          "Value": "Tue, 30 Sep 2025 15:53:21 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10848,7 +10951,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 26 Sep 2025 12:40:03 GMT"
+          "Value": "Tue, 30 Sep 2025 15:53:21 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10893,7 +10996,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 29 Sep 2025 21:37:22 GMT"
+          "Value": "Tue, 30 Sep 2025 15:53:23 GMT"
         },
         {
           "Name": "Link",
@@ -10942,7 +11045,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 29 Sep 2025 21:37:22 GMT"
+          "Value": "Tue, 30 Sep 2025 15:53:23 GMT"
         },
         {
           "Name": "Link",

@@ -9,7 +9,7 @@
             if (AccessLevel == AccessLevel.Administrator)
             {
                 Report report = new Report();
-                report.Generate();
+                report.GenerateReport();
             }
         }
     }

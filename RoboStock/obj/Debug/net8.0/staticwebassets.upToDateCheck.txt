@@ -42,6 +42,7 @@ C:\Users\rickt\.nuget\packages\bootstrap\5.3.8\contentFiles\any\any\wwwroot\js\b
 C:\Users\rickt\.nuget\packages\bootstrap\5.3.8\contentFiles\any\any\wwwroot\js\bootstrap.js.map
 C:\Users\rickt\.nuget\packages\bootstrap\5.3.8\contentFiles\any\any\wwwroot\js\bootstrap.min.js
 C:\Users\rickt\.nuget\packages\bootstrap\5.3.8\contentFiles\any\any\wwwroot\js\bootstrap.min.js.map
+wwwroot\css\MorphTheme_Bootswatch.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\js\site.js

@@ -19,6 +19,68 @@ namespace RoboStock.Controllers
             _context = context;
         }
 
+        // GET: /Reports/Dashboard
+        public IActionResult Dashboard()
+        {
+            var report = new Report
+            {
+                Type = "Administrator Dashboard",
+                GeneratedAt = DateTime.Now
+            };
+            return View(report);
+        }
+
+        [HttpGet]
+        public IActionResult GetDashboardData()
+        {
+            var boxes = _context.Boxes
+                .Select(b => new
+                {
+                    id = b.Id,
+                    position = b.Position,
+                    component = b.Component.Name,
+                    quantity = b.Component.Amount,
+                    status = b.Component.Amount <= b.MinCapacity ? "Low" : "OK"
+                })
+                .ToList();
+
+            var paternosters = _context.PaternosterCabinets
+                .Select(p => new
+                {
+                    id = p.Id,
+                    location = p.Location,
+                    totalBoxes = p.Boxes.Count(),
+                    occupied = p.Boxes.Count(b => b.Component != null),
+                    available = p.Boxes.Count(b => b.Component == null)
+                })
+                .ToList();
+
+            var reports = _context.Reports
+                .OrderByDescending(r => r.GeneratedAt)
+                .Take(5)
+                .Select(r => new
+                {
+                    id = r.Id,
+                    type = r.Type,
+                    category = r.Category,
+                    generatedAt = r.GeneratedAt.ToString("yyyy-MM-dd HH:mm")
+                })
+                .ToList();
+
+            var workers = _context.Users
+                .Where(u => u.AccessLevel == AccessLevel.Worker)
+                .Select(u => new
+                {
+                    name = u.Name,
+                    lastAction = "N/A", // placeholder until worker activity
+                    time = "—"
+                })
+                .ToList();
+
+            return Json(new { boxes, paternosters, reports, workers });
+        }
+
+
         // GET: Reports
         public async Task<IActionResult> Index()
         {

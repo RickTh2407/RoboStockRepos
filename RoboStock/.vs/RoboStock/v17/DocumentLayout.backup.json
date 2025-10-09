@@ -3,20 +3,161 @@
   "WorkspaceRootPath": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reservations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reservations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\paternosters\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\paternosters\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\settings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\settings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reports\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reports\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reservations\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reservations\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\boxes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\boxes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\components\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\components\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reports\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reports\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\accesslevel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\accesslevel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\data\\robostockdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:data\\robostockdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\paternosterscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\paternosterscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\paternoster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\paternoster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\component.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\component.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\box.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\box.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\boxes\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\boxes\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\boxescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\boxescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\administrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\administrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reservations\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reservations\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6CCF4FC0-9638-44B8-9974-E277B638ED65}|..\\RoboStockAPI\\RoboStockAPI.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostockapi\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6CCF4FC0-9638-44B8-9974-E277B638ED65}|..\\RoboStockAPI\\RoboStockAPI.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostockapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6CCF4FC0-9638-44B8-9974-E277B638ED65}|..\\RoboStockAPI\\RoboStockAPI.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostockapi\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -27,60 +168,16 @@
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\componentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\controllers\\boxescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:controllers\\boxescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929233236_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250929233236_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\data\\robostockdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:data\\robostockdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\paternoster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\paternoster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929232043_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250929232043_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\box.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\box.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929225925_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250929225925_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929225715_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250929225715_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\administrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\administrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\component.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\component.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\accesslevel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\accesslevel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\componentorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -89,10 +186,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929224959_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -109,13 +202,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929213725_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250929213725_AddRoboStockToDatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6CCF4FC0-9638-44B8-9974-E277B638ED65}|..\\RoboStockAPI\\RoboStockAPI.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostockapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -125,8 +211,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 185,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": -1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{26341fe2-71dd-46fd-bb1b-2e51a92a0d64}"
@@ -138,10 +228,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
             },
             {
               "$type": "Bookmark",
@@ -164,47 +250,298 @@
               "Name": "ST:130:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 185,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ReportsController.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReportsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ReportsController.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReportsController.cs",
-              "RelativeToolTip": "Controllers\\ReportsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:46:32.782Z",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAD8AAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T14:43:15.317Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ReservationsController.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReservationsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ReservationsController.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReservationsController.cs",
-              "RelativeToolTip": "Controllers\\ReservationsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:46:00.791Z",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Paternosters\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Paternosters\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Paternosters\\Index.cshtml",
+              "RelativeToolTip": "Views\\Paternosters\\Index.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T21:40:38.168Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Orders\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Orders\\Index.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T21:41:17.019Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Reports\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF0AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T15:08:13.948Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Index.cshtml",
+              "RelativeToolTip": "Views\\Users\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T21:13:18.183Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reservations\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reservations\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reservations\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Reservations\\Edit.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T11:57:43.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "UsersController.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\UsersController.cs",
               "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\UsersController.cs",
               "RelativeToolTip": "Controllers\\UsersController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAmwF8AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-29T23:45:29.088Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
+              "Title": "Settings.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Settings.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Settings.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Settings.cshtml",
+              "RelativeToolTip": "Views\\Users\\Settings.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T13:21:49.914Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reservations\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reservations\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reservations\\Index.cshtml",
+              "RelativeToolTip": "Views\\Reservations\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T11:36:45.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Login.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Login.cshtml",
+              "RelativeToolTip": "Views\\Users\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T11:53:13.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Boxes\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Boxes\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Boxes\\Index.cshtml",
+              "RelativeToolTip": "Views\\Boxes\\Index.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T11:59:26.773Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Components\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Components\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Components\\Index.cshtml",
+              "RelativeToolTip": "Views\\Components\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T11:59:12.065Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Index.cshtml",
+              "RelativeToolTip": "Views\\Reports\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T11:16:36.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Reports\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T12:39:33.228Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Create.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Create.cshtml",
+              "RelativeToolTip": "Views\\Users\\Create.cshtml",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAkwB4AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T11:37:33.063Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Report.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Report.cs",
+              "RelativeDocumentMoniker": "Models\\Report.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Report.cs",
+              "RelativeToolTip": "Models\\Report.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:15:53.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AccessLevel.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\AccessLevel.cs",
+              "RelativeDocumentMoniker": "Models\\AccessLevel.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\AccessLevel.cs",
+              "RelativeToolTip": "Models\\AccessLevel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:17:02.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ReportsController.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReportsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReportsController.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReportsController.cs",
+              "RelativeToolTip": "Controllers\\ReportsController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwBwAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-29T23:46:32.782Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-06T20:22:55.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Users\\Edit.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAB0AAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T21:13:06.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Reservation.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Reservation.cs",
+              "RelativeDocumentMoniker": "Models\\Reservation.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Reservation.cs",
+              "RelativeToolTip": "Models\\Reservation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:16:14.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RoboStockDB.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Data\\RoboStockDB.cs",
+              "RelativeDocumentMoniker": "Data\\RoboStockDB.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Data\\RoboStockDB.cs",
+              "RelativeToolTip": "Data\\RoboStockDB.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAoAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-29T15:00:29.703Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
               "Title": "PaternostersController.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\PaternostersController.cs",
               "RelativeDocumentMoniker": "Controllers\\PaternostersController.cs",
@@ -212,12 +549,215 @@
               "RelativeToolTip": "Controllers\\PaternostersController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:41:47.946Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T23:41:47.946Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 23,
+              "Title": "Paternoster.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Paternoster.cs",
+              "RelativeDocumentMoniker": "Models\\Paternoster.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Paternoster.cs",
+              "RelativeToolTip": "Models\\Paternoster.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:16:25.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "Models\\Order.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Order.cs",
+              "RelativeToolTip": "Models\\Order.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:14:56.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Box.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Box.cs",
+              "RelativeDocumentMoniker": "Models\\Box.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Box.cs",
+              "RelativeToolTip": "Models\\Box.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAADwvxIAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:16:38.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Component.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Component.cs",
+              "RelativeDocumentMoniker": "Models\\Component.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Component.cs",
+              "RelativeToolTip": "Models\\Component.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:15:40.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reservations\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reservations\\Create.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reservations\\Create.cshtml",
+              "RelativeToolTip": "Views\\Reservations\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T14:00:53.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "BoxesController.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\BoxesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BoxesController.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\BoxesController.cs",
+              "RelativeToolTip": "Controllers\\BoxesController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-29T23:35:32.406Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBsAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-29T18:34:28.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Boxes\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Boxes\\Create.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Boxes\\Create.cshtml",
+              "RelativeToolTip": "Views\\Boxes\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T15:02:20.954Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T14:49:08.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-06T14:49:10.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Administrator.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Administrator.cs",
+              "RelativeDocumentMoniker": "Models\\Administrator.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Administrator.cs",
+              "RelativeToolTip": "Models\\Administrator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T21:16:06.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T14:43:04.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Program.cs",
+              "RelativeDocumentMoniker": "..\\RoboStockAPI\\Program.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Program.cs",
+              "RelativeToolTip": "..\\RoboStockAPI\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-29T18:31:19.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T14:42:59.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "..\\RoboStockAPI\\Controllers\\UsersController.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "..\\RoboStockAPI\\Controllers\\UsersController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T16:00:25.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "..\\RoboStockAPI\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "..\\RoboStockAPI\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T15:54:57.883Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "ReservationsController.cs",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReservationsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReservationsController.cs",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ReservationsController.cs",
+              "RelativeToolTip": "Controllers\\ReservationsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-29T23:46:00.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
               "Title": "OrdersController.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\OrdersController.cs",
               "RelativeDocumentMoniker": "Controllers\\OrdersController.cs",
@@ -225,12 +765,11 @@
               "RelativeToolTip": "Controllers\\OrdersController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:41:20.492Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T23:41:20.492Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 41,
               "Title": "ComponentsController.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\ComponentsController.cs",
               "RelativeDocumentMoniker": "Controllers\\ComponentsController.cs",
@@ -238,194 +777,44 @@
               "RelativeToolTip": "Controllers\\ComponentsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:36:02.371Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T23:36:02.371Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "BoxesController.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\BoxesController.cs",
-              "RelativeDocumentMoniker": "Controllers\\BoxesController.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Controllers\\BoxesController.cs",
-              "RelativeToolTip": "Controllers\\BoxesController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:35:32.406Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "20250929233236_AddRoboStockToDatabase.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929233236_AddRoboStockToDatabase.cs",
-              "RelativeDocumentMoniker": "Migrations\\20250929233236_AddRoboStockToDatabase.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929233236_AddRoboStockToDatabase.cs",
-              "RelativeToolTip": "Migrations\\20250929233236_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:32:36.875Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 42,
               "Title": "20250929232043_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929232043_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929232043_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929232043_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929232043_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T23:20:43.684Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T23:20:43.684Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 43,
               "Title": "20250929225925_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929225925_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929225925_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929225925_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929225925_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAIgAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T22:59:25.803Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T22:59:25.803Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Paternoster.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Paternoster.cs",
-              "RelativeDocumentMoniker": "Models\\Paternoster.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Paternoster.cs",
-              "RelativeToolTip": "Models\\Paternoster.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:16:25.252Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "RoboStockDB.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Data\\RoboStockDB.cs",
-              "RelativeDocumentMoniker": "Data\\RoboStockDB.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Data\\RoboStockDB.cs",
-              "RelativeToolTip": "Data\\RoboStockDB.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAiwC0AAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T15:00:29.703Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 44,
               "Title": "20250929225715_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929225715_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929225715_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929225715_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929225715_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T22:57:16.026Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T22:57:16.026Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Box.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Box.cs",
-              "RelativeDocumentMoniker": "Models\\Box.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Box.cs",
-              "RelativeToolTip": "Models\\Box.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:16:38.97Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Component.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Component.cs",
-              "RelativeDocumentMoniker": "Models\\Component.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Component.cs",
-              "RelativeToolTip": "Models\\Component.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:15:40.782Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Order.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Order.cs",
-              "RelativeDocumentMoniker": "Models\\Order.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Order.cs",
-              "RelativeToolTip": "Models\\Order.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:14:56.034Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Report.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Report.cs",
-              "RelativeDocumentMoniker": "Models\\Report.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Report.cs",
-              "RelativeToolTip": "Models\\Report.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:15:53.064Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\User.cs",
-              "RelativeDocumentMoniker": "Models\\User.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\User.cs",
-              "RelativeToolTip": "Models\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:15:13.054Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Administrator.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Administrator.cs",
-              "RelativeDocumentMoniker": "Models\\Administrator.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Administrator.cs",
-              "RelativeToolTip": "Models\\Administrator.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:16:06.167Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "AccessLevel.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\AccessLevel.cs",
-              "RelativeDocumentMoniker": "Models\\AccessLevel.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\AccessLevel.cs",
-              "RelativeToolTip": "Models\\AccessLevel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:17:02.889Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 45,
               "Title": "ComponentOrder.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\ComponentOrder.cs",
               "RelativeDocumentMoniker": "Models\\ComponentOrder.cs",
@@ -433,12 +822,11 @@
               "RelativeToolTip": "Models\\ComponentOrder.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T21:06:24.481Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T21:06:24.481Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 46,
               "Title": "ErrorViewModel.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
@@ -446,99 +834,51 @@
               "RelativeToolTip": "Models\\ErrorViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-26T12:33:55.683Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-26T12:33:55.683Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Reservation.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Reservation.cs",
-              "RelativeDocumentMoniker": "Models\\Reservation.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Models\\Reservation.cs",
-              "RelativeToolTip": "Models\\Reservation.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAA5AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T21:16:14.418Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 47,
               "Title": "20250929224959_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929224959_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929224959_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929224959_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929224959_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T22:49:59.652Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T22:49:59.652Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 48,
               "Title": "20250929224150_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929224150_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929224150_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929224150_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929224150_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T22:41:50.74Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T22:41:50.74Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 49,
               "Title": "20250929213957_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929213957_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929213957_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929213957_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929213957_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T21:39:57.131Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T21:39:57.131Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 50,
               "Title": "20250929213725_AddRoboStockToDatabase.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929213725_AddRoboStockToDatabase.cs",
               "RelativeDocumentMoniker": "Migrations\\20250929213725_AddRoboStockToDatabase.cs",
               "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Migrations\\20250929213725_AddRoboStockToDatabase.cs",
               "RelativeToolTip": "Migrations\\20250929213725_AddRoboStockToDatabase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T21:37:25.646Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T18:34:28.901Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Program.cs",
-              "RelativeDocumentMoniker": "..\\RoboStockAPI\\Program.cs",
-              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStockAPI\\Program.cs",
-              "RelativeToolTip": "..\\RoboStockAPI\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T18:31:19.084Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-29T21:37:25.646Z"
             }
           ]
         }

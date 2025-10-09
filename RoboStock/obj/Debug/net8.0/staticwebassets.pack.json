@@ -181,6 +181,10 @@
       "PackagePath": "staticwebassets\\RoboStock.iduydntav3.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\MorphTheme_Bootswatch.css",
+      "PackagePath": "staticwebassets\\css\\MorphTheme_Bootswatch.css"
+    },
+    {
       "Id": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },

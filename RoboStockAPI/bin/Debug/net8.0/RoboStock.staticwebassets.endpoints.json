@@ -29,7 +29,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 26 Sep 2025 12:40:03 GMT"
+          "Value": "Tue, 30 Sep 2025 15:53:21 GMT"
         }
       ],
       "EndpointProperties": [
@@ -74,13 +74,95 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 26 Sep 2025 12:40:03 GMT"
+          "Value": "Tue, 30 Sep 2025 15:53:21 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
           "Value": "sha256-RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws="
+        }
+      ]
+    },
+    {
+      "Route": "css/MorphTheme_Bootswatch.cjv4e748cp.css",
+      "AssetFile": "css/MorphTheme_Bootswatch.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "254482"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 30 Sep 2025 14:40:46 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "cjv4e748cp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE="
+        },
+        {
+          "Name": "label",
+          "Value": "css/MorphTheme_Bootswatch.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/MorphTheme_Bootswatch.css",
+      "AssetFile": "css/MorphTheme_Bootswatch.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "254482"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 30 Sep 2025 14:40:46 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-qAJT49vPYacP2IxHFJESNTtDwkeQPwC0esbIdLeSqEE="
         }
       ]
     },

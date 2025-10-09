@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages;
 using RoboStock.Data;
 using RoboStock.Models;
 
@@ -17,6 +18,52 @@ namespace RoboStock.Controllers
         public UsersController(RoboStockDB context)
         {
             _context = context;
+        }
+
+        //GET: Login
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Login(User model)
+        {
+            if (ModelState.IsValid)
+            {
+                var user = await _context.Users
+                    .SingleOrDefaultAsync(u => u.Name == model.Name);
+
+                // Check if the user exists and if the password is correct
+                if (user == null || user.Password != model.Password)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Uw ingevulde login gegevens kloppen niet, probeer het opnieuw."
+                    );
+                    return View(model);
+                }
+
+                HttpContext.Session.SetString("UserName", user.Name);
+                HttpContext.Session.SetString("AccessLevel", user.AccessLevel.ToString());
+
+                if (user.AccessLevel == AccessLevel.Administrator)
+                    return RedirectToAction("Dashboard", "Reports");
+
+                if (user.AccessLevel == AccessLevel.Worker)
+                    return RedirectToAction("Index", "Order");
+            }
+
+            return View(model);
+        }
+
+        // Get: Logout
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login", "Users");
         }
 
         // GET: Users
@@ -43,15 +90,33 @@ namespace RoboStock.Controllers
             return View(user);
         }
 
+        // GET: Users/Settings
+        public IActionResult Settings()
+        {
+            return View();
+        }
+
         // GET: Users/Create
         public IActionResult Create()
         {
+            // Build dropdown list for AccessLevel enum
+            ViewData["AccessLevels"] = Enum.GetValues(typeof(AccessLevel))
+                .Cast<AccessLevel>()
+                .Select(a => new SelectListItem
+                {
+                    Value = a.ToString(),
+                    Text = a.ToString(),
+                    Selected = a == AccessLevel.Worker
+                })
+                .ToList();
+
             return View();
         }
 
         // POST: Users/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Users/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Password,AccessLevel")] User user)
@@ -62,6 +127,17 @@ namespace RoboStock.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewData["AccessLevels"] = Enum.GetValues(typeof(AccessLevel))
+                .Cast<AccessLevel>()
+                .Select(a => new SelectListItem
+                {
+                    Value = a.ToString(),
+                    Text = a.ToString(),
+                    Selected = a == user.AccessLevel
+                })
+                .ToList();
+
             return View(user);
         }
 
@@ -78,6 +154,17 @@ namespace RoboStock.Controllers
             {
                 return NotFound();
             }
+
+            ViewData["AccessLevels"] = Enum.GetValues(typeof(AccessLevel))
+               .Cast<AccessLevel>()
+               .Select(a => new SelectListItem
+               {
+                   Value = a.ToString(),
+                   Text = a.ToString(),
+                   Selected = a == user.AccessLevel
+               })
+               .ToList();
+
             return View(user);
         }
 
@@ -113,6 +200,17 @@ namespace RoboStock.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewData["AccessLevels"] = Enum.GetValues(typeof(AccessLevel))
+            .Cast<AccessLevel>()
+            .Select(a => new SelectListItem
+            {
+                Value = a.ToString(),
+                Text = a.ToString(),
+                Selected = a == user.AccessLevel
+            })
+            .ToList();
+
             return View(user);
         }
 
