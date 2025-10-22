@@ -1,65 +1,210 @@
 ﻿@model IEnumerable<RoboStock.Models.Box>
 
 @{
-    ViewData["Title"] = "Index";
+    var title = ViewBag.CabinetLocation != null
+        ? $"Alle boxen, Kast {ViewBag.CabinetLocation}"
+        : "Alle boxen";
 }
 
-<h1>Index</h1>
+<h1>@title</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <button class="btn btn-primary" id="createBox">Nieuwe Box Instellen</button>
+    <button class="btn btn-primary" id="createComponent">Nieuwe Component Toevoegen</button>
 </p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Position)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MaxCapacity)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MinCapacity)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Component)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Paternoster)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Report)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Position)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.MaxCapacity)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.MinCapacity)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Component.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Paternoster.Location)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Report.Type)
-            </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-search"></a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
-            </td>
-        </tr>
+<p>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Positie</th>
+                <th>Component</th>
+                <th>Hoeveelheid</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="cursor:pointer"
+                onclick="showComponentModal(@item.Component.Id)">
+                <td>@item.Position</td>
+                <td>@item.Component.Category - @item.Component.Type</td>
+                <td>@item.Component.Amount</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</p>
+
+<!-- Modal: create box-->
+<div class="modal fade" id="createBoxModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="createBoxForm" method="post" asp-action="CreateModal">
+                <input name="PaternosterId" value="@ViewBag.PaternosterId" type="hidden" />
+                <div class="modal-header"><h5 class="modal-title">Nieuwe Box</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    @if (ViewBag.Categories != null && ViewBag.Types != null)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Categorie</label>
+                            <select name="Category" class="form-select" required>
+                                @{
+                                    var cats = ViewBag.Categories as List<string> ?? new List<string>();
+                                    foreach (var c in cats)
+                                    {
+                                        <option value="@c">@c</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select name="Type" class="form-select" required>
+                                @{
+                                    var types = ViewBag.Types as List<string> ?? new List<string>();
+                                    foreach (var t in types)
+                                    {
+                                        <option value="@t">@t</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-warning">Geen categorieën of types beschikbaar.</p>
+                    }
+                    <div class="mb-3"><label class="form-label">Hoeveelheid</label><input name="Component.Amount" class="form-control" type="number" min="0" required /></div>
+                    <div class="mb-3"><label class="form-label">Min capaciteit</label><input name="MinCapacity" class="form-control" type="number" min="0" required /></div>
+                    <div class="mb-3"><label class="form-label">Max capaciteit</label><input name="MaxCapacity" class="form-control" type="number" min="1" required /></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button><button type="submit" class="btn btn-success">Toevoegen</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: create component-->
+<div class="modal fade" id="createComponentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="createComponentForm" method="post" asp-action="CreateComponentModal">
+                <div class="modal-header"><h5 class="modal-title">Nieuw Component</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Categorie</label>
+                        <select name="Category" class="form-select" required>
+                            @foreach (var c in ViewBag.Categories)
+                            {
+                                <option value="@c">@c</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <select name="Type" class="form-select" required>
+                            @foreach (var t in ViewBag.Types)
+                            {
+                                <option value="@t">@t</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Hoeveelheid</label><input name="Amount" class="form-control" type="number" min="0" required /></div>
+                    <div class="mb-3"><label class="form-label">Report</label><select name="ReportId" class="form-select" asp-items="@(new SelectList(ViewBag.Reports ?? new List<RoboStock.Models.Report>(), "Id", "Name"))" required></select></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button><button type="submit" class="btn btn-success">Toevoegen</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: box contents = component details -->
+<div class="modal fade" id="componentViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Component details</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="componentContent">Laden...</div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button class="btn btn-primary" id="editBox">Box Aanpassen</button>
+                <button class="btn btn-primary" id="deleteBox">Box Verwijderen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: component edit within box -->
+<div class="modal fade" id="editBoxModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" id="editBoxContent">Laden...</div>
+    </div>
+</div>
+
+<!-- Modal: delete selected box -->
+<div class="modal fade" id="deleteBoxModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h5>Box verwijderen?</h5>
+                <div class="mt-3">
+                    <button id="cancelDelBtn" class="btn btn-secondary me-2">Nee</button>
+                    <button id="confirmDelBtn" class="btn btn-danger">Ja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+
+        let currentBoxId = 0;
+        // Create box
+        document.getElementById('createBox').addEventListener('click', () => new bootstrap.Modal(document.getElementById('createBoxModal')).show());
+
+        // Create component
+        document.getElementById('createComponent').addEventListener('click', () => new bootstrap.Modal(document.getElementById('createComponentModal')).show());
+
+        // Show box contents = component details
+        async function showComponentModal(componentId) {
+            const html = await fetch(`/Components/GetComponentDetails/${componentId}`).then(r => r.text());
+            document.getElementById('componentContent').innerHTML = html;
+            
+            // Storing the box Id on the modal so buttons can read it
+            document.getElementById('componentModal').dataset.boxId =
+                document.querySelector(`tr[data-box-id][onclick*="${componentId}"]`)?.dataset.boxId;
+            new bootstrap.Modal(document.getElementById('componentModal')).show();
+        }
+
+        // Edit box
+        document.getElementById('editBox').onclick = async () => {
+            const boxId = document.getElementById('componentModal').dataset.boxId;
+            const html  = await fetch(`/Boxes/EditModal/${boxId}`).then(r => r.text());
+            document.getElementById('editBoxContent').innerHTML = html;
+            bootstrap.Modal.getInstance(document.getElementById('componentModal')).hide();
+            new bootstrap.Modal(document.getElementById('editBoxModal')).show();
+        };
+        
+        //Delete box
+        document.getElementById('deleteBox').onclick = () => {
+            const boxId = document.getElementById('componentModal').dataset.boxId;
+            bootstrap.Modal.getInstance(document.getElementById('componentModal')).hide();
+            new bootstrap.Modal(document.getElementById('deleteBoxModal')).show();
+        };
+
+        document.getElementById('confirmDelBtn').addEventListener('click', async () => {
+            const boxId = document.getElementById('componentModal').dataset.boxId;
+            await fetch(`/Boxes/Delete/${boxId}`, { method: 'POST' });
+            location.reload();
+        });
+        document.getElementById('cancelDelBtn').addEventListener('click', () =>
+            bootstrap.Modal.getInstance(document.getElementById('deleteBoxModal')).hide());
+    </script>
 }
-    </tbody>
-</table>

@@ -1,47 +1,27 @@
 ﻿@model IEnumerable<RoboStock.Models.Paternoster>
 
-@{
-    ViewData["Title"] = "Index";
-}
-
 <h1>Alle Kasten</h1>
 
+<button class="create btn btn-primary">Nieuwe Kast Instellen</button>
+<button class="delete btn btn-primary">Kast Verwijderen</button>
+<button class="edit btn btn-primary">Kast Aanpassen</button>
 <p>
-    <a asp-action="Create" class="btn btn-primary">Voeg nieuwe Paternoster kast toe</a>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Locatie</th>
+                <th>Capaciteit</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="cursor:pointer"
+                    onclick="window.location.href='@Url.Action("Index", "Boxes", new { paternosterId = item.Id })'">
+                    <td>@item.Location</td>
+                    <td>@item.Capacity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                Kast plaats
-            </th>
-            <th>
-                Capaciteit
-            </th>
-            <th>
-                Type
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Location)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Capacity)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Report.Type)
-            </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-search"></a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>

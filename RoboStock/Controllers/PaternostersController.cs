@@ -22,8 +22,10 @@ namespace RoboStock.Controllers
         // GET: Paternosters
         public async Task<IActionResult> Index()
         {
-            var roboStockDB = _context.PaternosterCabinets.Include(p => p.Report);
-            return View(await roboStockDB.ToListAsync());
+            var cabinets = await _context.PaternosterCabinets
+                .ToListAsync();
+
+                return View(cabinets);
         }
 
         // GET: Paternosters/Details/5
@@ -48,8 +50,30 @@ namespace RoboStock.Controllers
         // GET: Paternosters/Create
         public IActionResult Create()
         {
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type");
+            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name");
             return View();
+        }
+
+        public async Task<string> GenerateNextPaternosterLocationAsync()
+        {
+            var existing = await _context.PaternosterCabinets
+                .Select(p => p.Location)
+                .ToListAsync();
+
+            char nextLetter = 'A';
+
+            if (existing.Any())
+            {
+                var usedLetters = existing
+                    .Where(loc => !string.IsNullOrWhiteSpace(loc))
+                    .Select(loc => loc.ToUpper()[0])
+                    .OrderBy(c => c)
+                    .ToList();
+
+                nextLetter = (char)(usedLetters.Last() + 1);
+            }
+
+            return nextLetter.ToString();
         }
 
         // POST: Paternosters/Create
@@ -61,11 +85,12 @@ namespace RoboStock.Controllers
         {
             if (ModelState.IsValid)
             {
+                paternoster.Location = await GenerateNextPaternosterLocationAsync();
                 _context.Add(paternoster);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", paternoster.ReportId);
+            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name", paternoster.ReportId);
             return View(paternoster);
         }
 
@@ -82,7 +107,7 @@ namespace RoboStock.Controllers
             {
                 return NotFound();
             }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", paternoster.ReportId);
+            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name", paternoster.ReportId);
             return View(paternoster);
         }
 
@@ -118,7 +143,7 @@ namespace RoboStock.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", paternoster.ReportId);
+            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name", paternoster.ReportId);
             return View(paternoster);
         }
 

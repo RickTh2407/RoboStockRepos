@@ -15,6 +15,7 @@ C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\RoboSto
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Azure.Core.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Azure.Identity.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Humanizer.dll
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Razor.Language.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Microsoft.Build.dll
@@ -287,4 +288,3 @@ C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\obj\Debug\net8.0\refint\
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\obj\Debug\net8.0\RoboStockAPI.pdb
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\obj\Debug\net8.0\RoboStockAPI.genruntimeconfig.cache
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\obj\Debug\net8.0\ref\RoboStockAPI.dll
-C:\Users\rickt\source\repos\RoboStockRepos\RoboStockAPI\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll

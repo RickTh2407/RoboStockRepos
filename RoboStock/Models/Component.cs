@@ -9,8 +9,9 @@ namespace RoboStock.Models
         [Key]
         public int Id { get; set; }
         [Required]
-        public string Name { get; set; }
+        public string Type { get; set; }
         public string Category { get; set; }
+        // Amount of what is left in the box
         public int Amount { get; set; }
         
         public ICollection<ComponentOrder> Orders { get; set; } = new List<ComponentOrder>();
@@ -20,5 +21,42 @@ namespace RoboStock.Models
         [ForeignKey("Report")]
         public int ReportId { get; set; }
         public Report Report { get; set; }
+
+        public static List<string> CategoryListed()
+        {
+            List<string> listedCategories = new List<string>();
+            listedCategories.Add("Schroeven");
+            listedCategories.Add("Bouten");
+            listedCategories.Add("Sensoren");
+            listedCategories.Add("Grijpers");
+            listedCategories.Add("Boormachine");
+            listedCategories.Add("Lasbrander");
+            listedCategories.Add("Chipsets");
+            listedCategories.Add("Schakeldraad");
+            listedCategories.Add("Aarddraad");
+            listedCategories.Add("Nuldraad");
+            listedCategories.Add("Fasedraad");
+            return listedCategories;
+        }
+
+        public static List<string> TypeListed()
+        {
+            List<string> listedTypes = new List<string>();
+            listedTypes.Add("A");
+            listedTypes.Add("B");
+            listedTypes.Add("C");
+            listedTypes.Add("D");
+            listedTypes.Add("E");
+            listedTypes.Add("F");
+            listedTypes.Add("G");
+            listedTypes.Add("H");
+            listedTypes.Add("I");
+            listedTypes.Add("J");
+            listedTypes.Add("K");
+            listedTypes.Add("L");
+            listedTypes.Add("M");
+            listedTypes.Add("N");
+            return listedTypes;
+        }
     }
 }

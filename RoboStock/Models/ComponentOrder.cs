@@ -5,7 +5,7 @@ namespace RoboStock.Models
 {
     public class ComponentOrder
     {
-        //joined because of many to many relation
+        // Joined because of many to many relation
         [ForeignKey("Component")]
         public int ComponentId { get; set; }
         public Component Component { get; set; }
@@ -13,5 +13,9 @@ namespace RoboStock.Models
         [ForeignKey("Order")]
         public int OrderId { get; set; }
         public Order Order { get; set; }
+
+        // Quantity of what is ordered.
+        public int Quantity { get; set; }
+        public int? ToReserve { get; set; }
     }
 }

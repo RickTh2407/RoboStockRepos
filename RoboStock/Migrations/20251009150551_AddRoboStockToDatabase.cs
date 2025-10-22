@@ -17,8 +17,7 @@ namespace RoboStock.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Type = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
-                    Category = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     GeneratedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -47,7 +46,7 @@ namespace RoboStock.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
+                    Type = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     Category = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     Amount = table.Column<int>(type: "int", nullable: false),
                     ReportId = table.Column<int>(type: "int", nullable: false),
@@ -157,7 +156,8 @@ namespace RoboStock.Migrations
                 columns: table => new
                 {
                     ComponentId = table.Column<int>(type: "int", nullable: false),
-                    OrderId = table.Column<int>(type: "int", nullable: false)
+                    OrderId = table.Column<int>(type: "int", nullable: false),
+                    Quantity = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -206,8 +206,8 @@ namespace RoboStock.Migrations
 
             migrationBuilder.InsertData(
                 table: "Reports",
-                columns: new[] { "Id", "Category", "GeneratedAt", "Type" },
-                values: new object[] { 1, "Paternoster A", new DateTime(2025, 1, 1, 12, 0, 0, 0, DateTimeKind.Unspecified), "Schroeven" });
+                columns: new[] { "Id", "GeneratedAt", "Name" },
+                values: new object[] { 1, new DateTime(2025, 1, 1, 12, 0, 0, 0, DateTimeKind.Unspecified), "Paternoster A, Schroeven" });
 
             migrationBuilder.InsertData(
                 table: "Users",
@@ -216,13 +216,13 @@ namespace RoboStock.Migrations
 
             migrationBuilder.InsertData(
                 table: "Components",
-                columns: new[] { "Id", "Amount", "Category", "Name", "ReportId", "ReportId1" },
-                values: new object[] { 1, 1, "Schroef", "Schroef A", 1, null });
+                columns: new[] { "Id", "Amount", "Category", "ReportId", "ReportId1", "Type" },
+                values: new object[] { 1, 1, "Schroeven", 1, null, "A" });
 
             migrationBuilder.InsertData(
                 table: "Orders",
                 columns: new[] { "Id", "Status", "UserId" },
-                values: new object[] { 1, "Incompleet", 1 });
+                values: new object[] { 1, "In behandeling", 1 });
 
             migrationBuilder.InsertData(
                 table: "PaternosterCabinets",
@@ -233,6 +233,11 @@ namespace RoboStock.Migrations
                 table: "Boxes",
                 columns: new[] { "Id", "ComponentId", "MaxCapacity", "MinCapacity", "PaternosterId", "Position", "ReportId" },
                 values: new object[] { 1, 1, 200, 5, 1, "1", 1 });
+
+            migrationBuilder.InsertData(
+                table: "ComponentOrder",
+                columns: new[] { "ComponentId", "OrderId", "Quantity" },
+                values: new object[] { 1, 1, 1 });
 
             migrationBuilder.InsertData(
                 table: "Reservations",

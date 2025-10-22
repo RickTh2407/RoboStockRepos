@@ -1,0 +1,20 @@
+﻿@model RoboStock.Models.Component
+
+<div class="table-responsive">
+    <table class="table table-borderless">
+        <thead>
+            <tr>
+                <th>Categorie</th>
+                <th>Type</th>
+                <th>Hoeveelheid in box</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Category</td>
+                <td>@Model.Type</td>
+                <td>@Model.Amount</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,209 @@
+﻿@model IEnumerable<RoboStock.Models.Order>
+
+@{
+    ViewData["Title"] = "OrdersWorker";
+}
+
+<h1>Productieorders</h1>
+
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Ordernummer</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr class="order-row" data-order-id="@order.Id">
+                <td>@order.Id</td>
+                <td>@order.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal order list -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderDetailsLabel">Productieorder</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <div class="modal-body">
+                <div id="order-details-content" class="px-3 py-2">
+                    <p>Laden...</p>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button id="reserveerBtn" class="btn btn-outline-secondary">Reserveren</button>
+                <button id="afrondenBtn" class="btn btn-success">Afronden</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow">
+            <div class="modal-body text-center">
+                <h5>Weet je het zeker dat alles is verzameld?</h5>
+                <div class="mt-3">
+                    <button id="cancelBtn" class="btn btn-secondary me-2">Nee</button>
+                    <button id="confirmBtn" class="btn btn-success">Ja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reservation modal-->
+<div class="modal fade" id="reservationModal" tabindex="-1" aria-labelledby="reservationLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-titel" id="reservationLabel">Reserveren</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <div class="modal-body">
+                <div id="reservation-form" class="px-3 py-2">
+                    <p>Selecteer welke van deze componenten reserveerd moeten worden van de huidige productieorder.</p>
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Nodig</th>
+                                <th>Te Reserveren</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservation-table-body">
+                            
+                        </tbody>    
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button id="reserverenAfrondenBtn" class="btn btn-success">Reservering afronden</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reservation confirmation modal -->
+<div class="modal fade" id="confirmReservationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow">
+            <div class="modal-body text-center">
+                <h5>Weet je het zeker dat alles is geselecteerd?</h5>
+                <h6>Als je op "Ja" drukt, zal de huidige order op "In afwachting van reservatie" worden gezet.</h6>
+                <div class="mt-3">
+                    <button id="cancelBtn" class="btn btn-secondary me-2">Nee</button>
+                    <button id="confirmBtn" class="btn btn-success">Ja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentOrderId = null;
+
+        // Handle row clicks (open order details)
+        document.querySelectorAll('.order-row').forEach(row => {
+            row.addEventListener('click', async () => {
+                currentOrderId = row.getAttribute('data-order-id');
+                const response = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`);
+                const html = await response.text();
+                document.getElementById('order-details-content').innerHTML = html;
+
+                document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId}`;
+                new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
+            });
+        });
+
+        // Open reservation modal
+        document.getElementById('reserveerBtn').addEventListener('click', async () => {
+            if (!currentOrderId) return console.warn("No order selected");
+
+            const tbody = document.querySelector('#reservation-table-body');
+            tbody.innerHTML = '<tr><td colspan="3">Laden...</td></tr>';
+
+            tbody.innerHTML = await fetch(`/Orders/GetReservationRows/${currentOrderId}`).then(r => r.text());
+
+            new bootstrap.Modal(document.getElementById('reservationModal')).show();
+        });
+
+        // Quantity plus/minus handling
+        document.addEventListener('click', e => {
+            const btn = e.target;
+            if (!btn.classList.contains('plus') &&
+                !btn.classList.contains('minus')) return;
+
+            const row  = btn.closest('tr');
+            const span = row?.querySelector('.qty-value');
+            if (!span) return;
+
+            let qty = parseInt(span.textContent);
+            const max = parseInt(row.querySelector('.needed')?.textContent || '0');
+
+            if (btn.classList.contains('plus')  && qty < max) span.textContent = qty + 1;
+            if (btn.classList.contains('minus') && qty > 0)   span.textContent = qty - 1;
+        });
+
+        // Handle reservation finish
+        document.getElementById('reserverenAfrondenBtn').addEventListener('click', () => {
+            const payload = Array.from(document.querySelectorAll('#reservation-table-body tr'))
+                .map(tr => ({
+                    orderId: currentOrderId,
+                    componentId: tr.dataset.cid,
+                    toReserve: parseInt(tr.querySelector('.qty-value').textContent)
+                }))
+                .filter(x => x.toReserve > 0);
+            console.log('payload', payload);
+            if (!payload.length) return;
+
+            window.reservationPayload = payload;
+            new bootstrap.Modal(document.getElementById('confirmReservationModal')).show();
+        });
+
+        // Confirm reservation modal
+        document.addEventListener('click', e => {
+            if (e.target.id === 'confirmBtn') {
+                if (!window.reservationPayload?.length) return;
+
+                fetch(`/Orders/MarkAsWaiting/${currentOrderId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(window.reservationPayload)
+                }).then(() => location.reload());
+            }
+
+            if (e.target.id === 'cancelBtn') {
+                bootstrap.Modal.getInstance(document.getElementById('confirmReservationModal'))?.hide();
+            }
+        });
+
+        // Finish order
+        document.getElementById('afrondenBtn').addEventListener('click', () => {
+            const confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            confirmModal.show();
+        });
+
+        document.getElementById('confirmModal').addEventListener('click', async (e) => {
+            if (e.target.id === 'confirmBtn' && currentOrderId) {
+                await fetch(`/Orders/MarkAsCompleted/${currentOrderId}`, { method: 'POST' });
+                bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
+                bootstrap.Modal.getInstance(document.getElementById('orderDetailsModal')).hide();
+                location.reload();
+            }
+            if (e.target.id === 'cancelBtn') {
+                bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
+            }
+        });
+    </script>
+}
+

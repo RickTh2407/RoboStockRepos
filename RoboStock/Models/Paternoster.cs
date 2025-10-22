@@ -15,5 +15,6 @@ namespace RoboStock.Models
         [ForeignKey("Report")]
         public int ReportId { get; set; }
         public Report Report { get; set; }
+
     }
 }

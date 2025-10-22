@@ -1,53 +1,98 @@
-﻿@model IEnumerable<RoboStock.Models.Reservation>
+﻿@model IEnumerable<dynamic>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Alle Reservaties";
 }
 
 <h1>Alle Reservaties</h1>
 
-<p>
-    <a asp-action="Create" class="btn btn-primary">Reservatie maken</a>
-</p>
-<table class="table">
-    <thead>
+<table class="table table-hover align-middle">
+    <thead class="table-light">
         <tr>
-            <th>
-                Aantal
-            </th>
-            <th>
-                Productieorder
-            </th>
-            <th>
-                Component
-            </th>
-            <th>
-                Status
-            </th>
+            <th>Reservatie nr</th>
+            <th>Order nr</th>
+            <th>Status</th>
+            <th>Totaal</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Amount)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Order.Status)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Component.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-search"></a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
-            </td>
-        </tr>
-}
+        @foreach (var x in Model)
+        {
+            var r = x.Reservation;
+            <tr>
+                <td>@r.Id</td>
+                <td>@r.OrderId</td>
+                <td>@r.Status</td>
+                <td>@x.Total</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-info"
+                            onclick="showDetails(@r.Id)">
+                        Details
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary"
+                            onclick="markOrdered(@r.Id)">
+                        Besteld
+                    </button>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
+
+<!-- Details modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Reservatie details</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="details-content">Laden...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm “Besteld” -->
+<div class="modal fade" id="confirmOrderedModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h5>Status op <strong>Besteld</strong> zetten?</h5>
+                <div class="mt-3">
+                    <button id="cancelOrdBtn" class="btn btn-secondary me-2">Nee</button>
+                    <button id="confirmOrdBtn" class="btn btn-success">Ja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentId = null;
+
+        async function showDetails(id) {
+            currentId = id;
+            const html = await fetch(`/Reservations/GetReservationDetails/${id}`).then(r => r.text());
+            document.getElementById('details-content').innerHTML = html;
+            new bootstrap.Modal(document.getElementById('detailModal')).show();
+        }
+
+        function markOrdered(id) {
+            currentId = id;
+            new bootstrap.Modal(document.getElementById('confirmOrderedModal')).show();
+        }
+
+        document.getElementById('confirmOrdBtn').addEventListener('click', async () => {
+            await fetch(`/Reservations/MarkAsOrdered/${currentId}`, { method: 'POST' });
+            location.reload();
+        });
+
+        document.getElementById('cancelOrdBtn').addEventListener('click', () => {
+            bootstrap.Modal.getInstance(document.getElementById('confirmOrderedModal')).hide();
+        });
+    </script>
+}

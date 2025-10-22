@@ -24,7 +24,7 @@ namespace RoboStock.Controllers
         {
             var report = new Report
             {
-                Type = "Administrator Dashboard",
+                Name = "Administrator Dashboard",
                 GeneratedAt = DateTime.Now
             };
             return View(report);
@@ -38,7 +38,7 @@ namespace RoboStock.Controllers
                 {
                     id = b.Id,
                     position = b.Position,
-                    component = b.Component.Name,
+                    component = b.Component.Type,
                     quantity = b.Component.Amount,
                     status = b.Component.Amount <= b.MinCapacity ? "Low" : "OK"
                 })
@@ -61,8 +61,7 @@ namespace RoboStock.Controllers
                 .Select(r => new
                 {
                     id = r.Id,
-                    type = r.Type,
-                    category = r.Category,
+                    type = r.Name,
                     generatedAt = r.GeneratedAt.ToString("yyyy-MM-dd HH:mm")
                 })
                 .ToList();

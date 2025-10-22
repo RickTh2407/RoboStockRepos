@@ -89,16 +89,16 @@ namespace RoboStock.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
-
                     b.Property<int>("ReportId")
                         .HasColumnType("int");
 
                     b.Property<int?>("ReportId1")
                         .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.HasKey("Id");
 
@@ -113,9 +113,9 @@ namespace RoboStock.Migrations
                         {
                             Id = 1,
                             Amount = 1,
-                            Category = "Schroef",
-                            Name = "Schroef A",
-                            ReportId = 1
+                            Category = "Schroeven",
+                            ReportId = 1,
+                            Type = "A"
                         });
                 });
 
@@ -127,11 +127,25 @@ namespace RoboStock.Migrations
                     b.Property<int>("ComponentId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ToReserve")
+                        .HasColumnType("int");
+
                     b.HasKey("OrderId", "ComponentId");
 
                     b.HasIndex("ComponentId");
 
                     b.ToTable("ComponentOrder");
+
+                    b.HasData(
+                        new
+                        {
+                            OrderId = 1,
+                            ComponentId = 1,
+                            Quantity = 1
+                        });
                 });
 
             modelBuilder.Entity("RoboStock.Models.Order", b =>
@@ -159,7 +173,7 @@ namespace RoboStock.Migrations
                         new
                         {
                             Id = 1,
-                            Status = "Incompleet",
+                            Status = "In behandeling",
                             UserId = 1
                         });
                 });
@@ -212,14 +226,10 @@ namespace RoboStock.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("GeneratedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Type")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
@@ -232,9 +242,8 @@ namespace RoboStock.Migrations
                         new
                         {
                             Id = 1,
-                            Category = "Paternoster A",
                             GeneratedAt = new DateTime(2025, 1, 1, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            Type = "Schroeven"
+                            Name = "Paternoster A, Schroeven"
                         });
                 });
 

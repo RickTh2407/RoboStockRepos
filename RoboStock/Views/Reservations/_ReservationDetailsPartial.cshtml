@@ -1,0 +1,25 @@
+﻿@model IEnumerable<dynamic>
+
+<div class="table-responsive">
+    <table class="table table-borderless">
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Locatie</th>
+                <th>Positie</th>
+                <th>Gereserveerd</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.ComponentInfo</td>
+                    <td>@r.Location</td>
+                    <td>@r.Position</td>
+                    <td>@r.Reserved</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

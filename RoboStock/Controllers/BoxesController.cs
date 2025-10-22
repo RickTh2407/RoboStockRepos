@@ -20,10 +20,35 @@ namespace RoboStock.Controllers
         }
 
         // GET: Boxes
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? paternosterId)
         {
-            var roboStockDB = _context.Boxes.Include(b => b.Component).Include(b => b.Paternoster).Include(b => b.Report);
-            return View(await roboStockDB.ToListAsync());
+            var query = _context.Boxes
+        .Include(b => b.Component)
+        .Include(b => b.Paternoster)
+        .AsQueryable();
+
+            if (paternosterId.HasValue)
+                query = query.Where(b => b.PaternosterId == paternosterId);
+
+            var boxes = await query.ToListAsync();
+
+            ViewBag.PaternosterId = paternosterId;
+            ViewBag.CabinetLocation = paternosterId.HasValue
+                ? await _context.PaternosterCabinets
+                      .Where(p => p.Id == paternosterId)
+                      .Select(p => p.Location)
+                      .FirstOrDefaultAsync()
+                : null;
+            ViewBag.MaxPosition = paternosterId.HasValue
+                ? await _context.PaternosterCabinets
+                      .Where(p => p.Id == paternosterId)
+                      .Select(p => p.Capacity)
+                      .FirstOrDefaultAsync()
+                : 0;
+            ViewBag.Categories = Component.CategoryListed() ?? new List<string>();
+            ViewBag.Types = Component.TypeListed() ?? new List<string>();
+
+            return View(boxes);
         }
 
         // GET: Boxes/Details/5
@@ -74,6 +99,34 @@ namespace RoboStock.Controllers
             ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", box.ReportId);
             return View(box);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateModal(Box box, [Bind(Prefix = "Component")] Component comp)
+        {
+            // find or create component
+            var dbComp = await _context.Components
+                .FirstOrDefaultAsync(c => c.Category == comp.Category && c.Type == comp.Type);
+
+            if (dbComp == null)
+            {
+                dbComp = new Component { Category = comp.Category, Type = comp.Type, Amount = comp.Amount, ReportId = comp.ReportId };
+                _context.Components.Add(dbComp);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                dbComp.Amount = comp.Amount;
+                _context.Components.Update(dbComp);
+            }
+
+            box.ComponentId = dbComp.Id;
+            _context.Boxes.Add(box);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index), new { paternosterId = box.PaternosterId });
+        }
+
 
         // GET: Boxes/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -154,18 +207,13 @@ namespace RoboStock.Controllers
         }
 
         // POST: Boxes/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id)
         {
             var box = await _context.Boxes.FindAsync(id);
-            if (box != null)
-            {
-                _context.Boxes.Remove(box);
-            }
-
+            if (box != null) _context.Boxes.Remove(box);
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return Ok();
         }
 
         private bool BoxExists(int id)

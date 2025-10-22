@@ -7,8 +7,7 @@ namespace RoboStock.Models
         [Key]
         public int Id { get; set; }
         [Required]
-        public string Type { get; set; }
-        public string Category { get; set; }
+        public string Name { get; set; }
         public DateTime GeneratedAt { get; set; }
 
         Administrator Administrator { get; set; }
@@ -17,14 +16,20 @@ namespace RoboStock.Models
         public ICollection<Box> Boxes { get; set; } = new List<Box>();
         public ICollection<Paternoster> Cabinets { get; set; } = new List<Paternoster>();
 
-        public void UpdateDashboard()
+        public static List<string> TypeListed()
         {
-
+            List<string> listedTypes = new List<string>();
+            listedTypes.Add("Alles");
+            listedTypes.Add("");
+            return listedTypes;
         }
-
-        public void GenerateReport()
+        
+        public static List<string> CategoryListed()
         {
-
+            List<string> listedCategories = new List<string>();
+            listedCategories.Add("Alles");
+            listedCategories.Add("");
+            return listedCategories;
         }
     }
 }

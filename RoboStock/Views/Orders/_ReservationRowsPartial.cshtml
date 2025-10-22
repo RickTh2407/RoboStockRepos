@@ -1,0 +1,14 @@
+﻿@model List<dynamic>
+
+@foreach (var r in Model)
+{
+    <tr data-cid="@r.ComponentId">
+        <td>@r.Component</td>
+        <td class="needed">@r.Needed</td>
+        <td>
+            <button class="btn btn-sm btn-outline-secondary minus">-</button>
+            <span class="qty-value">0</span>
+            <button class="btn btn-sm btn-outline-secondary plus">+</button>
+        </td>
+    </tr>
+}

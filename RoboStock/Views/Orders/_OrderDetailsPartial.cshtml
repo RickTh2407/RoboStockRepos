@@ -1,0 +1,27 @@
+﻿@model RoboStock.Models.Order
+
+<div class="table-responsive">
+    <table class="table table-borderless">
+        <thead>
+            <tr>
+                <th>Hoeveelheid</th>
+                <th>Component</th>
+                <th>Relevante Box</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Components)
+            {
+                var component = item.Component;
+                var box = component.Boxes.FirstOrDefault();
+                var paternoster = box?.Paternoster;
+
+                <tr>
+                    <td>@item.Quantity</td>
+                    <td>@($"{component.Category} - {component.Type}")</td>
+                    <td>@($"{paternoster?.Location ?? "?"} - {box?.Position ?? "?"}")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -22,8 +22,16 @@ namespace RoboStock.Controllers
         // GET: Reservations
         public async Task<IActionResult> Index()
         {
-            var roboStockDB = _context.Reservations.Include(r => r.Component).Include(r => r.Order);
-            return View(await roboStockDB.ToListAsync());
+            var list = await _context.Reservations
+                .Include(r => r.Order)
+                .Select(r => new
+                {
+                    Reservation = r,
+                    Total = r.Amount
+                })
+                .ToListAsync();
+
+            return View(list);
         }
 
         // GET: Reservations/Details/5
@@ -44,6 +52,36 @@ namespace RoboStock.Controllers
             }
 
             return View(reservation);
+        }
+
+        // GET: Reservations/ReservationDetails
+        public async Task<IActionResult> GetReservationDetails(int id)
+        {
+            var rows = await _context.Reservations
+                .Where(r => r.Id == id)
+                .Include(r => r.Component)
+                .ThenInclude(c => c.Boxes)
+                .ThenInclude(b => b.Paternoster)
+                .Select(r => new
+                {
+                     ComponentInfo = r.Component.Category + " - " + r.Component.Type,
+                     Place = r.Component.Boxes.FirstOrDefault().Paternoster.Location + r.Component.Boxes.FirstOrDefault().Position,
+                     Reserved = r.Amount
+                })
+                .ToListAsync();
+
+            return PartialView("_ReservationDetailsPartial", rows);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> MarkAsOrdered(int id)
+        {
+            var r = await _context.Reservations.FindAsync(id);
+            if (r == null) return NotFound();
+
+            r.Status = Reservation.StatusList()[1];
+            await _context.SaveChangesAsync();
+            return Ok();
         }
 
         // GET: Reservations/Create

@@ -73,9 +73,19 @@ namespace RoboStock.Data
                 .WithMany(c => c.Orders)
                 .HasForeignKey(v => v.ComponentId);
 
+            //Data seed ComponentOrder
+            ComponentOrder componentOrderEntity = new ComponentOrder()
+            {
+                ComponentId = 1,
+                OrderId = 1,
+                Quantity = 1
+            };
+            modelBuilder.Entity<ComponentOrder>()
+                .HasData(componentOrderEntity);
+
             //Specify Component
             modelBuilder.Entity<Component>()
-                .Property(v => v.Name)
+                .Property(v => v.Type)
                 .HasMaxLength(30);
 
             modelBuilder.Entity<Component>()
@@ -91,8 +101,8 @@ namespace RoboStock.Data
             Component componentEntity = new Component()
             {
                 Id = 1,
-                Name = "Schroef A",
-                Category = "Schroef",
+                Type = "A",
+                Category = "Schroeven",
                 Amount = 1,
                 ReportId = 1
             };
@@ -110,7 +120,7 @@ namespace RoboStock.Data
             {
                 Id = 1,
                 UserId = 1,
-                Status = "Incompleet"
+                Status = "In behandeling"
             };
             modelBuilder.Entity<Order>()
                 .HasData(orderEntity);
@@ -138,15 +148,14 @@ namespace RoboStock.Data
 
             //Specify Report
             modelBuilder.Entity<Report>()
-                .Property(v => v.Type)
+                .Property(v => v.Name)
                 .HasMaxLength(30);
 
             //Data seed Report
             Report reportEntity = new Report()
             {
                 Id = 1,
-                Type = "Schroeven",
-                Category = "Paternoster A",
+                Name = "Paternoster A, Schroeven",
                 GeneratedAt = new DateTime(2025, 1, 1, 12, 0, 0)
             };
             modelBuilder.Entity<Report>()

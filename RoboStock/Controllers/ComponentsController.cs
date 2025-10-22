@@ -23,7 +23,21 @@ namespace RoboStock.Controllers
         public async Task<IActionResult> Index()
         {
             var roboStockDB = _context.Components.Include(c => c.Report);
+            ViewBag.Categories = Component.CategoryListed();
+            ViewBag.Types = Component.TypeListed();
             return View(await roboStockDB.ToListAsync());
+        }
+
+        // GET: Components/
+        public async Task<IActionResult> GetComponentDetails(int id)
+        {
+            var component = await _context.Components
+                .Include(c => c.Report)
+                .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (component == null) return NotFound();
+
+            return PartialView("_ComponentDetailsPartial", component);
         }
 
         // GET: Components/Details/5
@@ -68,6 +82,18 @@ namespace RoboStock.Controllers
             ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", component.ReportId);
             return View(component);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateComponentModal(Component model)
+        {
+            _context.Components.Add(model);
+            ViewBag.Categories = Component.CategoryListed();
+            ViewBag.Types = Component.TypeListed();
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
 
         // GET: Components/Edit/5
         public async Task<IActionResult> Edit(int? id)

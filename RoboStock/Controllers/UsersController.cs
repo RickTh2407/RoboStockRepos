@@ -51,7 +51,7 @@ namespace RoboStock.Controllers
                     return RedirectToAction("Dashboard", "Reports");
 
                 if (user.AccessLevel == AccessLevel.Worker)
-                    return RedirectToAction("Index", "Order");
+                    return RedirectToAction("OrdersWorker", "Orders");
             }
 
             return View(model);
