@@ -1,0 +1,31 @@
+﻿@model RoboStock.Models.Order
+@{
+    var cats = ViewBag.Categories as List<string> ?? new();
+    var users = ViewBag.Users as SelectList;
+}
+
+<form id="editOrderForm" method="post" asp-action="EditSave">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Toegewezen aan</label>
+        <select name="UserId" class="form-select" required>
+            @foreach (var user in users!)
+            {
+                <option value="@user.Value" selected="@(user.Value == Model.UserId.ToString())">@user.Text</option>
+            }
+        </select>
+    </div>
+
+    <hr />
+
+    <h5 class="fw-bold mb-3">Componenten</h5>
+    <div id="componentsContainer"></div>
+
+    <button type="button" id="addComponentBtn" class="btn btn-outline-primary">+ Voeg component toe</button>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Opslaan</button>
+    </div>
+</form>

@@ -7,34 +7,201 @@
 <h1>Alle Productieorders</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-primary">Voeg order toe</a>
+    <a asp-action="Create" class="btn btn-primary">Nieuwe Order Aanmaken</a>
 </p>
-<table class="table">
-    <thead>
+
+<table class="table table-hover align-middle">
+    <thead class="table-light">
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th>
-                Gekoppeld aan
-            </th>
-            <th></th>
+            <th>Ordernummer</th>
+            <th>Status</th>
+            <th>Gekoppeld aan</th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.User.Name)
-            </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
-            </td>
-        </tr>
-}
+        @foreach (var order in Model)
+        {
+            <tr class="order-row" data-order-id="@order.Id" style="cursor:pointer;">
+                <td>@order.Id</td>
+                <td>@order.Status</td>
+                <td>@order.User?.Name</td>
+            </tr>
+        }
     </tbody>
 </table>
+
+<!-- Order details modal -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderDetailsLabel">Order details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="order-details-content">Laden...</div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button id="EditOrder" class="btn btn-outline-secondary">Aanpassen</button>
+                <button id="DeleteOrder" class="btn btn-outline-danger">Verwijderen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Order aanpassen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="edit-order-content">Laden...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation -->
+<div class="modal fade" id="deleteOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-3">
+            <h5>Weet je zeker dat je dit order wilt verwijderen?</h5>
+            <div class="mt-3">
+                <button id="cancelDelete" class="btn btn-secondary me-2">Annuleren</button>
+                <button id="confirmDelete" class="btn btn-danger">Verwijderen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentOrderId = 0;
+
+        // Details modal
+        document.querySelectorAll('.order-row').forEach(row => {
+            row.addEventListener('click', async () => {
+                currentOrderId = row.dataset.orderId;
+                const html = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`).then(r => r.text());
+                document.getElementById('order-details-content').innerHTML = html;
+                new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
+            });
+        });
+
+        // Edit modal
+        document.getElementById('EditOrder').addEventListener('click', async () => {
+            const html = await fetch(`/Orders/EditModal/${currentOrderId}`).then(r => r.text());
+            document.getElementById('edit-order-content').innerHTML = html;
+
+            bootstrap.Modal.getInstance(document.getElementById('orderDetailsModal')).hide();
+            new bootstrap.Modal(document.getElementById('editOrderModal')).show();
+        });
+
+        // Delete modal
+        document.getElementById('DeleteOrder').addEventListener('click', () => {
+            new bootstrap.Modal(document.getElementById('deleteOrderModal')).show();
+        });
+
+        document.getElementById('cancelDelete').onclick = () =>
+            bootstrap.Modal.getInstance(document.getElementById('deleteOrderModal')).hide();
+
+        document.getElementById('confirmDelete').onclick = async () => {
+            await fetch(`/Orders/Delete/${currentOrderId}`, { method: 'POST' });
+            bootstrap.Modal.getInstance(document.getElementById('deleteOrderModal')).hide();
+            bootstrap.Modal.getInstance(document.getElementById('orderDetailsModal')).hide();
+            location.reload();
+        };
+
+        // Wire edit form after modal opens
+        document.getElementById('editOrderModal').addEventListener('shown.bs.modal', async () => {
+            const container = document.getElementById('componentsContainer');
+            const addBtn = document.getElementById('addComponentBtn');
+
+            // fetch order
+            const data = await fetch(`/Orders/GetOrderWithComponents/${currentOrderId}`).then(r => r.json());
+            const categories = data.categories;
+
+            let idx = 0;
+
+            function createRow(qty = 1, cat = '', typeId = 0, typeName = '') {
+                const div = document.createElement('div');
+                div.className = 'row g-2 align-items-center mb-2 component-row';
+                div.innerHTML = `
+                    <div class="col-md-2"><input name="components[${idx}].Quantity" value="${qty}" type="number" min="1" class="form-control" required /></div>
+                    <div class="col-md-4">
+                        <select name="components[${idx}].Category" class="form-select cat" required>
+                            <option value="">Categorie...</option>${categories.map(c => `<option value="${c}" ${c === cat ? 'selected' : ''}>${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="components[${idx}].ComponentId" class="form-select type" required>
+                            <option value="">Type...</option>${typeId ? `<option value="${typeId}" selected>${typeName}</option>` : ''}
+                        </select>
+                    </div>
+                    <div class="col-md-2 text-center"><button type="button" class="btn btn-sm btn-danger">&times;</button></div>
+                `;
+
+            div.querySelector('.cat').addEventListener('change', async e => {
+                const sel = e.target;
+                const typeSel = div.querySelector('.type');
+                const existingTypeId = typeSel.value;
+
+                if (!sel.value) {
+                    typeSel.innerHTML = '<option value="">Type...</option>';
+                    return;
+                }
+
+                const res = await fetch(`/Orders/GetComponentsForCategory?category=${encodeURIComponent(sel.value)}`);
+                const items = await res.json();
+
+                // make new list
+                let html = '<option value="">Type...</option>';
+                let existingStillThere = false;
+
+                items.forEach(i => {
+                    html += `<option value="${i.id}">${i.type}</option>`;
+                    if (i.id == existingTypeId) existingStillThere = true;
+                });
+
+                // Keep existing type in dropdown
+                typeSel.innerHTML = html;
+                if (existingStillThere) {
+                    typeSel.value = existingTypeId;
+                } else {
+                    typeSel.value = '';
+                }
+            });
+
+                div.querySelector('button').addEventListener('click', () => div.remove());
+                return div;
+            }
+
+            // clear junk
+            container.innerHTML = '';
+
+            // render existing rows
+            data.components.forEach((co, i) => {
+                const row = createRow(co.quantity, co.category, co.componentId, co.componentType);
+                container.appendChild(row);
+                if (co.category) row.querySelector('.cat').dispatchEvent(new Event('change'));
+            });
+
+            // add-button
+            document.getElementById('addComponentBtn').onclick = () => container.appendChild(createRow());
+
+            // submit with fetch
+            document.getElementById('editOrderForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const res = await fetch(e.target.action, { method: 'POST', body: new FormData(e.target) });
+                if (res.ok) {
+                    bootstrap.Modal.getInstance(document.getElementById('editOrderModal')).hide();
+                    location.reload();
+                } else {
+                    const txt = await res.text();
+                    alert("Opslaan mislukt: " + txt);
+                }
+            });
+        });
+    </script>
+}

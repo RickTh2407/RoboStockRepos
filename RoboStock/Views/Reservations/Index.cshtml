@@ -1,4 +1,4 @@
-﻿@model IEnumerable<dynamic>
+﻿@model IEnumerable<RoboStock.Models.Reservation>
 
 @{
     ViewData["Title"] = "Alle Reservaties";
@@ -17,14 +17,13 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var x in Model)
+        @foreach (var r in Model)
         {
-            var r = x.Reservation;
             <tr>
                 <td>@r.Id</td>
                 <td>@r.OrderId</td>
                 <td>@r.Status</td>
-                <td>@x.Total</td>
+                <td>@r.Amount</td>
                 <td>
                     <button class="btn btn-sm btn-outline-info"
                             onclick="showDetails(@r.Id)">
@@ -81,15 +80,45 @@
             new bootstrap.Modal(document.getElementById('detailModal')).show();
         }
 
-        function markOrdered(id) {
-            currentId = id;
-            new bootstrap.Modal(document.getElementById('confirmOrderedModal')).show();
+        async function markAsOrdered(id) {
+            if (!confirm("Weet je zeker dat de bestelling is aangemaakt?")) return;
+
+            const response = await fetch('/Reservations/MarkAsOrdered/${id}' , {method: 'POST' });
+            if (response.ok) {
+                alert("Status bijgewerkt naar 'Besteld'.");
+                location.reload();
+            }
+            else {
+                alert("Er is iets misgegaan bij het bijwerken van de status.");
+            }
         }
 
-        document.getElementById('confirmOrdBtn').addEventListener('click', async () => {
-            await fetch(`/Reservations/MarkAsOrdered/${currentId}`, { method: 'POST' });
-            location.reload();
-        });
+        async function markAsArrived(id) {
+            if (!confirm("Weet je zeker dat de bestelling is aangekomen?")) return;
+
+            const response = await fetch(`/Reservations/MarkAsArrived/${id}`, { method: 'POST' });
+            if (response.ok) {
+                alert("Status bijgewerkt naar 'Ligt klaar'.");
+                location.reload();
+            } 
+            else {
+                alert("Er is iets misgegaan bij het bijwerken van de status.");
+            }
+        }
+
+        async function markAsFinished(id) {
+            if (!confirm("Weet je zeker dat de bestelling is verwerkt in de relevante order?")) return;
+
+            const response = await fetch('/Reservations/MarkAsFinished/${id}' , {method: 'POST' });
+            if (response.ok) {
+                alert("Status bijgewerkt naar 'Afgerond'.");
+                location.reload();
+            }
+            else {
+                alert("Er is iets misgegaan bij het bijwerken van de status.");
+            }
+        }
+
 
         document.getElementById('cancelOrdBtn').addEventListener('click', () => {
             bootstrap.Modal.getInstance(document.getElementById('confirmOrderedModal')).hide();

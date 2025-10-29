@@ -110,16 +110,18 @@
 
 @section Scripts {
     <script>
-        let currentOrderId = null;
+        let currentOrderId = 0;
 
         // Handle row clicks (open order details)
+                        console.log('attaching order rows');
         document.querySelectorAll('.order-row').forEach(row => {
+            console.log('row found', row.dataset.orderId);
             row.addEventListener('click', async () => {
-                currentOrderId = row.getAttribute('data-order-id');
+                console.log('row clicked', row.dataset.orderId);
+                currentOrderId = row.dataset.orderId;
                 const response = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`);
                 const html = await response.text();
                 document.getElementById('order-details-content').innerHTML = html;
-
                 document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId}`;
                 new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
             });
@@ -159,7 +161,7 @@
             const payload = Array.from(document.querySelectorAll('#reservation-table-body tr'))
                 .map(tr => ({
                     orderId: currentOrderId,
-                    componentId: tr.dataset.cid,
+                    componentId: parseInt(tr.dataset.cid),
                     toReserve: parseInt(tr.querySelector('.qty-value').textContent)
                 }))
                 .filter(x => x.toReserve > 0);
@@ -173,13 +175,16 @@
         // Confirm reservation modal
         document.addEventListener('click', e => {
             if (e.target.id === 'confirmBtn') {
-                if (!window.reservationPayload?.length) return;
+                const payload = window.reservationPayload;
+                if (!payload?.length) return;
 
+                console.log('sending', payload);
                 fetch(`/Orders/MarkAsWaiting/${currentOrderId}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(window.reservationPayload)
-                }).then(() => location.reload());
+                    body: JSON.stringify(payload)
+                })
+                .then(() => location.reload());
             }
 
             if (e.target.id === 'cancelBtn') {

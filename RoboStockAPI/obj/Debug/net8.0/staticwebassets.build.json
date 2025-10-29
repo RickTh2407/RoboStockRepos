@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "KTRxd5W0xzWAVONyOpDYBj2fTchaYthj503ABWAtT24=",
+  "Hash": "SuEa11RBp9lHDgCcAHKYBZCBMg9RQdK2Sn0CwK7iLeo=",
   "Source": "RoboStockAPI",
   "BasePath": "_content/RoboStockAPI",
   "Mode": "Default",
@@ -10914,7 +10914,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
+          "Value": "Sun, 26 Oct 2025 22:27:50 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10951,7 +10951,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
+          "Value": "Sun, 26 Oct 2025 22:27:50 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10996,7 +10996,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
+          "Value": "Sun, 26 Oct 2025 22:27:53 GMT"
         },
         {
           "Name": "Link",
@@ -11045,7 +11045,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
+          "Value": "Sun, 26 Oct 2025 22:27:53 GMT"
         },
         {
           "Name": "Link",

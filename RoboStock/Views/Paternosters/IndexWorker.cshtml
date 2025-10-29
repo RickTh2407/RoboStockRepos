@@ -1,0 +1,26 @@
+﻿@model IEnumerable<RoboStock.Models.Paternoster>
+
+<h1>Alle Kasten</h1>
+<p>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Locatie</th>
+                <th>Capaciteit</th>
+                <th>Actieve boxen</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var activeBoxes = (ViewBag.ActiveBoxCounts as Dictionary<int, int>)[item.Id];
+                <tr style="cursor:pointer"
+                    onclick="window.location.href='@Url.Action("IndexWorker", "Boxes", new { paternosterId = item.Id })'">
+                    <td>@item.Location</td>
+                    <td>@item.Capacity</td>
+                    <td>@activeBoxes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</p>

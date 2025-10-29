@@ -19,13 +19,40 @@ namespace RoboStock.Controllers
             _context = context;
         }
 
-        // GET: Paternosters
+        // GET: Paternosters for admins
         public async Task<IActionResult> Index()
         {
             var cabinets = await _context.PaternosterCabinets
+                .Include(p => p.Boxes)
                 .ToListAsync();
 
-                return View(cabinets);
+            var model = cabinets.Select(p => new
+            {
+                Paternoster = p,
+                ActiveBoxCount = p.Boxes?.Count ?? 0
+            }).ToList();
+
+            ViewBag.ActiveBoxCounts = model.ToDictionary(x => x.Paternoster.Id, x => x.ActiveBoxCount);
+
+            return View(cabinets);
+        }
+
+        // GET: Paternosters for workers
+        public async Task<IActionResult> IndexWorker()
+        {
+            var cabinets = await _context.PaternosterCabinets
+                .Include(p => p.Boxes)
+                .ToListAsync();
+
+            var model = cabinets.Select(p => new
+            {
+                Paternoster = p,
+                ActiveBoxCount = p.Boxes?.Count ?? 0
+            }).ToList();
+
+            ViewBag.ActiveBoxCounts = model.ToDictionary(x => x.Paternoster.Id, x => x.ActiveBoxCount);
+
+            return View(cabinets);
         }
 
         // GET: Paternosters/Details/5
@@ -50,7 +77,7 @@ namespace RoboStock.Controllers
         // GET: Paternosters/Create
         public IActionResult Create()
         {
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name");
+            ViewBag.SuggestedLetter = GenerateNextLetterAsync().Result;
             return View();
         }
 
@@ -81,17 +108,35 @@ namespace RoboStock.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Location,Capacity,ReportId")] Paternoster paternoster)
+        public async Task<IActionResult> Create(Paternoster model)
         {
-            if (ModelState.IsValid)
+            if (string.IsNullOrWhiteSpace(model.Location))
+                model.Location = await GenerateNextLetterAsync();
+
+            if (await _context.PaternosterCabinets.AnyAsync(p => p.Location == model.Location))
+                ModelState.AddModelError(nameof(model.Location), "Deze locatie bestaat al.");
+
+            if (!ModelState.IsValid)
             {
-                paternoster.Location = await GenerateNextPaternosterLocationAsync();
-                _context.Add(paternoster);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                ViewBag.SuggestedLetter = model.Location;
+                return View(model);
             }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name", paternoster.ReportId);
-            return View(paternoster);
+
+            _context.PaternosterCabinets.Add(model);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        private async Task<string> GenerateNextLetterAsync()
+        {
+            var used = await _context.PaternosterCabinets
+                                     .Select(p => p.Location.ToUpper())
+                                     .ToListAsync();
+
+            char next = 'A';
+            while (used.Contains(next.ToString()))
+                next++;
+            return next.ToString();
         }
 
         // GET: Paternosters/Edit/5
@@ -107,6 +152,7 @@ namespace RoboStock.Controllers
             {
                 return NotFound();
             }
+            ViewBag.CabinetLocation = paternoster.Location;
             ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Name", paternoster.ReportId);
             return View(paternoster);
         }
@@ -168,7 +214,6 @@ namespace RoboStock.Controllers
 
         // POST: Paternosters/Delete/5
         [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var paternoster = await _context.PaternosterCabinets.FindAsync(id);
@@ -178,7 +223,7 @@ namespace RoboStock.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return Ok();
         }
 
         private bool PaternosterExists(int id)

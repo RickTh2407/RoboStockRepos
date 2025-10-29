@@ -1,0 +1,60 @@
+﻿@model IEnumerable<RoboStock.Models.Box>
+
+@{
+    var title = ViewBag.CabinetLocation != null
+        ? $"Alle boxen, Kast {ViewBag.CabinetLocation}"
+        : "Alle boxen";
+}
+
+<h1>@title</h1>
+
+<p>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Positie</th>
+                <th>Component</th>
+                <th>Hoeveelheid</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="cursor:pointer" data-box-id="@item.Id" onclick="showComponentModal(@item.Component.Id)">
+                    <td>@item.Position</td>
+                    <td>@item.Component.Category - @item.Component.Type</td>
+                    <td>@item.Component.Amount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</p>
+
+<!-- Modal: box contents = component details -->
+<div class="modal fade" id="componentViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Component details</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="componentContent">Laden...</div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        // Show box contents = component details
+            async function showComponentModal(componentId) {
+        const response = await fetch(`/Components/GetComponentDetails/${componentId}`);
+        if (!response.ok) {
+            document.getElementById('componentContent').innerHTML = "Kon component niet laden.";
+            new bootstrap.Modal(document.getElementById('componentViewModal')).show();
+            return;
+        }
+        const html = await response.text();
+        document.getElementById('componentContent').innerHTML = html;
+        new bootstrap.Modal(document.getElementById('componentViewModal')).show();
+        }
+    </script>
+}

@@ -1,25 +1,36 @@
-﻿@model IEnumerable<dynamic>
+﻿@model IEnumerable<RoboStock.Models.Reservation>
 
-<div class="table-responsive">
-    <table class="table table-borderless">
-        <thead>
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Ordernummer</th>
+            <th>Component</th>
+            <th>Hoeveelheid</th>
+            <th>Status</th>
+            <th>Acties</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var reservation in Model)
+        {
             <tr>
-                <th>Component</th>
-                <th>Locatie</th>
-                <th>Positie</th>
-                <th>Gereserveerd</th>
+                <td>@reservation.Order.Id</td>
+                <td>@reservation.Component.Category - @reservation.Component.Type</td>
+                <td>@reservation.Amount</td>
+                <td>@reservation.Status</td>
+                <td>
+                    @if (ViewBag.AccessLevel == "Administrator")
+                    {
+                        <button class="btn btn-success btn-sm" onclick="markAsOrdered(@reservation.Id)">Bestelling gemaakt</button>
+                        <button class="btn btn-success btn-sm" onclick="markAsArrived(@reservation.Id)">Bestelling aangekomen</button>
+                    }
+                    @if (ViewBag.AccessLevel == "Worker")
+                    {
+                        <button class="btn btn-success btn-sm" onclick="markAsFinished(@reservation.Id, @reservation.Order.Id)">Reservatie verwerkt</button>
+
+                    }
+                </td>
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var r in Model)
-            {
-                <tr>
-                    <td>@r.ComponentInfo</td>
-                    <td>@r.Location</td>
-                    <td>@r.Position</td>
-                    <td>@r.Reserved</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+        }
+    </tbody>
+</table>

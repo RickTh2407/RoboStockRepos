@@ -22,16 +22,13 @@ namespace RoboStock.Controllers
         // GET: Reservations
         public async Task<IActionResult> Index()
         {
-            var list = await _context.Reservations
+            var reservations = await _context.Reservations
+                .Include(r => r.Component)
                 .Include(r => r.Order)
-                .Select(r => new
-                {
-                    Reservation = r,
-                    Total = r.Amount
-                })
                 .ToListAsync();
 
-            return View(list);
+            ViewBag.IsAdmin = User.IsInRole("Admin");
+            return View(reservations);
         }
 
         // GET: Reservations/Details/5
@@ -57,30 +54,56 @@ namespace RoboStock.Controllers
         // GET: Reservations/ReservationDetails
         public async Task<IActionResult> GetReservationDetails(int id)
         {
-            var rows = await _context.Reservations
+            var reservations = await _context.Reservations
                 .Where(r => r.Id == id)
+                .Include(r => r.Order)
                 .Include(r => r.Component)
-                .ThenInclude(c => c.Boxes)
-                .ThenInclude(b => b.Paternoster)
-                .Select(r => new
-                {
-                     ComponentInfo = r.Component.Category + " - " + r.Component.Type,
-                     Place = r.Component.Boxes.FirstOrDefault().Paternoster.Location + r.Component.Boxes.FirstOrDefault().Position,
-                     Reserved = r.Amount
-                })
+                    .ThenInclude(c => c.Boxes)
+                    .ThenInclude(b => b.Paternoster)
                 .ToListAsync();
 
-            return PartialView("_ReservationDetailsPartial", rows);
+            ViewBag.AccessLevel = HttpContext.Session.GetString("AccessLevel");
+
+            return PartialView("_ReservationDetailsPartial", reservations);
         }
 
         [HttpPost]
         public async Task<IActionResult> MarkAsOrdered(int id)
         {
-            var r = await _context.Reservations.FindAsync(id);
-            if (r == null) return NotFound();
+            var reservation = await _context.Reservations.FindAsync(id);
+            if (reservation == null) 
+                return NotFound();
 
-            r.Status = Reservation.StatusList()[1];
+            reservation.Status = Reservation.StatusList()[1];
             await _context.SaveChangesAsync();
+
+            return Ok();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> MarkAsArrived(int id)
+        {
+            var reservation = await _context.Reservations.FindAsync(id);
+            if (reservation == null) 
+                return NotFound();
+
+            reservation.Status = Reservation.StatusList()[2];
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> MarkAsFinished(int id)
+        {
+            var reservation = await _context.Reservations.FindAsync(id);
+            var order = await _context.Orders.FindAsync(id);
+            if (reservation == null) return NotFound();
+
+            reservation.Status = Reservation.StatusList()[3];
+            order.Status = Order.StatusList()[2];
+            await _context.SaveChangesAsync();
+
             return Ok();
         }
 
