@@ -19,7 +19,7 @@
                 <tr>
                     <td>@item.Quantity</td>
                     <td>@($"{component.Category} - {component.Type}")</td>
-                    <td>@($"{paternoster?.Location ?? "?"} - {box?.Position ?? "?"}")</td>
+                    <td>@($"{paternoster?.Location ?? "?"} - {(box?.Position.ToString() ?? "?")}")</td>
                 </tr>
             }
         </tbody>

@@ -65,6 +65,7 @@
                     @if (accessLevel == AccessLevel.Worker.ToString())
                     {
                         <li class="nav-item"><a class="nav-link" asp-controller="Orders" asp-action="OrdersWorker">Productieorders</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Paternosters" asp-action="IndexWorker">Inventaris</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="Reservations" asp-action="Index">Reservaties</a></li>
                     }
                     else if (accessLevel == AccessLevel.Administrator.ToString())
@@ -74,6 +75,7 @@
                         <li class="nav-item"><a class="nav-link" asp-controller="Paternosters" asp-action="Index">Inventaris</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="Reservations" asp-action="Index">Reservaties</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">Gebruikers</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" asp-controller="Reports" asp-action="Index">Rapportages</a></li> -->
                     }
                 </ul>
             </div>

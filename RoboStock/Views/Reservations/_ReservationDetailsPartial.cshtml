@@ -1,7 +1,5 @@
-﻿@model IEnumerable<dynamic>
+﻿@model IEnumerable<RoboStock.Models.Reservation>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 <table class="table table-hover align-middle">
     <thead>
         <tr>
@@ -19,37 +17,7 @@
                 <td>@reservation.Component.Category - @reservation.Component.Type</td>
                 <td>@reservation.Amount</td>
                 <td>@reservation.Status</td>
-=======
-<div class="table-responsive">
-    <table class="table table-borderless">
-        <thead>
-            <tr>
-=======
-<div class="table-responsive">
-    <table class="table table-borderless">
-        <thead>
-            <tr>
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-                <th>Component</th>
-                <th>Locatie</th>
-                <th>Positie</th>
-                <th>Gereserveerd</th>
-<<<<<<< HEAD
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var r in Model)
-            {
-                <tr>
-                    <td>@r.ComponentInfo</td>
-                    <td>@r.Location</td>
-                    <td>@r.Position</td>
-                    <td>@r.Reserved</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+        }
+    </tbody>
+</table>

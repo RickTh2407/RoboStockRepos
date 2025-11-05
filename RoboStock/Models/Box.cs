@@ -8,7 +8,7 @@ namespace RoboStock.Models
         [Key]
         public int Id { get; set; }
         [Required]
-        public string Position { get; set; }
+        public int? Position { get; set; }
         public int MaxCapacity { get; set; }
         public int MinCapacity { get; set; }
         
@@ -21,7 +21,7 @@ namespace RoboStock.Models
         public Paternoster Paternoster { get; set; }
 
         [ForeignKey("Report")]
-        public int ReportId { get; set; }
-        public Report Report { get; set; }
+        public int? ReportId { get; set; }
+        public Report? Report { get; set; }
     }
 }

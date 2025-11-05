@@ -14,11 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RoboStock")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+efc2dd7fd37efed30bed66dbb2c4ecfbee5c2f18")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6d5ae6a646ec23ef679704acadc8262b4272aad")]
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8ba2302e476940ce40e1db6d7cb853cf9eafd4d")]
 [assembly: System.Reflection.AssemblyProductAttribute("RoboStock")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RoboStock")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

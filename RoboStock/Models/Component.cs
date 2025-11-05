@@ -8,9 +8,13 @@ namespace RoboStock.Models
     {
         [Key]
         public int Id { get; set; }
-        [Required]
-        public string Type { get; set; }
+        [Required, MaxLength(30)]
+        [Column(Order = 0)]
         public string Category { get; set; }
+        [Required, MaxLength(30)]
+        [Column(Order = 1)]
+        public string Type { get; set; }
+
         // Amount of what is left in the box
         public int Amount { get; set; }
         
@@ -19,19 +23,9 @@ namespace RoboStock.Models
         public ICollection<Box> Boxes { get; set; } = new List<Box>();
 
         [ForeignKey("Report")]
-<<<<<<< HEAD
-<<<<<<< HEAD
         public int? ReportId { get; set; }
         public Report? Report { get; set; }
         public static List<string>? TypeListed { get; set; }
-=======
-        public int ReportId { get; set; }
-        public Report Report { get; set; }
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-        public int ReportId { get; set; }
-        public Report Report { get; set; }
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 
         public static List<string> CategoryListed()
         {

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<dynamic>
+﻿@model IEnumerable<RoboStock.Models.Reservation>
 
 @{
     ViewData["Title"] = "Alle Reservaties";
@@ -34,10 +34,8 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var x in Model)
+        @foreach (var r in Model)
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
             <tr style="cursor:pointer"
                 onclick="showDetails(@r.Id)"
                 class="@(r.Status == "Afgerond" ? "table-success" : "")">
@@ -45,31 +43,6 @@
                 <td>@r.OrderId</td>
                 <td>@r.Status</td>
                 <td>@r.Amount</td>
-=======
-            var r = x.Reservation;
-            <tr>
-                <td>@r.Id</td>
-                <td>@r.OrderId</td>
-                <td>@r.Status</td>
-=======
-            var r = x.Reservation;
-            <tr>
-                <td>@r.Id</td>
-                <td>@r.OrderId</td>
-                <td>@r.Status</td>
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-                <td>@x.Total</td>
-                <td>
-                    <button class="btn btn-sm btn-outline-info"
-                            onclick="showDetails(@r.Id)">
-                        Details
-                    </button>
-                    <button class="btn btn-sm btn-outline-primary"
-                            onclick="markOrdered(@r.Id)">
-                        Besteld
-                    </button>
-                </td>
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
             </tr>
         }
     </tbody>
@@ -141,8 +114,6 @@
             new bootstrap.Modal(document.getElementById('detailModal')).show();
         }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
         async function markAsOrdered(id) {
             if (!confirm("Weet je zeker dat de bestelling is aangemaakt?")) return;
 
@@ -180,22 +151,8 @@
             else {
                 alert("Er is iets misgegaan bij het bijwerken van de status.");
             }
-=======
-        function markOrdered(id) {
-            currentId = id;
-            new bootstrap.Modal(document.getElementById('confirmOrderedModal')).show();
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-        function markOrdered(id) {
-            currentId = id;
-            new bootstrap.Modal(document.getElementById('confirmOrderedModal')).show();
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         }
 
-        document.getElementById('confirmOrdBtn').addEventListener('click', async () => {
-            await fetch(`/Reservations/MarkAsOrdered/${currentId}`, { method: 'POST' });
-            location.reload();
-        });
 
         document.getElementById('cancelOrdBtn').addEventListener('click', () => {
             bootstrap.Modal.getInstance(document.getElementById('confirmOrderedModal')).hide();

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Humanizer;
 using Microsoft.AspNetCore.Mvc;
@@ -23,8 +25,13 @@ namespace RoboStock.Controllers
         // GET: Orders/Index
         public async Task<IActionResult> Index()
         {
-            var roboStockDB = _context.Orders.Include(o => o.User);
-            return View(await roboStockDB.ToListAsync());
+            var orders = await _context.Orders
+                .Include(o => o.User)
+                .Include(o => o.Components)
+                    .ThenInclude(co => co.Component)
+                .ToListAsync();
+
+            return View(orders);
         }
 
         // GET: Orders/OrdersWorker
@@ -34,15 +41,6 @@ namespace RoboStock.Controllers
             var worker = await _context.Users
                 .FirstOrDefaultAsync(u => u.Name == username);
 
-<<<<<<< HEAD
-=======
-            var workerOrders = await _context.Orders
-                .Include(o => o.User)
-                .Include(o => o.Components)
-                    .ThenInclude(co => co.Component)
-                .Where(o => o.UserId == worker.Id)
-                .ToListAsync();
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 
             if (!showCompleted)
             {
@@ -84,8 +82,7 @@ namespace RoboStock.Controllers
                             .ThenInclude(b => b.Paternoster)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
-            if (order == null)
-                return NotFound();
+            if (order == null) return NotFound();
 
             return PartialView("_OrderDetailsPartial", order);
         }
@@ -141,45 +138,30 @@ namespace RoboStock.Controllers
             return PartialView("_ReservationRowsPartial", rows);
         }
 
-        // POST: Orders/MarkAsWaiting/5
         [HttpPost]
-        public async Task<IActionResult> MarkAsWaiting(int id,
-                          [FromBody] IEnumerable<dynamic> lines)
+        public async Task<IActionResult> MarkAsWaiting(int id, [FromBody] JsonElement[] lines)
         {
-            foreach (var l in lines)
+            Console.WriteLine($"Received {lines.Length} lines");
+            foreach (var je in lines)
             {
-<<<<<<< HEAD
-<<<<<<< HEAD
                 int cmpId = je.GetProperty("componentId").GetInt32();
                 int toReserve = je.GetProperty("toReserve").GetInt32();
-=======
-                int cmpId = (int)l.componentId;
-                int toReserve = (int)l.toReserve;
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-                int cmpId = (int)l.componentId;
-                int toReserve = (int)l.toReserve;
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 
                 if (toReserve <= 0) continue;
 
-                // create the reservation
-                var reservation = new Reservation
+                _context.Reservations.Add(new Reservation
                 {
                     OrderId = id,
                     ComponentId = cmpId,
                     Amount = toReserve,
                     Status = Reservation.StatusList()[0]
-                };
-
-                _context.Reservations.Add(reservation);
+                });
             }
 
-            // mark order status
             var order = await _context.Orders.FindAsync(id);
             order.Status = Order.StatusList()[1];
-
-            await _context.SaveChangesAsync();
+            var saved = await _context.SaveChangesAsync();
+            Console.WriteLine($"Saved {saved} rows");
             return Ok();
         }
 
@@ -272,13 +254,18 @@ namespace RoboStock.Controllers
             return Json(comps);
         }
 
-        // GET: Orders/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        [HttpGet]
+        public async Task<IActionResult> GetOrderWithComponents(int id)
         {
-            if (id == null)
+            var order = await _context.Orders
+        .Include(o => o.Components)
+            .ThenInclude(co => co.Component)
+        .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (order == null) return NotFound();
+
+            return Json(new
             {
-<<<<<<< HEAD
-<<<<<<< HEAD
                 id = order.Id,
                 userId = order.UserId,
                 type = order.Type,
@@ -334,79 +321,62 @@ namespace RoboStock.Controllers
                 .FirstOrDefaultAsync(o => o.Id == Id);
 
             if (order == null)
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 return NotFound();
-            }
 
-            var order = await _context.Orders.FindAsync(id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-            ViewData["UserId"] = new SelectList(_context.Users, "Id", "Name", order.UserId);
-            return View(order);
-        }
+            order.UserId = UserId;
 
-        // POST: Orders/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Status,UserId")] Order order)
-        {
-            if (id != order.Id)
-            {
-                return NotFound();
-            }
+            var postedIds = components
+                .Where(c => c.ComponentId != 0 && c.Quantity > 0)
+                .Select(c => c.ComponentId)
+                .ToList();
 
-            if (ModelState.IsValid)
+            var toRemove = order.Components
+                .Where(c => !postedIds.Contains(c.ComponentId))
+                .ToList();
+
+            if (toRemove.Any())
+                _context.ComponentOrder.RemoveRange(toRemove);
+
+            foreach (var posted in components)
             {
-                try
+                if (posted.ComponentId == 0 || posted.Quantity <= 0)
+                    continue;
+
+                var existing = order.Components.FirstOrDefault(c => c.ComponentId == posted.ComponentId);
+                if (existing != null)
                 {
-                    _context.Update(order);
-                    await _context.SaveChangesAsync();
+                    existing.Quantity = posted.Quantity;
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!OrderExists(order.Id))
+                    order.Components.Add(new ComponentOrder
                     {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                        OrderId = order.Id,
+                        ComponentId = posted.ComponentId,
+                        Quantity = posted.Quantity
+                    });
                 }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["UserId"] = new SelectList(_context.Users, "Id", "Name", order.UserId);
-            return View(order);
-        }
-
-        // GET: Orders/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var order = await _context.Orders
-                .Include(o => o.User)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-
-            return View(order);
+            await _context.SaveChangesAsync();
+            return Ok();
         }
 
         // POST: Orders/Delete/5
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var order = await _context.Orders.FindAsync(id);
+            if (order == null)
+                return NotFound();
+
+            _context.Orders.Remove(order);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = "Order deleted successfully" });
+        }
+
+        // POST: Orders/Delete/5
+        [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

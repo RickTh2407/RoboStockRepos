@@ -19,13 +19,13 @@ namespace RoboStock.Controllers
             _context = context;
         }
 
-        // GET: Boxes
+        // GET: Boxes for admins
         public async Task<IActionResult> Index(int? paternosterId)
         {
             var query = _context.Boxes
-        .Include(b => b.Component)
-        .Include(b => b.Paternoster)
-        .AsQueryable();
+                .Include(b => b.Component)
+                .Include(b => b.Paternoster)
+                .AsQueryable();
 
             if (paternosterId.HasValue)
                 query = query.Where(b => b.PaternosterId == paternosterId);
@@ -48,8 +48,6 @@ namespace RoboStock.Controllers
             ViewBag.Categories = Component.CategoryListed() ?? new List<string>();
             ViewBag.Types = Component.TypeListed ?? new List<string>();
 
-<<<<<<< HEAD
-<<<<<<< HEAD
             int? maxPos = await _context.Boxes
                       .Where(b => b.PaternosterId == paternosterId.GetValueOrDefault())
                       .MaxAsync(b => (int?)b.Position);
@@ -93,10 +91,6 @@ namespace RoboStock.Controllers
 
             Console.WriteLine($"[IndexWorker] Found {boxes.Count} boxes for Paternoster {paternosterId}");
 
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
             return View(boxes);
         }
 
@@ -135,65 +129,80 @@ namespace RoboStock.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Position,MaxCapacity,MinCapacity,ComponentId,PaternosterId,ReportId")] Box box)
+        public async Task<IActionResult> CreateModal(Box box)
         {
-            if (ModelState.IsValid)
+            ModelState.Remove(nameof(box.Paternoster));
+
+            // If user cleared the box, inject next number
+            if (box.Position == 0)
             {
-                _context.Add(box);
+                box.Position = await _context.Boxes
+                                    .Where(b => b.PaternosterId == box.PaternosterId)
+                                    .Select(b => b.Position)
+                                    .DefaultIfEmpty(0)
+                                    .MaxAsync() + 1;
+            }
+
+            // Duplicate check
+            bool exists = await _context.Boxes
+                .AnyAsync(b => b.PaternosterId == box.PaternosterId &&
+                               b.Position == box.Position);
+            if (exists)
+                return BadRequest("Deze positie bestaat al in deze kast.");
+
+            // Component logic
+            var component = await _context.Components
+                .FirstOrDefaultAsync(c => c.Category == box.Component.Category &&
+                                            c.Type == box.Component.Type);
+            if (component == null)
+            {
+                component = new Component
+                {
+                    Category = box.Component.Category,
+                    Type = box.Component.Type,
+                    Amount = box.Component.Amount,
+                };
+                _context.Components.Add(component);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", box.ComponentId);
-            ViewData["PaternosterId"] = new SelectList(_context.PaternosterCabinets, "Id", "Location", box.PaternosterId);
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", box.ReportId);
-            return View(box);
-        }
+            box.ComponentId = component.Id;
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateModal(Box box, [Bind(Prefix = "Component")] Component comp)
-        {
-            // find or create component
-            var dbComp = await _context.Components
-                .FirstOrDefaultAsync(c => c.Category == comp.Category && c.Type == comp.Type);
+            box.Component = component;
+            box.Paternoster = await _context.PaternosterCabinets
+                                .FirstAsync(p => p.Id == box.PaternosterId);
 
-            if (dbComp == null)
-            {
-                dbComp = new Component { Category = comp.Category, Type = comp.Type, Amount = comp.Amount, ReportId = comp.ReportId };
-                _context.Components.Add(dbComp);
-                await _context.SaveChangesAsync();
-            }
-            else
-            {
-                dbComp.Amount = comp.Amount;
-                _context.Components.Update(dbComp);
-            }
-
-            box.ComponentId = dbComp.Id;
+            // Create box
             _context.Boxes.Add(box);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Index), new { paternosterId = box.PaternosterId });
+            return Ok();
         }
 
+        [HttpGet]
+        public async Task<IActionResult> CanCreateBox()
+        {
+            var fullCabinets = await _context.PaternosterCabinets
+                .Where(p => p.Boxes.Count >= p.Capacity)
+                .Select(p => p.Location)
+                .ToListAsync();
+
+            if (fullCabinets.Any())
+                return BadRequest($"Geen ruimte meer in kast(en): {string.Join(", ", fullCabinets)}");
+
+            return Ok();
+        }
 
         // GET: Boxes/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> EditModal(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var box = await _context.Boxes
+        .Include(b => b.Component)
+        .FirstOrDefaultAsync(b => b.Id == id);
 
-            var box = await _context.Boxes.FindAsync(id);
             if (box == null)
-            {
                 return NotFound();
-            }
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", box.ComponentId);
-            ViewData["PaternosterId"] = new SelectList(_context.PaternosterCabinets, "Id", "Location", box.PaternosterId);
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", box.ReportId);
-            return View(box);
+
+            return PartialView("_EditPartial", box);
         }
 
         // POST: Boxes/Edit/5

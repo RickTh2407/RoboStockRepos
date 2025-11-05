@@ -22,8 +22,6 @@ namespace RoboStock.Controllers
         // GET: Reservations
         public async Task<IActionResult> Index(bool showFinished = false)
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
             if (!showFinished)
             {
                 var reservations = await _context.Reservations
@@ -49,23 +47,6 @@ namespace RoboStock.Controllers
 
                 return View(reservations);
             }     
-=======
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-            var list = await _context.Reservations
-                .Include(r => r.Order)
-                .Select(r => new
-                {
-                    Reservation = r,
-                    Total = r.Amount
-                })
-                .ToListAsync();
-
-            return View(list);
-<<<<<<< HEAD
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         }
 
         // GET: Reservations/Details/5
@@ -91,8 +72,6 @@ namespace RoboStock.Controllers
         // GET: Reservations/ReservationDetails
         public async Task<IActionResult> GetReservationDetails(int id, bool showFinished = false)
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
             if (!showFinished)
             {
                 var reservations = await _context.Reservations
@@ -141,34 +120,11 @@ namespace RoboStock.Controllers
                 status = reservation.Status,
                 accessLevel = access
             });
-=======
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-            var rows = await _context.Reservations
-                .Where(r => r.Id == id)
-                .Include(r => r.Component)
-                .ThenInclude(c => c.Boxes)
-                .ThenInclude(b => b.Paternoster)
-                .Select(r => new
-                {
-                     ComponentInfo = r.Component.Category + " - " + r.Component.Type,
-                     Place = r.Component.Boxes.FirstOrDefault().Paternoster.Location + r.Component.Boxes.FirstOrDefault().Position,
-                     Reserved = r.Amount
-                })
-                .ToListAsync();
-
-            return PartialView("_ReservationDetailsPartial", rows);
-<<<<<<< HEAD
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         }
 
         [HttpPost]
         public async Task<IActionResult> MarkAsOrdered(int id)
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
             var reservation = await _context.Reservations
                 .Where(r => r.OrderId == id)
                 .ToListAsync();
@@ -214,20 +170,6 @@ namespace RoboStock.Controllers
             }
 
             await _context.SaveChangesAsync();
-=======
-            var r = await _context.Reservations.FindAsync(id);
-            if (r == null) return NotFound();
-
-            r.Status = Reservation.StatusList()[1];
-            await _context.SaveChangesAsync();
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-            var r = await _context.Reservations.FindAsync(id);
-            if (r == null) return NotFound();
-
-            r.Status = Reservation.StatusList()[1];
-            await _context.SaveChangesAsync();
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
             return Ok();
         }
 

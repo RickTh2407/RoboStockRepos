@@ -22,7 +22,7 @@ namespace RoboStock.Controllers
         // GET: Components
         public async Task<IActionResult> Index()
         {
-            var roboStockDB = _context.Components.Include(c => c.Report);
+            var roboStockDB = _context.Components;
             ViewBag.Categories = Component.CategoryListed();
             ViewBag.Types = Component.TypeListed;
             return View(await roboStockDB.ToListAsync());
@@ -32,7 +32,6 @@ namespace RoboStock.Controllers
         public async Task<IActionResult> GetComponentDetails(int id)
         {
             var component = await _context.Components
-                .Include(c => c.Report)
                 .FirstOrDefaultAsync(c => c.Id == id);
 
             if (component == null) return NotFound();
@@ -49,7 +48,6 @@ namespace RoboStock.Controllers
             }
 
             var component = await _context.Components
-                .Include(c => c.Report)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (component == null)
             {
@@ -60,10 +58,15 @@ namespace RoboStock.Controllers
         }
 
         // GET: Components/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type");
-            return View();
+            var categories = await _context.Components
+                .Select(c => c.Category)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToListAsync();
+
+            return View(categories);
         }
 
         // POST: Components/Create
@@ -71,44 +74,117 @@ namespace RoboStock.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Category,Amount,ReportId")] Component component)
+        public async Task<IActionResult> Create(Component component)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
+                return View(await _context.Components.Select(c => c.Category).Distinct().ToListAsync());
+
+            _context.Components.Add(component);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetTypesByCategory(string category)
+        {
+            var types = await _context.Components
+                .Where(c => c.Category == category)
+                .Select(c => c.Type)
+                .Distinct()
+                .ToListAsync();
+
+            return Json(types);
+        }
+
+        public async Task<IActionResult> AddCategory([FromBody] string category)
+        {
+            if (string.IsNullOrWhiteSpace(category))
+                return BadRequest("Categorie mag niet leeg zijn.");
+
+            bool exists = await _context.Components.AnyAsync(c => c.Category == category);
+            if (!exists)
             {
-                _context.Add(component);
+                var newCategory = new Component
+                {
+                    Category = category,
+                    Type = "-",
+                    Amount = 0
+                };
+                _context.Components.Add(newCategory);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", component.ReportId);
-            return View(component);
+
+            return Ok();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddType([FromBody] dynamic data)
+        {
+            string category = data.category;
+            string type = data.type;
+
+            if (string.IsNullOrWhiteSpace(category) || string.IsNullOrWhiteSpace(type))
+                return BadRequest("Categorie of type is leeg.");
+
+            bool exists = await _context.Components.AnyAsync(c => c.Category == category && c.Type == type);
+            if (!exists)
+            {
+                var newType = new Component
+                {
+                    Category = category,
+                    Type = type,
+                    Amount = 0
+                };
+                _context.Components.Add(newType);
+                await _context.SaveChangesAsync();
+            }
+
+            return Ok();
+        }
+
+
+        //Dataloader for the modal to load
+        private async Task LoadData(Component? component = null)
+        {
+            ViewBag.Categories = await _context.Components
+                .Select(c => c.Category)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToListAsync();
+
+            ViewBag.Types = await _context.Components
+                .Select(c => c.Type)
+                .Distinct()
+                .OrderBy(t => t)
+                .ToListAsync();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateComponentModal(Component model)
         {
+            if (!ModelState.IsValid)
+            {
+                await LoadData();
+                return BadRequest(ModelState);
+            }
+
             _context.Components.Add(model);
-            ViewBag.Categories = Component.CategoryListed();
-            ViewBag.Types = Component.TypeListed();
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+
+            return Ok();
         }
 
 
         // GET: Components/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var component = await _context.Components.FindAsync(id);
-            if (component == null)
-            {
-                return NotFound();
-            }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", component.ReportId);
+            if (component == null) return NotFound();
+
+            await LoadData(component);
             return View(component);
         }
 
@@ -117,52 +193,39 @@ namespace RoboStock.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Category,Amount,ReportId")] Component component)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Category,Type,Amount")] Component component)
         {
-            if (id != component.Id)
+            if (id != component.Id) return NotFound();
+
+            if (!ModelState.IsValid)
             {
-                return NotFound();
+                await LoadData(component);
+                return View(component);
             }
 
-            if (ModelState.IsValid)
+            try
             {
-                try
-                {
-                    _context.Update(component);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!ComponentExists(component.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                _context.Update(component);
+                await _context.SaveChangesAsync();
             }
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", component.ReportId);
-            return View(component);
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!ComponentExists(component.Id))
+                    return NotFound();
+                throw;
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Components/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var component = await _context.Components
-                .Include(c => c.Report)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (component == null)
-            {
-                return NotFound();
-            }
+            if (component == null) return NotFound();
 
             return View(component);
         }
@@ -176,9 +239,9 @@ namespace RoboStock.Controllers
             if (component != null)
             {
                 _context.Components.Remove(component);
+                await _context.SaveChangesAsync();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

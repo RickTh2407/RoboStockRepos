@@ -14,15 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RoboStockAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0cfd0e13f196ab8d2b5d3f994c92b01a953c6d09")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6d5ae6a646ec23ef679704acadc8262b4272aad")]
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6d5ae6a646ec23ef679704acadc8262b4272aad")]
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8ba2302e476940ce40e1db6d7cb853cf9eafd4d")]
 [assembly: System.Reflection.AssemblyProductAttribute("RoboStockAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RoboStockAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

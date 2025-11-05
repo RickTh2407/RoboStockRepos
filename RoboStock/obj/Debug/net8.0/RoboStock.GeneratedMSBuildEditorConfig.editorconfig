@@ -44,6 +44,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm94ZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Boxes/IndexWorker.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm94ZXNcSW5kZXhXb3JrZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Boxes/_EditPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm94ZXNcX0VkaXRQYXJ0aWFsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -72,12 +76,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcG9uZW50c1xfQ29tcG9uZW50RGV0YWlsc1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Orders/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXENyZWF0ZS5jc2h0bWw=
+[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Orders/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXEVkaXQuY3NodG1s
+[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Orders/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Orders/Edit.cshtml]
@@ -96,6 +104,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXF9PcmRlckRldGFpbHNQYXJ0aWFsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Orders/_OrderEditPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXF9PcmRlckVkaXRQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Orders/_ReservationRowsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXF9SZXNlcnZhdGlvblJvd3NQYXJ0aWFsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -110,6 +122,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Paternosters/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF0ZXJub3N0ZXJzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Paternosters/IndexWorker.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF0ZXJub3N0ZXJzXEluZGV4V29ya2VyLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/rickt/source/repos/RoboStockRepos/RoboStock/Views/Reports/Create.cshtml]

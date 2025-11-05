@@ -2,11 +2,14 @@
 
 @{
     ViewData["Title"] = "Edit";
+    var title = ViewBag.CabinetLocation != null
+        ? $"Aanpassen van Kast {ViewBag.CabinetLocation}"
+        : "Aanpassen";
+
 }
 
-<h1>Edit</h1>
+<h1>@title</h1>
 
-<h4>Paternoster</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -14,29 +17,26 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
             <div class="form-group">
-                <label asp-for="Location" class="control-label"></label>
+                <label asp-for="Location" class="control-label">Locatie</label>
                 <input asp-for="Location" class="form-control" />
                 <span asp-validation-for="Location" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <label asp-for="Capacity" class="control-label"></label>
+                <label asp-for="Capacity" class="control-label">Capaciteit</label>
                 <input asp-for="Capacity" class="form-control" />
                 <span asp-validation-for="Capacity" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <label asp-for="ReportId" class="control-label"></label>
-                <select asp-for="ReportId" class="form-control" asp-items="ViewBag.ReportId"></select>
-                <span asp-validation-for="ReportId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Aanpassen" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
-
+<hr />
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index" class="btn btn-outline-primary">Annuleren en terug naar overzicht</a>
 </div>
 
 @section Scripts {
