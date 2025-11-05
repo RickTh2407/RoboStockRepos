@@ -30,6 +30,7 @@ C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticweba
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
@@ -41,5 +42,7 @@ C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticweba
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))

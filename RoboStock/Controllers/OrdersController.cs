@@ -149,8 +149,13 @@ namespace RoboStock.Controllers
             foreach (var l in lines)
             {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 int cmpId = je.GetProperty("componentId").GetInt32();
                 int toReserve = je.GetProperty("toReserve").GetInt32();
+=======
+                int cmpId = (int)l.componentId;
+                int toReserve = (int)l.toReserve;
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
                 int cmpId = (int)l.componentId;
                 int toReserve = (int)l.toReserve;
@@ -273,6 +278,7 @@ namespace RoboStock.Controllers
             if (id == null)
             {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 id = order.Id,
                 userId = order.UserId,
                 type = order.Type,
@@ -328,6 +334,8 @@ namespace RoboStock.Controllers
                 .FirstOrDefaultAsync(o => o.Id == Id);
 
             if (order == null)
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 return NotFound();

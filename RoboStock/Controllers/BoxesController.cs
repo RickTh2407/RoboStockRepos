@@ -49,6 +49,7 @@ namespace RoboStock.Controllers
             ViewBag.Types = Component.TypeListed ?? new List<string>();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
             int? maxPos = await _context.Boxes
                       .Where(b => b.PaternosterId == paternosterId.GetValueOrDefault())
                       .MaxAsync(b => (int?)b.Position);
@@ -92,6 +93,8 @@ namespace RoboStock.Controllers
 
             Console.WriteLine($"[IndexWorker] Found {boxes.Count} boxes for Paternoster {paternosterId}");
 
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
             return View(boxes);

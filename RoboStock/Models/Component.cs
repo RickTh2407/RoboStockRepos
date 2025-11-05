@@ -20,9 +20,14 @@ namespace RoboStock.Models
 
         [ForeignKey("Report")]
 <<<<<<< HEAD
+<<<<<<< HEAD
         public int? ReportId { get; set; }
         public Report? Report { get; set; }
         public static List<string>? TypeListed { get; set; }
+=======
+        public int ReportId { get; set; }
+        public Report Report { get; set; }
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
         public int ReportId { get; set; }
         public Report Report { get; set; }

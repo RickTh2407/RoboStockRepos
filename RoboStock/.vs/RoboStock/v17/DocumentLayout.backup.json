@@ -4,6 +4,7 @@
   "Documents": [
     {
 <<<<<<< HEAD
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -11,6 +12,8 @@
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
 =======
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\orders\\ordersworker.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\orders\\ordersworker.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -137,13 +140,19 @@
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\models\\accesslevel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:models\\accesslevel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+<<<<<<< HEAD
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+=======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
     },
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
     },
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reservations\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -290,6 +299,9 @@
     {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\boxes\\_editpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\boxes\\_editpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+<<<<<<< HEAD
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+=======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
     }
   ],
@@ -305,6 +317,7 @@
 =======
           "DockedWidth": 185,
           "SelectedChildIndex": -1,
+<<<<<<< HEAD
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
           "Children": [
             {
@@ -387,15 +400,55 @@
 <<<<<<< HEAD
           "DockedWidth": 221,
           "SelectedChildIndex": -1,
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{26341fe2-71dd-46fd-bb1b-2e51a92a0d64}"
             },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
 =======
+          "DockedWidth": 282,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            }
+          ]
+        },
+        {
           "DockedWidth": 282,
           "SelectedChildIndex": 0,
           "Children": [
@@ -1239,6 +1292,9 @@
               "RelativeToolTip": "Migrations\\20250929213725_AddRoboStockToDatabase.cs",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-29T21:37:25.646Z"
+<<<<<<< HEAD
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+=======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
             }
           ]

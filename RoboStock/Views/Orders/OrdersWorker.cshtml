@@ -120,6 +120,7 @@
         let currentOrderId = null;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         // Handle row clicks and open order details (added some console logs for testing)
                         console.log('attaching order rows');
 =======
@@ -135,10 +136,17 @@
 =======
                 currentOrderId = row.getAttribute('data-order-id');
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+=======
+        // Handle row clicks (open order details)
+        document.querySelectorAll('.order-row').forEach(row => {
+            row.addEventListener('click', async () => {
+                currentOrderId = row.getAttribute('data-order-id');
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 const response = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`);
                 const html = await response.text();
                 document.getElementById('order-details-content').innerHTML = html;
 
+<<<<<<< HEAD
 <<<<<<< HEAD
                 // fetch JSON for order
                 const responseAgain = await fetch(`/Orders/GetOrderWithComponents/${currentOrderId}`)
@@ -147,6 +155,8 @@
                 // update labels
                 document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId} - ${data.type}`;
 =======
+=======
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId}`;
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();

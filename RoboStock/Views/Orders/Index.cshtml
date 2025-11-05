@@ -13,6 +13,7 @@
     <thead>
         <tr>
 <<<<<<< HEAD
+<<<<<<< HEAD
             <th>Ordernummer</th>
             <th>Type</th>
             <th>Status</th>
@@ -216,6 +217,34 @@
         });
     </script>
 }
+=======
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                Gekoppeld aan
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.User.Name)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
             <th>
                 @Html.DisplayNameFor(model => model.Status)

@@ -1265,7 +1265,11 @@
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws="}]]]></EndpointProperties>
 <<<<<<< HEAD
+<<<<<<< HEAD
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1127"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws=\u0022"},{"Name":"Last-Modified","Value":"Wed, 05 Nov 2025 19:30:41 GMT"}]]]></ResponseHeaders>
+=======
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1127"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Oct 2025 14:51:54 GMT"}]]]></ResponseHeaders>
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1127"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Oct 2025 14:51:54 GMT"}]]]></ResponseHeaders>
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
@@ -1275,7 +1279,11 @@
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"iduydntav3"},{"Name":"integrity","Value":"sha256-RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws="},{"Name":"label","Value":"_content/RoboStock/RoboStock.bundle.scp.css"}]]]></EndpointProperties>
 <<<<<<< HEAD
+<<<<<<< HEAD
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1127"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws=\u0022"},{"Name":"Last-Modified","Value":"Wed, 05 Nov 2025 19:30:41 GMT"}]]]></ResponseHeaders>
+=======
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1127"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Oct 2025 14:51:54 GMT"}]]]></ResponseHeaders>
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1127"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022RgdZa3KsGatkHcdWmX7R4dnLg4owk7oSvrZrfP5K9Ws=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Oct 2025 14:51:54 GMT"}]]]></ResponseHeaders>
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))

@@ -124,6 +124,7 @@
 
         function updateBoxes(boxes) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             const tableBody = document.getElementById('box-overview');
 
             if (!boxes || boxes.length === 0) {
@@ -156,6 +157,11 @@
                     <td>${r.status}</td>
                 </tr>
             `).join('');
+=======
+            document.getElementById('box-overview').innerHTML = boxes.length > 0
+                ? boxes.map(b => `<tr><td>${b.id}</td><td>${b.component}</td><td>${b.quantity}</td><td>${b.status}</td></tr>`).join('')
+                : '<tr><td colspan="4" class="text-center text-muted">No data available</td></tr>';
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
             document.getElementById('box-overview').innerHTML = boxes.length > 0
                 ? boxes.map(b => `<tr><td>${b.id}</td><td>${b.component}</td><td>${b.quantity}</td><td>${b.status}</td></tr>`).join('')
