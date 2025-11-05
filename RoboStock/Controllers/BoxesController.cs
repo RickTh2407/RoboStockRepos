@@ -46,7 +46,7 @@ namespace RoboStock.Controllers
                       .FirstOrDefaultAsync()
                 : 0;
             ViewBag.Categories = Component.CategoryListed() ?? new List<string>();
-            ViewBag.Types = Component.TypeListed() ?? new List<string>();
+            ViewBag.Types = Component.TypeListed ?? new List<string>();
 
             int? maxPos = await _context.Boxes
                       .Where(b => b.PaternosterId == paternosterId.GetValueOrDefault())
@@ -87,7 +87,7 @@ namespace RoboStock.Controllers
                       .FirstOrDefaultAsync()
                 : 0;
             ViewBag.Categories = Component.CategoryListed() ?? new List<string>();
-            ViewBag.Types = Component.TypeListed() ?? new List<string>();
+            ViewBag.Types = Component.TypeListed ?? new List<string>();
 
             Console.WriteLine($"[IndexWorker] Found {boxes.Count} boxes for Paternoster {paternosterId}");
 

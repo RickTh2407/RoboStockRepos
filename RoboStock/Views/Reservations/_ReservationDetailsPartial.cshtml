@@ -7,7 +7,6 @@
             <th>Component</th>
             <th>Hoeveelheid</th>
             <th>Status</th>
-            <th>Acties</th>
         </tr>
     </thead>
     <tbody>
@@ -18,18 +17,6 @@
                 <td>@reservation.Component.Category - @reservation.Component.Type</td>
                 <td>@reservation.Amount</td>
                 <td>@reservation.Status</td>
-                <td>
-                    @if (ViewBag.AccessLevel == "Administrator")
-                    {
-                        <button class="btn btn-success btn-sm" onclick="markAsOrdered(@reservation.Id)">Bestelling gemaakt</button>
-                        <button class="btn btn-success btn-sm" onclick="markAsArrived(@reservation.Id)">Bestelling aangekomen</button>
-                    }
-                    @if (ViewBag.AccessLevel == "Worker")
-                    {
-                        <button class="btn btn-success btn-sm" onclick="markAsFinished(@reservation.Id, @reservation.Order.Id)">Reservatie verwerkt</button>
-
-                    }
-                </td>
             </tr>
         }
     </tbody>

@@ -10,6 +10,7 @@ namespace RoboStock.Models
 
         [Required]
         public string Status { get; set; } = "In behandeling";
+        public string Type { get; set; } = "Verzamelen";
         public ICollection<ComponentOrder> Components { get; set; } = new List<ComponentOrder>();
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
         

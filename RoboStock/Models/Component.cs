@@ -25,6 +25,7 @@ namespace RoboStock.Models
         [ForeignKey("Report")]
         public int? ReportId { get; set; }
         public Report? Report { get; set; }
+        public static List<string>? TypeListed { get; set; }
 
         public static List<string> CategoryListed()
         {
@@ -41,26 +42,6 @@ namespace RoboStock.Models
             listedCategories.Add("Nuldraad");
             listedCategories.Add("Fasedraad");
             return listedCategories;
-        }
-
-        public static List<string> TypeListed()
-        {
-            List<string> listedTypes = new List<string>();
-            listedTypes.Add("A");
-            listedTypes.Add("B");
-            listedTypes.Add("C");
-            listedTypes.Add("D");
-            listedTypes.Add("E");
-            listedTypes.Add("F");
-            listedTypes.Add("G");
-            listedTypes.Add("H");
-            listedTypes.Add("I");
-            listedTypes.Add("J");
-            listedTypes.Add("K");
-            listedTypes.Add("L");
-            listedTypes.Add("M");
-            listedTypes.Add("N");
-            return listedTypes;
         }
     }
 }

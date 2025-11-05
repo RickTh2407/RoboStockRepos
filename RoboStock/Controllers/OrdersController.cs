@@ -35,22 +35,41 @@ namespace RoboStock.Controllers
         }
 
         // GET: Orders/OrdersWorker
-        public async Task<IActionResult> OrdersWorker()
+        public async Task<IActionResult> OrdersWorker(bool showCompleted = false)
         {
             var username = HttpContext.Session.GetString("UserName");
             var worker = await _context.Users
                 .FirstOrDefaultAsync(u => u.Name == username);
 
-            var workerOrders = await _context.Orders
-                .Include(o => o.User)
-                .Include(o => o.Components)
-                    .ThenInclude(co => co.Component)
-                        .ThenInclude(c => c.Boxes)
-                            .ThenInclude(b => b.Paternoster)
-                .Where(o => o.UserId == worker.Id)
-                .ToListAsync();
 
-            return View(workerOrders);
+            if (!showCompleted)
+            {
+                var workerOrders = await _context.Orders
+                    .Include(o => o.User)
+                    .Include(o => o.Components)
+                        .ThenInclude(co => co.Component)
+                            .ThenInclude(c => c.Boxes)
+                                .ThenInclude(b => b.Paternoster)
+                    .Where(o => o.UserId == worker.Id && o.Status == Order.StatusList()[0])
+                    .ToListAsync();
+
+                ViewBag.ShowCompleted = showCompleted;
+                return View(workerOrders);
+            }
+            else
+            {
+                var workerOrders = await _context.Orders
+                    .Include(o => o.User)
+                    .Include(o => o.Components)
+                        .ThenInclude(co => co.Component)
+                            .ThenInclude(c => c.Boxes)
+                                .ThenInclude(b => b.Paternoster)
+                    .Where(o => o.UserId == worker.Id)
+                    .ToListAsync();
+
+                ViewBag.ShowCompleted = showCompleted;
+                return View(workerOrders);
+            }
         }
 
         // GET: Orders/GetOrderDetails/5
@@ -72,16 +91,36 @@ namespace RoboStock.Controllers
         [HttpPost]
         public async Task<IActionResult> MarkAsCompleted(int id)
         {
-            var order = await _context.Orders.FindAsync(id);
-            if (order == null)
-                return NotFound();
+            var order = await _context.Orders
+                .Include(o => o.Components)
+                    .ThenInclude(co => co.Component)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (order == null) return NotFound();
+
+            foreach (var oc in order.Components)
+            {
+                var comp = oc.Component;
+                if (comp == null) continue;
+
+                if (order.Type == "Verdelen")
+                {
+                    // Restocking adds to stock
+                    comp.Amount += oc.Quantity;
+                }
+                else
+                {
+                    // Collecting removes from stock
+                    comp.Amount = Math.Max(0, comp.Amount - oc.Quantity);
+                }
+            }
 
             order.Status = Order.StatusList()[2];
-            await _context.SaveChangesAsync();
 
+            await _context.SaveChangesAsync();
             return Ok();
         }
-        
+
         // GET /Orders/GetReservationRows/5
         public async Task<IActionResult> GetReservationRows(int id)
         {
@@ -105,8 +144,8 @@ namespace RoboStock.Controllers
             Console.WriteLine($"Received {lines.Length} lines");
             foreach (var je in lines)
             {
-                int cmpId = je.GetProperty("componentId").GetInt32();   // number
-                int toReserve = je.GetProperty("toReserve").GetInt32();     // number
+                int cmpId = je.GetProperty("componentId").GetInt32();
+                int toReserve = je.GetProperty("toReserve").GetInt32();
 
                 if (toReserve <= 0) continue;
 
@@ -168,7 +207,7 @@ namespace RoboStock.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(int userId, List<ComponentOrder> components)
+        public async Task<IActionResult> Create(int userId, string type, List<ComponentOrder> components)
         {
             if (components == null || components.Count == 0)
                 return BadRequest("Geen componenten gevonden.");
@@ -176,6 +215,7 @@ namespace RoboStock.Controllers
             var order = new Order
             {
                 UserId = userId,
+                Type = type,
                 Status = Order.StatusList()[0],
                 Components = new List<ComponentOrder>()
             };
@@ -228,6 +268,7 @@ namespace RoboStock.Controllers
             {
                 id = order.Id,
                 userId = order.UserId,
+                type = order.Type,
                 components = order.Components.Select(co => new
                 {
                     quantity = co.Quantity,

@@ -2,9 +2,26 @@
 
 @{
     ViewData["Title"] = "Alle Reservaties";
+
+    if (ViewBag.AccessLevel == "Administrator")
+    {
+        ViewBag.ShowFinished = true;
+    }
+    else if (ViewBag.AccessLevel == "Worker")
+    {
+        ViewBag.ShowFinished = ViewBag.ShowFinished ?? false;
+    }
 }
 
-<h1>Alle Reservaties</h1>
+<h1>Reservaties</h1>
+
+@if (ViewBag.AccessLevel == "Worker")
+{
+    <a class="btn btn-outline-secondary mb-3"
+       href="@Url.Action("Index", new { showFinished = !ViewBag.ShowFinished })">
+        @(ViewBag.ShowFinished ? "Verberg afgeronde reservaties" : "Toon afgeronde reservaties")
+    </a>
+}
 
 <table class="table table-hover align-middle">
     <thead class="table-light">
@@ -19,21 +36,13 @@
     <tbody>
         @foreach (var r in Model)
         {
-            <tr>
+            <tr style="cursor:pointer"
+                onclick="showDetails(@r.Id)"
+                class="@(r.Status == "Afgerond" ? "table-success" : "")">
                 <td>@r.Id</td>
                 <td>@r.OrderId</td>
                 <td>@r.Status</td>
                 <td>@r.Amount</td>
-                <td>
-                    <button class="btn btn-sm btn-outline-info"
-                            onclick="showDetails(@r.Id)">
-                        Details
-                    </button>
-                    <button class="btn btn-sm btn-outline-primary"
-                            onclick="markOrdered(@r.Id)">
-                        Besteld
-                    </button>
-                </td>
             </tr>
         }
     </tbody>
@@ -50,6 +59,7 @@
             <div class="modal-body">
                 <div id="details-content">Laden...</div>
             </div>
+            <div class="modal-footer" id="details-footer"></div>
         </div>
     </div>
 </div>
@@ -77,13 +87,37 @@
             currentId = id;
             const html = await fetch(`/Reservations/GetReservationDetails/${id}`).then(r => r.text());
             document.getElementById('details-content').innerHTML = html;
+
+            // fetch status + role
+            const res = await fetch(`/Reservations/GetReservationStatus/${id}`);
+            const data = await res.json();
+
+            const footer = document.getElementById('details-footer');
+            footer.innerHTML = ""; // clear previous buttons just in case
+
+        if (data.accessLevel === "Administrator") {
+            if (data.status === "Aangevraagd") {
+                footer.innerHTML = `<button class="btn btn-primary" onclick="markAsOrdered(${id})">Bestelling gemaakt</button>`;
+            } else if (data.status === "Besteld") {
+                footer.innerHTML = `<button class="btn btn-success" onclick="markAsArrived(${id})">Bestelling aangekomen</button>`;
+            } else if (data.status === "Ligt klaar") {
+                footer.innerHTML = `<span class="text-muted">Geen acties meer nodig</span>`;
+            }
+        } else if (data.accessLevel === "Worker") {
+            if (data.status === "Ligt klaar") {
+                footer.innerHTML = `<button class="btn btn-success" onclick="markAsFinished(${id})">Reservatie verwerkt</button>`;
+            } else {
+                footer.innerHTML = `<span class="text-muted">Wachten op aankomst...</span>`;
+            }
+        }
+
             new bootstrap.Modal(document.getElementById('detailModal')).show();
         }
 
         async function markAsOrdered(id) {
             if (!confirm("Weet je zeker dat de bestelling is aangemaakt?")) return;
 
-            const response = await fetch('/Reservations/MarkAsOrdered/${id}' , {method: 'POST' });
+            const response = await fetch(`/Reservations/MarkAsOrdered/${id}` , {method: 'POST' });
             if (response.ok) {
                 alert("Status bijgewerkt naar 'Besteld'.");
                 location.reload();
@@ -109,7 +143,7 @@
         async function markAsFinished(id) {
             if (!confirm("Weet je zeker dat de bestelling is verwerkt in de relevante order?")) return;
 
-            const response = await fetch('/Reservations/MarkAsFinished/${id}' , {method: 'POST' });
+            const response = await fetch(`/Reservations/MarkAsFinished/${id}` , {method: 'POST' });
             if (response.ok) {
                 alert("Status bijgewerkt naar 'Afgerond'.");
                 location.reload();

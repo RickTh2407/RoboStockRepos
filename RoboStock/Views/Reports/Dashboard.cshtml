@@ -70,7 +70,7 @@
         function updateBoxes(boxes) {
             const tableBody = document.getElementById('box-overview');
 
-            if (!boxes || boxes.length == 0) {
+            if (!boxes || boxes.length === 0) {
                 tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Geen bijna lege boxen gevonden</td></tr>';
                 return;
             }
@@ -96,7 +96,7 @@
                     <td>${r.id}</td>
                     <td>${r.orderId ?? '-'}</td>
                     <td>${r.component}</td>
-                    <td>${r.aantal}</td>
+                    <td>${r.amount}</td>
                     <td>${r.status}</td>
                 </tr>
             `).join('');

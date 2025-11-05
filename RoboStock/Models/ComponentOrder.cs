@@ -14,8 +14,9 @@ namespace RoboStock.Models
         public int OrderId { get; set; }
         public Order Order { get; set; }
 
-        // Quantity of what is ordered.
+        // Quantity of what is ordered
         public int Quantity { get; set; }
+        // What still needs to be addded to the order
         public int? ToReserve { get; set; }
     }
 }

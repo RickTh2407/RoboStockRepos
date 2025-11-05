@@ -6,10 +6,16 @@
 
 <h1>Productieorders</h1>
 
+<a class="btn btn-outline-secondary mb-3"
+   href="@Url.Action("OrdersWorker", new { showCompleted = !ViewBag.ShowCompleted })">
+    @(ViewBag.ShowCompleted ? "Verberg voltooide orders" : "Toon voltooide orders")
+</a>
+
 <table class="table table-hover align-middle">
     <thead class="table-light">
         <tr>
             <th>Ordernummer</th>
+            <th>Type</th>
             <th>Status</th>
         </tr>
     </thead>
@@ -18,6 +24,7 @@
         {
             <tr class="order-row" data-order-id="@order.Id">
                 <td>@order.Id</td>
+                <td>@order.Type</td>
                 <td>@order.Status</td>
             </tr>
         }
@@ -112,17 +119,25 @@
     <script>
         let currentOrderId = 0;
 
-        // Handle row clicks (open order details)
+        // Handle row clicks and open order details (added some console logs for testing)
                         console.log('attaching order rows');
         document.querySelectorAll('.order-row').forEach(row => {
             console.log('row found', row.dataset.orderId);
             row.addEventListener('click', async () => {
                 console.log('row clicked', row.dataset.orderId);
                 currentOrderId = row.dataset.orderId;
+
+                // fetch partial view
                 const response = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`);
                 const html = await response.text();
                 document.getElementById('order-details-content').innerHTML = html;
-                document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId}`;
+
+                // fetch JSON for order
+                const responseAgain = await fetch(`/Orders/GetOrderWithComponents/${currentOrderId}`)
+                const data = await responseAgain.json();
+
+                // update labels
+                document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId} - ${data.type}`;
                 new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
             });
         });

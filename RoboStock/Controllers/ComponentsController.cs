@@ -24,7 +24,7 @@ namespace RoboStock.Controllers
         {
             var roboStockDB = _context.Components;
             ViewBag.Categories = Component.CategoryListed();
-            ViewBag.Types = Component.TypeListed();
+            ViewBag.Types = Component.TypeListed;
             return View(await roboStockDB.ToListAsync());
         }
 

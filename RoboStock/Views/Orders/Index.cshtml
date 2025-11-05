@@ -4,7 +4,7 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Alle Productieorders</h1>
+<h1>Productieorders</h1>
 
 <p>
     <a asp-action="Create" class="btn btn-primary">Nieuwe Order Aanmaken</a>
@@ -14,6 +14,7 @@
     <thead class="table-light">
         <tr>
             <th>Ordernummer</th>
+            <th>Type</th>
             <th>Status</th>
             <th>Gekoppeld aan</th>
         </tr>
@@ -23,6 +24,7 @@
         {
             <tr class="order-row" data-order-id="@order.Id" style="cursor:pointer;">
                 <td>@order.Id</td>
+                <td>@order.Type</td>
                 <td>@order.Status</td>
                 <td>@order.User?.Name</td>
             </tr>
@@ -35,7 +37,7 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content shadow-lg">
             <div class="modal-header">
-                <h5 class="modal-title" id="orderDetailsLabel">Order details</h5>
+                <h5 class="modal-title" id="orderDetailsLabel">Productieorder</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -83,8 +85,17 @@
         document.querySelectorAll('.order-row').forEach(row => {
             row.addEventListener('click', async () => {
                 currentOrderId = row.dataset.orderId;
+
+                // fetch partial view
                 const html = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`).then(r => r.text());
                 document.getElementById('order-details-content').innerHTML = html;
+
+                // fetch JSON for order
+                const responseAgain = await fetch(`/Orders/GetOrderWithComponents/${currentOrderId}`)
+                const data = await responseAgain.json();
+
+                // update labels
+                document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId} - ${data.type}`;
                 new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
             });
         });

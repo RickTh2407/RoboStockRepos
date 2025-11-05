@@ -124,7 +124,8 @@ namespace RoboStock.Data
             {
                 Id = 1,
                 UserId = 1,
-                Status = "In behandeling"
+                Status = "In behandeling",
+                Type = "Verzamelen"
             };
             modelBuilder.Entity<Order>()
                 .HasData(orderEntity);

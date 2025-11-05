@@ -46,12 +46,19 @@ namespace RoboStock.Controllers
 
                 HttpContext.Session.SetString("UserName", user.Name);
                 HttpContext.Session.SetString("AccessLevel", user.AccessLevel.ToString());
+                Console.WriteLine($"User: {user.Name}, Level: {user.AccessLevel}");
 
                 if (user.AccessLevel == AccessLevel.Administrator)
                     return RedirectToAction("Dashboard", "Reports");
 
                 if (user.AccessLevel == AccessLevel.Worker)
                     return RedirectToAction("OrdersWorker", "Orders");
+                else
+                {
+                    // fallback, if something fucked with the roll
+                    ModelState.AddModelError("", "Onbekend gebruikersniveau, neem contact op met de beheerder.");
+                    return View(model);
+                }
             }
 
             return View(model);

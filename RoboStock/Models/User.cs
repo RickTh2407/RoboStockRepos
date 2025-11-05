@@ -10,6 +10,7 @@ namespace RoboStock.Models
         [Required]
         public string Name { get; set; }
         public string Password { get; set; }
+        public ICollection<Order> Orders { get; set; }
         public AccessLevel AccessLevel { get; set; }
     }
 }

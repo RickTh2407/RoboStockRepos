@@ -42,21 +42,20 @@ namespace RoboStock.Migrations
                     b.Property<int>("PaternosterId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Position")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                    b.Property<int>("Position")
+                        .HasColumnType("int");
 
-                    b.Property<int>("ReportId")
+                    b.Property<int?>("ReportId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ComponentId");
 
-                    b.HasIndex("PaternosterId");
-
                     b.HasIndex("ReportId");
+
+                    b.HasIndex("PaternosterId", "Position")
+                        .IsUnique();
 
                     b.ToTable("Boxes");
 
@@ -68,8 +67,7 @@ namespace RoboStock.Migrations
                             MaxCapacity = 200,
                             MinCapacity = 5,
                             PaternosterId = 1,
-                            Position = "1",
-                            ReportId = 1
+                            Position = 1
                         });
                 });
 
@@ -87,9 +85,10 @@ namespace RoboStock.Migrations
                     b.Property<string>("Category")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasColumnType("nvarchar(30)")
+                        .HasColumnOrder(0);
 
-                    b.Property<int>("ReportId")
+                    b.Property<int?>("ReportId")
                         .HasColumnType("int");
 
                     b.Property<int?>("ReportId1")
@@ -98,13 +97,17 @@ namespace RoboStock.Migrations
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasColumnType("nvarchar(30)")
+                        .HasColumnOrder(1);
 
                     b.HasKey("Id");
 
                     b.HasIndex("ReportId");
 
                     b.HasIndex("ReportId1");
+
+                    b.HasIndex("Category", "Type")
+                        .IsUnique();
 
                     b.ToTable("Components");
 
@@ -114,7 +117,6 @@ namespace RoboStock.Migrations
                             Id = 1,
                             Amount = 1,
                             Category = "Schroeven",
-                            ReportId = 1,
                             Type = "A"
                         });
                 });
@@ -160,6 +162,10 @@ namespace RoboStock.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -174,6 +180,7 @@ namespace RoboStock.Migrations
                         {
                             Id = 1,
                             Status = "In behandeling",
+                            Type = "Verzamelen",
                             UserId = 1
                         });
                 });
@@ -194,7 +201,7 @@ namespace RoboStock.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<int>("ReportId")
+                    b.Property<int?>("ReportId")
                         .HasColumnType("int");
 
                     b.Property<int?>("ReportId1")
@@ -213,8 +220,7 @@ namespace RoboStock.Migrations
                         {
                             Id = 1,
                             Capacity = 100,
-                            Location = "A",
-                            ReportId = 1
+                            Location = "A"
                         });
                 });
 
@@ -340,8 +346,7 @@ namespace RoboStock.Migrations
                     b.HasOne("RoboStock.Models.Report", "Report")
                         .WithMany("Boxes")
                         .HasForeignKey("ReportId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Component");
 
@@ -354,9 +359,7 @@ namespace RoboStock.Migrations
                 {
                     b.HasOne("RoboStock.Models.Report", "Report")
                         .WithMany()
-                        .HasForeignKey("ReportId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ReportId");
 
                     b.HasOne("RoboStock.Models.Report", null)
                         .WithMany("Components")
@@ -399,9 +402,7 @@ namespace RoboStock.Migrations
                 {
                     b.HasOne("RoboStock.Models.Report", "Report")
                         .WithMany()
-                        .HasForeignKey("ReportId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ReportId");
 
                     b.HasOne("RoboStock.Models.Report", null)
                         .WithMany("Cabinets")
