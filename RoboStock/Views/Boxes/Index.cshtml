@@ -10,106 +10,116 @@
 
 <p>
     <button class="btn btn-primary" id="createBox">Nieuwe Box Instellen</button>
-    <span id="boxError" class="text-danger ms-2" style="display:none;"></span>
+    <button class="btn btn-primary" id="createComponent">Nieuwe Component Toevoegen</button>
 </p>
-
-<table class="table table-hover align-middle">
-    <thead class="table-light">
-        <tr>
-            <th>Positie</th>
-            <th>Component</th>
-            <th>Hoeveelheid</th>
-        </tr>
-    </thead>
-    <tbody>
+<p>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Positie</th>
+                <th>Component</th>
+                <th>Hoeveelheid</th>
+            </tr>
+        </thead>
+        <tbody>
         @foreach (var item in Model)
         {
-            <tr style="cursor:pointer" data-box-id="@item.Id" onclick="showComponentModal(@item.Component.Id, @item.Id)">
+            <tr style="cursor:pointer"
+                onclick="showComponentModal(@item.Component.Id)">
                 <td>@item.Position</td>
                 <td>@item.Component.Category - @item.Component.Type</td>
                 <td>@item.Component.Amount</td>
             </tr>
         }
-    </tbody>
-</table>
+        </tbody>
+    </table>
+</p>
 
-<!-- Modal: create box -->
+<!-- Modal: create box-->
 <div class="modal fade" id="createBoxModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form id="createBoxForm" method="post" asp-action="CreateModal">
-                <div class="modal-header">
-                    <h5 class="modal-title">Nieuwe Box Instellen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
+                <input name="PaternosterId" value="@ViewBag.PaternosterId" type="hidden" />
+                <div class="modal-header"><h5 class="modal-title">Nieuwe Box</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
                 <div class="modal-body">
-                    <input type="hidden" name="PaternosterId" value="@ViewBag.PaternosterId" />
-                    <input type="hidden" name="Component.Category" id="cat-send" />
-                    <input type="hidden" name="Component.Type" id="type-send" />
-
-                    <!-- Category -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Categorie</label>
-                        <div class="form-check form-switch mb-2">
-                            <input class="form-check-input" type="checkbox" id="makeNewCategory">
-                            <label class="form-check-label" for="makeNewCategory">Nieuwe categorie maken</label>
+                    @if (ViewBag.Categories != null && ViewBag.Types != null)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Categorie</label>
+                            <select name="Category" class="form-select" required>
+                                @{
+                                    var cats = ViewBag.Categories as List<string> ?? new List<string>();
+                                    foreach (var c in cats)
+                                    {
+                                        <option value="@c">@c</option>
+                                    }
+                                }
+                            </select>
                         </div>
-                        <select id="existingCategorySelect" class="form-select">
-                            <option value="">-- Selecteer categorie --</option>
-                            @foreach (var c in ViewBag.Categories)
-                            {
-                                <option value="@c">@c</option>
-                            }
-                        </select>
-                        <input type="text" id="newCategoryInput" class="form-control mt-2 d-none" placeholder="Nieuwe categorie" />
-                    </div>
 
-                    <!-- Type -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Type</label>
-                        <div class="form-check form-switch mb-2 d-none" id="newTypeSwitchContainer">
-                            <input class="form-check-input" type="checkbox" id="makeNewType">
-                            <label class="form-check-label" for="makeNewType">Nieuw type maken</label>
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select name="Type" class="form-select" required>
+                                @{
+                                    var types = ViewBag.Types as List<string> ?? new List<string>();
+                                    foreach (var t in types)
+                                    {
+                                        <option value="@t">@t</option>
+                                    }
+                                }
+                            </select>
                         </div>
-                        <select id="existingTypeSelect" class="form-select mb-2">
-                            <option value="">-- Selecteer type --</option>
-                        </select>
-                        <input type="text" id="newTypeInput" class="form-control d-none" placeholder="Nieuw type" />
-                    </div>
-
-                    <!-- Amount -->
-                    <div class="mb-3">
-                        <label class="form-label">Hoeveelheid</label>
-                        <input name="Component.Amount" class="form-control" type="number" min="0" required />
-                    </div>
-
-                    <!-- Capacities -->
-                    <div class="mb-3">
-                        <label class="form-label">Min capaciteit</label>
-                        <input name="MinCapacity" class="form-control" type="number" min="0" required />
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Max capaciteit</label>
-                        <input name="MaxCapacity" class="form-control" type="number" min="1" required />
-                    </div>
-
-                    <!-- Position -->
-                    <div class="mb-3">
-                        <label class="form-label">Positie (aanpassen optioneel)</label>
-                        <input name="Position" class="form-control" type="number" min="0"
-                               value="@(ViewBag.NextPosition)" />
-                    </div>
+                    }
+                    else
+                    {
+                        <p class="text-warning">Geen categorieën of types beschikbaar.</p>
+                    }
+                    <div class="mb-3"><label class="form-label">Hoeveelheid</label><input name="Component.Amount" class="form-control" type="number" min="0" required /></div>
+                    <div class="mb-3"><label class="form-label">Min capaciteit</label><input name="MinCapacity" class="form-control" type="number" min="0" required /></div>
+                    <div class="mb-3"><label class="form-label">Max capaciteit</label><input name="MaxCapacity" class="form-control" type="number" min="1" required /></div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
-                    <button type="submit" class="btn btn-success">Toevoegen</button>
-                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button><button type="submit" class="btn btn-success">Toevoegen</button></div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Modal: component details -->
+<!-- Modal: create component-->
+<div class="modal fade" id="createComponentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="createComponentForm" method="post" asp-action="CreateComponentModal">
+                <div class="modal-header"><h5 class="modal-title">Nieuw Component</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Categorie</label>
+                        <select name="Category" class="form-select" required>
+                            @foreach (var c in ViewBag.Categories)
+                            {
+                                <option value="@c">@c</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <select name="Type" class="form-select" required>
+                            @foreach (var t in ViewBag.Types)
+                            {
+                                <option value="@t">@t</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Hoeveelheid</label><input name="Amount" class="form-control" type="number" min="0" required /></div>
+                    <div class="mb-3"><label class="form-label">Report</label><select name="ReportId" class="form-select" asp-items="@(new SelectList(ViewBag.Reports ?? new List<RoboStock.Models.Report>(), "Id", "Name"))" required></select></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button><button type="submit" class="btn btn-success">Toevoegen</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: box contents = component details -->
 <div class="modal fade" id="componentViewModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -128,180 +138,72 @@
     </div>
 </div>
 
-<!-- Modal: edit box -->
+<!-- Modal: component edit within box -->
 <div class="modal fade" id="editBoxModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content" id="editBoxContent">Laden...</div>
     </div>
 </div>
 
-<!-- Modal: delete box -->
+<!-- Modal: delete selected box -->
 <div class="modal fade" id="deleteBoxModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content text-center p-3">
-            <h5>Box verwijderen?</h5>
-            <div class="mt-3">
-                <button id="cancelDelBtn" class="btn btn-secondary me-2">Nee</button>
-                <button id="confirmDelBtn" class="btn btn-danger">Ja</button>
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h5>Box verwijderen?</h5>
+                <div class="mt-3">
+                    <button id="cancelDelBtn" class="btn btn-secondary me-2">Nee</button>
+                    <button id="confirmDelBtn" class="btn btn-danger">Ja</button>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
+
+
 @section Scripts {
     <script>
+
         let currentBoxId = 0;
+        // Create box
+        document.getElementById('createBox').addEventListener('click', () => new bootstrap.Modal(document.getElementById('createBoxModal')).show());
 
-        // Open create-modal
-        document.getElementById('createBox').addEventListener('click', async () => {
-            const error = document.getElementById('boxError');
-            error.style.display = 'none';
-            try {
-                const res = await fetch('/Boxes/CanCreateBox');
-                // If cabinet is full
-                if (!res.ok) {
-                    const msg = await res.text();
-                    error.textContent = msg;
-                    error.style.display = 'inline';
-                }
-            // If database connection isn't there
-            } catch (err) {
-                console.error(err);
-            }
-            new bootstrap.Modal(document.getElementById('createBoxModal')).show();
-        });
+        // Create component
+        document.getElementById('createComponent').addEventListener('click', () => new bootstrap.Modal(document.getElementById('createComponentModal')).show());
 
-        // Category / Type sliders
-        document.addEventListener('DOMContentLoaded', () => {
-            const makeNewCategory      = document.getElementById('makeNewCategory');
-            const existingCategorySel  = document.getElementById('existingCategorySelect');
-            const newCategoryInput     = document.getElementById('newCategoryInput');
-
-            const newTypeSwitchWrap    = document.getElementById('newTypeSwitchContainer');
-            const makeNewType          = document.getElementById('makeNewType');
-            const existingTypeSel      = document.getElementById('existingTypeSelect');
-            const newTypeInput         = document.getElementById('newTypeInput');
-
-            // Category toggle
-            makeNewCategory?.addEventListener('change', () => {
-                const makeNew = makeNewCategory.checked;
-                existingCategorySel.classList.toggle('d-none', makeNew);
-                newCategoryInput.classList.toggle('d-none', !makeNew);
-                newTypeSwitchWrap.classList.add('d-none');
-                makeNewType.checked = false;
-                newTypeInput.classList.add('d-none');
-                existingTypeSel.classList.remove('d-none');
-
-                if (makeNew) {
-                    existingTypeSel.classList.add('d-none');
-                    newTypeInput.classList.remove('d-none');
-                    newTypeInput.value = '';
-                } else {
-                    existingCategorySel.dispatchEvent(new Event('change'));
-                }
-            });
-
-            // Type toggle
-            makeNewType?.addEventListener('change', () => {
-                const makeNew = makeNewType.checked;
-                existingTypeSel.classList.toggle('d-none', makeNew);
-                newTypeInput.classList.toggle('d-none', !makeNew);
-                if (makeNew) newTypeInput.value = '';
-            });
-
-            // Load types when category changes
-            existingCategorySel?.addEventListener('change', async () => {
-                const cat = existingCategorySel.value;
-                if (!cat) {
-                    existingTypeSel.innerHTML = '<option value="">-- Selecteer type --</option>';
-                    return;
-                }
-                const res = await fetch(`/Components/GetTypesByCategory?category=${encodeURIComponent(cat)}`);
-                const types = await res.json();
-                existingTypeSel.innerHTML = '<option value="">-- Selecteer type --</option>';
-                types.forEach(t => {
-                    const opt = document.createElement('option');
-                    opt.value = t;
-                    opt.textContent = t;
-                    existingTypeSel.appendChild(opt);
-                });
-                existingTypeSel.classList.remove('d-none');
-                newTypeInput.classList.add('d-none');
-                newTypeSwitchWrap.classList.remove('d-none');
-            });
-        });
-
-        // Copy visible values into hidden fields before submit
-        document.getElementById('createBoxForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-                const catVis = document.getElementById('existingCategorySelect');
-                const catNew = document.getElementById('newCategoryInput');
-                document.getElementById('cat-send').value =
-                    !catVis.classList.contains('d-none') ? catVis.value.trim() : catNew.value.trim();
-
-                const typeVis = document.getElementById('existingTypeSelect');
-                const typeNew = document.getElementById('newTypeInput');
-                document.getElementById('type-send').value =
-                    !typeVis.classList.contains('d-none') ? typeVis.value.trim() : typeNew.value.trim();
-
-                        // Form handeling
-                const res = await fetch(e.target.action, { method: 'POST', body: new FormData(e.target) });
-
-                if (res.ok) {
-                    bootstrap.Modal.getInstance(document.getElementById('createBoxModal')).hide();
-                    location.reload();
-                } else {
-                    const msg = await res.text();
-                    alert(msg);
-                }
-            });
-
-        // Component detail modal
-        async function showComponentModal(componentId, boxId) {
+        // Show box contents = component details
+        async function showComponentModal(componentId) {
             const html = await fetch(`/Components/GetComponentDetails/${componentId}`).then(r => r.text());
             document.getElementById('componentContent').innerHTML = html;
-
-            const modal = document.getElementById('componentViewModal');
-            modal.dataset.boxId = boxId;
-            new bootstrap.Modal(modal).show();
+            
+            // Storing the box Id on the modal so buttons can read it
+            document.getElementById('componentModal').dataset.boxId =
+                document.querySelector(`tr[data-box-id][onclick*="${componentId}"]`)?.dataset.boxId;
+            new bootstrap.Modal(document.getElementById('componentModal')).show();
         }
 
         // Edit box
         document.getElementById('editBox').onclick = async () => {
-            const modal = document.getElementById('componentViewModal');
-            const boxId = modal.dataset.boxId;
-            if (!boxId) return;
-
-            const html = await fetch(`/Boxes/EditModal/${boxId}`).then(r => r.text());
+            const boxId = document.getElementById('componentModal').dataset.boxId;
+            const html  = await fetch(`/Boxes/EditModal/${boxId}`).then(r => r.text());
             document.getElementById('editBoxContent').innerHTML = html;
-
-            bootstrap.Modal.getInstance(modal).hide();
+            bootstrap.Modal.getInstance(document.getElementById('componentModal')).hide();
             new bootstrap.Modal(document.getElementById('editBoxModal')).show();
         };
-
-        // Delete box
+        
+        //Delete box
         document.getElementById('deleteBox').onclick = () => {
-            const modal = document.getElementById('componentViewModal');
-            const boxId = modal.dataset.boxId;
-            if (!boxId) return;
-
-            modal.dataset.pendingDeleteId = boxId;
-            bootstrap.Modal.getInstance(modal).hide();
+            const boxId = document.getElementById('componentModal').dataset.boxId;
+            bootstrap.Modal.getInstance(document.getElementById('componentModal')).hide();
             new bootstrap.Modal(document.getElementById('deleteBoxModal')).show();
         };
 
-        // Confirm delete
         document.getElementById('confirmDelBtn').addEventListener('click', async () => {
-            const modal = document.getElementById('componentViewModal');
-            const boxId = modal.dataset.pendingDeleteId;
-            if (!boxId) return;
-
+            const boxId = document.getElementById('componentModal').dataset.boxId;
             await fetch(`/Boxes/Delete/${boxId}`, { method: 'POST' });
             location.reload();
         });
-
-        // Cancel delete
         document.getElementById('cancelDelBtn').addEventListener('click', () =>
             bootstrap.Modal.getInstance(document.getElementById('deleteBoxModal')).hide());
     </script>

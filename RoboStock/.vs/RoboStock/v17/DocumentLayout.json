@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\boxes\\indexworker.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\boxes\\indexworker.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\reports\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\reports\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|c:\\users\\rickt\\source\\repos\\robostockrepos\\robostock\\views\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0AAA23A3-8FB9-4CEF-9759-C9839D51ED29}|RoboStock.csproj|solutionrelative:views\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -22,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 246,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
@@ -58,7 +66,33 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IndexWorker.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Boxes\\IndexWorker.cshtml",
+              "RelativeDocumentMoniker": "Views\\Boxes\\IndexWorker.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Boxes\\IndexWorker.cshtml",
+              "RelativeToolTip": "Views\\Boxes\\IndexWorker.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACMAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T20:34:40.953Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Reports\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Reports\\Dashboard.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T20:34:22.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Properties\\launchSettings.json",
@@ -70,7 +104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -82,7 +116,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\rickt\\source\\repos\\RoboStockRepos\\RoboStock\\Views\\Users\\Login.cshtml",
               "RelativeDocumentMoniker": "Views\\Users\\Login.cshtml",

@@ -33,44 +33,51 @@ namespace RoboStock.Controllers
         [HttpGet]
         public IActionResult GetDashboardData()
         {
-            //Dashboard for low boxes
-            var lowStockBoxes = _context.Boxes
-                .Include(b => b.Component)
-                .Include(b => b.Paternoster)
-                .Where(b => b.Component.Amount <= b.MinCapacity)
+            var boxes = _context.Boxes
                 .Select(b => new
                 {
-                    BoxId = b.Id,
-                    CabinetLocation = b.Paternoster.Location,
-                    Position = b.Position,
-                    Component = b.Component.Category + " - " + b.Component.Type,
-                    Quantity = b.Component.Amount
+                    id = b.Id,
+                    position = b.Position,
+                    component = b.Component.Type,
+                    quantity = b.Component.Amount,
+                    status = b.Component.Amount <= b.MinCapacity ? "Low" : "OK"
                 })
                 .ToList();
 
+            var paternosters = _context.PaternosterCabinets
+                .Select(p => new
+                {
+                    id = p.Id,
+                    location = p.Location,
+                    totalBoxes = p.Boxes.Count(),
+                    occupied = p.Boxes.Count(b => b.Component != null),
+                    available = p.Boxes.Count(b => b.Component == null)
+                })
+                .ToList();
 
-            var recentReservations = _context.Reservations
-               .Include(r => r.Component)
-               .Include(r => r.Order)
-               .OrderByDescending(r => r.Id)
-               .Take(10)
-               .Select(r => new
-               {
-                   r.Id,
-                   Component = r.Component.Category + " - " + r.Component.Type,
-                   r.Amount,
-                   Status = r.Status,
-                   OrderId = r.OrderId
-               })
-               .ToList();
+            var reports = _context.Reports
+                .OrderByDescending(r => r.GeneratedAt)
+                .Take(5)
+                .Select(r => new
+                {
+                    id = r.Id,
+                    type = r.Name,
+                    generatedAt = r.GeneratedAt.ToString("yyyy-MM-dd HH:mm")
+                })
+                .ToList();
 
-            return Json(new
-            {
-                boxes = lowStockBoxes,
-                reservations = recentReservations
-            });
+            var workers = _context.Users
+                .Where(u => u.AccessLevel == AccessLevel.Worker)
+                .Select(u => new
+                {
+                    name = u.Name,
+                    lastAction = "N/A", // placeholder until worker activity
+                    time = "—"
+                })
+                .ToList();
+
+            return Json(new { boxes, paternosters, reports, workers });
         }
-
 
 
         // GET: Reports

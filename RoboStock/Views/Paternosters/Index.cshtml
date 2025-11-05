@@ -2,86 +2,26 @@
 
 <h1>Alle Kasten</h1>
 
-<a class="create btn btn-primary" asp-controller="Paternosters" asp-action="Create">Nieuwe Kast Instellen</a>
-
+<button class="create btn btn-primary">Nieuwe Kast Instellen</button>
+<button class="delete btn btn-primary">Kast Verwijderen</button>
+<button class="edit btn btn-primary">Kast Aanpassen</button>
 <p>
     <table class="table table-hover align-middle">
         <thead class="table-light">
             <tr>
                 <th>Locatie</th>
                 <th>Capaciteit</th>
-                <th>Actieve boxen</th>
-                <th>Aanpassen/Verwijderen</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var item in Model)
             {
-                var activeBoxes = (ViewBag.ActiveBoxCounts as Dictionary<int, int>)[item.Id];
                 <tr style="cursor:pointer"
                     onclick="window.location.href='@Url.Action("Index", "Boxes", new { paternosterId = item.Id })'">
                     <td>@item.Location</td>
                     <td>@item.Capacity</td>
-                    <td>@activeBoxes</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
-                        <button class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash deleteCabinetBtn" data-cabinet-id="@item.Id"></button>
-                    </td>
                 </tr>
             }
         </tbody>
     </table>
 </p>
-
-<!-- Delete cabinet -->
-<div class="modal fade" id="deleteCabinetModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-body text-center">
-                <h5>Kast verwijderen?</h5>
-                <h6>Note: Als er nog boxen in staan kan de kast niet worden verwijdered.</h6>
-                <div class="mt-3">
-                    <button id="cancelDelBtn" class="btn btn-secondary me-2">Nee</button>
-                    <button id="confirmDelBtn" class="btn btn-danger">Ja</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        let cabinetIdToDelete = null;
-
-        // Make all rows clickable except buttons
-        document.querySelectorAll('.paternoster-row').forEach(row => {
-            row.addEventListener('click', e => {
-                if (e.target.closest('button, a')) return;
-                const url = row.dataset.url;
-                if (url) window.location.href = url;
-            });
-        });
-
-        // Open modal on button click
-        document.querySelectorAll('.deleteCabinetBtn').forEach(btn => {
-            btn.addEventListener('click', e => {
-                e.stopPropagation();
-                cabinetIdToDelete = btn.dataset.cabinetId;
-                new bootstrap.Modal(document.getElementById('deleteCabinetModal')).show();
-            });
-        });
-
-        // Confirm delete
-        document.getElementById('confirmDelBtn').addEventListener('click', async () => {
-            if (!cabinetIdToDelete) return;
-                  const res = await fetch(`/Paternosters/Delete/${cabinetIdToDelete}`, { method: 'POST' });
-            if (res.ok) location.reload();
-            else alert('Verwijderen mislukt.');
-        });
-
-        // Cancel delete
-        document.getElementById('cancelDelBtn').addEventListener('click', () => {
-            bootstrap.Modal.getInstance(document.getElementById('deleteCabinetModal')).hide();
-        });
-    </script>
-}

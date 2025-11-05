@@ -1,63 +1,14 @@
 ﻿@model RoboStock.Models.Box
 
-<form asp-action="Edit" method="post">
+<form asp-action="EditModal" method="post">
     <input asp-for="Id" type="hidden" />
     <input asp-for="PaternosterId" type="hidden" />
-    <div class="modal-header">
-        <h5 class="modal-title">Box aanpassen</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-    </div>
+    <div class="modal-header"><h5 class="modal-title">Box aanpassen</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
-        <div class="mb-3">
-            <label class="form-label">Categorie</label>
-            <input asp-for="Component.Category" class="form-control" readonly />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Type</label>
-            <input asp-for="Component.Type" class="form-control" readonly />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Positie</label>
-            <input asp-for="Position" class="form-control" required />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Min capaciteit</label>
-            <input asp-for="MinCapacity" class="form-control" required />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Max capaciteit</label>
-            <input asp-for="MaxCapacity" class="form-control" required />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Hoeveelheid</label>
-            <input asp-for="Component.Amount" class="form-control" required />
-        </div>
+        <div class="mb-3"><label class="form-label">Positie</label><input asp-for="Position" class="form-control" required /></div>
+        <div class="mb-3"><label class="form-label">Min capaciteit</label><input asp-for="MinCapacity" class="form-control" required /></div>
+        <div class="mb-3"><label class="form-label">Max capaciteit</label><input asp-for="MaxCapacity" class="form-control" required /></div>
+        <div class="mb-3"><label class="form-label">Hoeveelheid</label><input asp-for="Component.Amount" class="form-control" required /></div>
     </div>
-
-    <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
-        <button type="submit" class="btn btn-success">Opslaan</button>
-    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button><button type="submit" class="btn btn-success">Opslaan</button></div>
 </form>
-
-@section Scripts {
-    <script>
-        document.querySelector('#editBoxContent form')?.addEventListener('submit', async e => {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            const res = await fetch(e.target.action, { method: 'POST', body: fd });
-            if (res.ok) {
-                bootstrap.Modal.getInstance(document.getElementById('editBoxModal')).hide();
-                location.reload();
-            } else {
-                alert('Opslaan mislukt.');
-            }
-        });
-    </script>
-}
-

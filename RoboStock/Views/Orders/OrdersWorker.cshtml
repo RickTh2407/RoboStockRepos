@@ -117,27 +117,38 @@
 
 @section Scripts {
     <script>
-        let currentOrderId = 0;
+        let currentOrderId = null;
 
+<<<<<<< HEAD
         // Handle row clicks and open order details (added some console logs for testing)
                         console.log('attaching order rows');
+=======
+        // Handle row clicks (open order details)
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         document.querySelectorAll('.order-row').forEach(row => {
-            console.log('row found', row.dataset.orderId);
             row.addEventListener('click', async () => {
+<<<<<<< HEAD
                 console.log('row clicked', row.dataset.orderId);
                 currentOrderId = row.dataset.orderId;
 
                 // fetch partial view
+=======
+                currentOrderId = row.getAttribute('data-order-id');
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 const response = await fetch(`/Orders/GetOrderDetails/${currentOrderId}`);
                 const html = await response.text();
                 document.getElementById('order-details-content').innerHTML = html;
 
+<<<<<<< HEAD
                 // fetch JSON for order
                 const responseAgain = await fetch(`/Orders/GetOrderWithComponents/${currentOrderId}`)
                 const data = await responseAgain.json();
 
                 // update labels
                 document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId} - ${data.type}`;
+=======
+                document.getElementById('orderDetailsLabel').innerText = `Productieorder ${currentOrderId}`;
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
                 new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
             });
         });
@@ -176,7 +187,7 @@
             const payload = Array.from(document.querySelectorAll('#reservation-table-body tr'))
                 .map(tr => ({
                     orderId: currentOrderId,
-                    componentId: parseInt(tr.dataset.cid),
+                    componentId: tr.dataset.cid,
                     toReserve: parseInt(tr.querySelector('.qty-value').textContent)
                 }))
                 .filter(x => x.toReserve > 0);
@@ -190,16 +201,13 @@
         // Confirm reservation modal
         document.addEventListener('click', e => {
             if (e.target.id === 'confirmBtn') {
-                const payload = window.reservationPayload;
-                if (!payload?.length) return;
+                if (!window.reservationPayload?.length) return;
 
-                console.log('sending', payload);
                 fetch(`/Orders/MarkAsWaiting/${currentOrderId}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                })
-                .then(() => location.reload());
+                    body: JSON.stringify(window.reservationPayload)
+                }).then(() => location.reload());
             }
 
             if (e.target.id === 'cancelBtn') {

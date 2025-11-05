@@ -26,7 +26,6 @@ namespace RoboStock.Models
         {
             List<string> listedStatuses = new List<string>();
             listedStatuses.Add("Aangevraagd");
-            listedStatuses.Add("Besteld");
             listedStatuses.Add("Ligt klaar");
             listedStatuses.Add("Afgerond");
             return listedStatuses;

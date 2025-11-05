@@ -13,8 +13,8 @@ namespace RoboStock.Models
         public ICollection<Box> Boxes { get; set; } = new List<Box>();
 
         [ForeignKey("Report")]
-        public int? ReportId { get; set; }
-        public Report? Report { get; set; }
+        public int ReportId { get; set; }
+        public Report Report { get; set; }
 
     }
 }

@@ -24,8 +24,8 @@ namespace RoboStock.Data
         {
             //Specify Box
             modelBuilder.Entity<Box>()
-                .HasIndex(b => new { b.PaternosterId, b.Position })
-                .IsUnique();
+                .Property(v => v.Position)
+                .HasMaxLength(30);
 
             modelBuilder.Entity<Box>()
                 .HasOne(v => v.Component)
@@ -49,12 +49,12 @@ namespace RoboStock.Data
             Box boxEntity = new Box()
             {
                 Id = 1,
-                Position = 1,
+                Position = "1",
                 MaxCapacity = 200,
                 MinCapacity = 5,
                 PaternosterId = 1,
                 ComponentId = 1,
-                ReportId = null
+                ReportId = 1
             };
             modelBuilder.Entity<Box>()
                 .HasData(boxEntity);
@@ -93,10 +93,6 @@ namespace RoboStock.Data
                 .HasMaxLength(30);
 
             modelBuilder.Entity<Component>()
-                .HasIndex(c => new { c.Category, c.Type })
-                .IsUnique();
-
-            modelBuilder.Entity<Component>()
                 .HasOne(v => v.Report)
                 .WithMany()
                 .HasForeignKey(v => v.ReportId);
@@ -108,7 +104,7 @@ namespace RoboStock.Data
                 Type = "A",
                 Category = "Schroeven",
                 Amount = 1,
-                ReportId = null
+                ReportId = 1
             };
             modelBuilder.Entity<Component>()
                 .HasData(componentEntity);
@@ -146,7 +142,7 @@ namespace RoboStock.Data
                 Id = 1,
                 Location = "A",
                 Capacity = 100,
-                ReportId = null
+                ReportId = 1
             };
             modelBuilder.Entity<Paternoster>()
                 .HasData(paternosterEntity);

@@ -1,6 +1,10 @@
 {
   "Version": 1,
+<<<<<<< HEAD
   "Hash": "T87ClU4LmAP2y2384u+OeNmP0dPVdJsyG7g1nVjQLZM=",
+=======
+  "Hash": "KTRxd5W0xzWAVONyOpDYBj2fTchaYthj503ABWAtT24=",
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
   "Source": "RoboStockAPI",
   "BasePath": "_content/RoboStockAPI",
   "Mode": "Default",
@@ -10914,7 +10918,11 @@
         },
         {
           "Name": "Last-Modified",
+<<<<<<< HEAD
           "Value": "Wed, 05 Nov 2025 19:30:41 GMT"
+=======
+          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         }
       ],
       "EndpointProperties": [
@@ -10951,7 +10959,11 @@
         },
         {
           "Name": "Last-Modified",
+<<<<<<< HEAD
           "Value": "Wed, 05 Nov 2025 19:30:41 GMT"
+=======
+          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         }
       ],
       "EndpointProperties": [
@@ -10996,7 +11008,11 @@
         },
         {
           "Name": "Last-Modified",
+<<<<<<< HEAD
           "Value": "Wed, 05 Nov 2025 19:30:42 GMT"
+=======
+          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         },
         {
           "Name": "Link",
@@ -11045,7 +11061,11 @@
         },
         {
           "Name": "Last-Modified",
+<<<<<<< HEAD
           "Value": "Wed, 05 Nov 2025 19:30:42 GMT"
+=======
+          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
+>>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
         },
         {
           "Name": "Link",

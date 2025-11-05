@@ -4,47 +4,39 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Nieuwe Kast Instellen</h1>
+<h1>Create</h1>
 
 <h4>Paternoster</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
-            <div class="alert alert-info">
-                De volgende letter wordt voorgesteld. U kunt deze wijzigen.
-            </div>
-
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label>Locatie (volgende letter voorgesteld)</label>
-                <input asp-for="Location" class="form-control" value="@ViewBag.SuggestedLetter" />
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
                 <span asp-validation-for="Location" class="text-danger"></span>
             </div>
-            
-            <br />
-
             <div class="form-group">
-                <label>Maximale hoeveelheid boxen</label>
-                <input asp-for="Capacity" class="form-control" min="1" />
-                <small class="form-text text-muted">Bijvoorbeeld 20, 50, 100...</small>
+                <label asp-for="Capacity" class="control-label"></label>
+                <input asp-for="Capacity" class="form-control" />
                 <span asp-validation-for="Capacity" class="text-danger"></span>
             </div>
-            
-            <br />
-
             <div class="form-group">
-                <input type="submit" value="Maak kast aan" class="btn btn-primary" />
-                
-                <hr />
-
-                <a asp-action="Index" class="btn btn-outline ms-2">Annuleren en terug naar overzicht</a>
+                <label asp-for="ReportId" class="control-label"></label>
+                <select asp-for="ReportId" class ="form-control" asp-items="ViewBag.ReportId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
