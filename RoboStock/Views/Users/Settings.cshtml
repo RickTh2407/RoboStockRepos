@@ -1,6 +1,38 @@
 ﻿@model RoboStock.Models.User
+@inject IHttpContextAccessor HttpContextAccessor
 @{
     ViewData["Title"] = "Settings";
+    var user = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
+    var accessLevel = HttpContextAccessor.HttpContext?.Session.GetString("AccessLevel");
+    bool isLoggedIn = !string.IsNullOrEmpty(user);
 }
 
 <h1>Mijn Account</h1>
+
+<br />
+
+<h5>Naam gebruiker: @user</h5>
+
+<br />
+@if (accessLevel == AccessLevel.Worker.ToString())
+{
+    <h5>Account type: Medewerker</h5>
+    <body>
+        <br />
+        <p>Uw account heeft gelimiteerde mogelijkheden en kan alleen worden gebruikt voor het verwerken van productieorders, aanmaken van reservaties en het inzien van het inventaris.</p>
+        <br />
+        <p>Voor veranderingen van bepaalde instellingen in uw account, moet dit worden aangekaart bij de beheerder.</p>
+    </body>
+}
+else if (accessLevel == AccessLevel.Administrator.ToString())
+{
+    <h5>Account type: Beheerder</h5>
+    <body>
+        <br />
+        <p>Uw account heeft volledig toegang tot alle functies.</p>
+        <br />
+        <p>Het enige wat niet kan is productieorders verwerken.</p>
+        <br />
+        <p>Om zelf toegang te verlenen om werkzaamheden te verrichten op magazijnwerkzaamheden moet er een medewerkers account worden aangemaakt.</p>
+    </body>
+}

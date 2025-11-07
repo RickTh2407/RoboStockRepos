@@ -67,6 +67,11 @@
             btn.addEventListener('click', e => {
                 e.stopPropagation();
                 cabinetIdToDelete = btn.dataset.cabinetId;
+
+                const cabinetLetter = btn.closest('tr').querySelector('td').innerText;
+                document.querySelector('#deleteCabinetModal h5').innerText =
+                `Kast '${cabinetLetter}' verwijderen?`;
+
                 new bootstrap.Modal(document.getElementById('deleteCabinetModal')).show();
             });
         });

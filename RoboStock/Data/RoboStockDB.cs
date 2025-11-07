@@ -116,8 +116,9 @@ namespace RoboStock.Data
             //Specify Order
             modelBuilder.Entity<Order>()
                 .HasOne(v => v.User)
-                .WithMany()
-                .HasForeignKey(v => v.UserId);
+                .WithMany(u => u.Orders)
+                .HasForeignKey(v => v.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             //Data seed Order
             Order orderEntity = new Order()

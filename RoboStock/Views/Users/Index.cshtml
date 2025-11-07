@@ -41,12 +41,28 @@
 
             <td>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-pencil-square"></a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash"></a>
+                    <button class="btn btn-sm btn-outline-secondary ms-2 bi bi-trash deleteUserBtn" data-user-id="@item.Id"></button>
             </td>
         </tr>
     }
     </tbody>
 </table>
+
+<!-- Delete user -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h5>Gebruiker '{Naam}' verwijderen?</h5>
+                <div class="mt-3">
+                    <button id="cancelDelBtn" class="btn btn-secondary me-2">Nee</button>
+                    <button id="confirmDelBtn" class="btn btn-danger">Ja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 @section Scripts {
     <script>
@@ -73,6 +89,32 @@
                     icon.classList.add('bi-eye-slash');
                 }
             });
+        });
+        // Open modal on button click
+        document.querySelectorAll('.deleteUserBtn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                userIdToDelete = btn.dataset.userId;
+
+                const userName = btn.closest('tr').querySelector('td').innerText;
+                document.querySelector('#deleteUserModal h5').innerText =
+                `Gebruiker '${userName}' verwijderen?`;
+
+                new bootstrap.Modal(document.getElementById('deleteUserModal')).show();
+            });
+        });
+
+        // Confirm delete
+        document.getElementById('confirmDelBtn').addEventListener('click', async () => {
+            if (!userIdToDelete) return;
+                  const res = await fetch(`/Users/Delete/${UserIdToDelete}`, { method: 'POST' });
+            if (res.ok) location.reload();
+            else alert('Verwijderen mislukt.');
+        });
+
+        // Cancel delete
+        document.getElementById('cancelDelBtn').addEventListener('click', () => {
+            bootstrap.Modal.getInstance(document.getElementById('deleteUserModal')).hide();
         });
     </script>
 }

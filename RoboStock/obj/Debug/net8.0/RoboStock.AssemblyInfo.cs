@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RoboStock")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8ba2302e476940ce40e1db6d7cb853cf9eafd4d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+98bbf49143d183f0e6b1d6a7d19b4c1570f6f0c1")]
 [assembly: System.Reflection.AssemblyProductAttribute("RoboStock")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RoboStock")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

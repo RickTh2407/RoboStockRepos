@@ -15,8 +15,8 @@ namespace RoboStock.Models
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
         
         [ForeignKey("User")]
-        public int UserId { get; set; }
-        public User User { get; set; }
+        public int? UserId { get; set; }
+        public virtual User? User { get; set; }
 
         public static List<string> StatusList()
         {

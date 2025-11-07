@@ -94,36 +94,6 @@ namespace RoboStock.Controllers
             return View(boxes);
         }
 
-        // GET: Boxes/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var box = await _context.Boxes
-                .Include(b => b.Component)
-                .Include(b => b.Paternoster)
-                .Include(b => b.Report)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (box == null)
-            {
-                return NotFound();
-            }
-
-            return View(box);
-        }
-
-        // GET: Boxes/Create
-        public IActionResult Create()
-        {
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name");
-            ViewData["PaternosterId"] = new SelectList(_context.PaternosterCabinets, "Id", "Location");
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type");
-            return View();
-        }
-
         // POST: Boxes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
@@ -133,7 +103,7 @@ namespace RoboStock.Controllers
         {
             ModelState.Remove(nameof(box.Paternoster));
 
-            // If user cleared the box, inject next number
+            // If user cleared the box, pick next number
             if (box.Position == 0)
             {
                 box.Position = await _context.Boxes

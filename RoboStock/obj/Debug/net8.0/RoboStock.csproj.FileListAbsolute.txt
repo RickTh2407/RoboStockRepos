@@ -552,10 +552,10 @@ C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticweba
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.RoboStock.props
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.RoboStock.props
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.pack.json
-C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\RoboStock.csproj.Up2Date
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\RoboStock.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\refint\RoboStock.dll
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\RoboStock.pdb
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\RoboStock.genruntimeconfig.cache
 C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\ref\RoboStock.dll
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

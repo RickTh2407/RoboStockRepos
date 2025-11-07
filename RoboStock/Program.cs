@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using RoboStock.Data;
 
 namespace RoboStock
@@ -14,11 +15,22 @@ namespace RoboStock
 
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddDistributedMemoryCache();
+
             builder.Services.AddSession(options =>
             {
                 options.IdleTimeout = TimeSpan.FromMinutes(60);
                 options.Cookie.HttpOnly = true;
                 options.Cookie.IsEssential = true;
+                options.Cookie.SameSite = SameSiteMode.None;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            });
+
+            builder.Services.AddAntiforgery(options =>
+            {
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
+                options.Cookie.SameSite = SameSiteMode.None;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             });
 
             var app = builder.Build();
@@ -34,9 +46,9 @@ namespace RoboStock
             app.UseStaticFiles();
 
             app.UseRouting();
-
             app.UseSession();
             app.UseAuthorization();
+            app.UseAntiforgery();
 
             app.MapControllerRoute(
                 name: "default",

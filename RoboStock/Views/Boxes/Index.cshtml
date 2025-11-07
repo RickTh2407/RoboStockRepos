@@ -284,6 +284,14 @@
         document.getElementById('deleteBox').onclick = () => {
             const modal = document.getElementById('componentViewModal');
             const boxId = modal.dataset.boxId;
+
+            const row = document.querySelector(`tr[data-box-id="${boxId}"]`);
+            const boxNumber = row ? row.querySelector('td').innerText : '?';
+
+            document.querySelector('#deleteBoxModal h5').innerText =
+                `Box ${boxNumber} verwijderen?`;
+
+            // safety check
             if (!boxId) return;
 
             modal.dataset.pendingDeleteId = boxId;

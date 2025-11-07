@@ -13,22 +13,25 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
+                <label asp-for="Name" class="control-label">Naam</label>
                 <input asp-for="Name" class="form-control" />
                 <span asp-validation-for="Name" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <label asp-for="Password" class="control-label"></label>
+                <label asp-for="Password" class="control-label">Wachtwoord</label>
                 <input asp-for="Password" class="form-control" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <label asp-for="AccessLevel" class="control-label"></label>
+                <label asp-for="AccessLevel" class="control-label">Account type</label>
                 <select asp-for="AccessLevel"
                         class="form-control"
                         asp-items="Html.GetEnumSelectList<RoboStock.Models.AccessLevel>()"></select>
                 <span asp-validation-for="AccessLevel" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
