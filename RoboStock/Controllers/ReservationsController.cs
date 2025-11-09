@@ -16,10 +16,12 @@ namespace RoboStock.Controllers
 
         public ReservationsController(RoboStockDB context)
         {
+            // Dependency injection
             _context = context;
         }
 
         // GET: Reservations
+        // Collects all reservations and includes the possibility to see all finished up reservations
         public async Task<IActionResult> Index(bool showFinished = false)
         {
             if (!showFinished)
@@ -49,27 +51,8 @@ namespace RoboStock.Controllers
             }     
         }
 
-        // GET: Reservations/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var reservation = await _context.Reservations
-                .Include(r => r.Component)
-                .Include(r => r.Order)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (reservation == null)
-            {
-                return NotFound();
-            }
-
-            return View(reservation);
-        }
-
         // GET: Reservations/ReservationDetails
+        // Collects reservations for display for a modal + option to show finished up reservations
         public async Task<IActionResult> GetReservationDetails(int id, bool showFinished = false)
         {
             if (!showFinished)
@@ -104,6 +87,8 @@ namespace RoboStock.Controllers
             }
         }
 
+        // GET: Reservations/GetReservationStatus
+        // Get the status and accessLevel for display purposes (json again for live-updates)
         [HttpGet]
         public async Task<IActionResult> GetReservationStatus(int id)
         {
@@ -122,6 +107,8 @@ namespace RoboStock.Controllers
             });
         }
 
+        // POST: Reservations/MarkAsOrdered
+        // Change status of reservation to 'ordered'
         [HttpPost]
         public async Task<IActionResult> MarkAsOrdered(int id)
         {
@@ -136,6 +123,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
+        // POST: MarkAsArrived
+        // Change status of reservation to 'arrived'
         [HttpPost]
         public async Task<IActionResult> MarkAsArrived(int id)
         {
@@ -150,6 +139,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
+        // POST: MarkAsFinished
+        // Change status of reservation to 'finished'
         [HttpPost]
         public async Task<IActionResult> MarkAsFinished(int id)
         {
@@ -173,17 +164,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
-        // GET: Reservations/Create
-        public IActionResult Create()
-        {
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name");
-            ViewData["OrderId"] = new SelectList(_context.Orders, "Id", "Status");
-            return View();
-        }
-
         // POST: Reservations/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // can be deleted??? ♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫????
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Amount,OrderId,ComponentId,Status")] Reservation reservation)
@@ -197,101 +179,6 @@ namespace RoboStock.Controllers
             ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", reservation.ComponentId);
             ViewData["OrderId"] = new SelectList(_context.Orders, "Id", "Status", reservation.OrderId);
             return View(reservation);
-        }
-
-        // GET: Reservations/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var reservation = await _context.Reservations.FindAsync(id);
-            if (reservation == null)
-            {
-                return NotFound();
-            }
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", reservation.ComponentId);
-            ViewData["OrderId"] = new SelectList(_context.Orders, "Id", "Status", reservation.OrderId);
-            return View(reservation);
-        }
-
-        // POST: Reservations/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Amount,OrderId,ComponentId,Status")] Reservation reservation)
-        {
-            if (id != reservation.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(reservation);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!ReservationExists(reservation.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", reservation.ComponentId);
-            ViewData["OrderId"] = new SelectList(_context.Orders, "Id", "Status", reservation.OrderId);
-            return View(reservation);
-        }
-
-        // GET: Reservations/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var reservation = await _context.Reservations
-                .Include(r => r.Component)
-                .Include(r => r.Order)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (reservation == null)
-            {
-                return NotFound();
-            }
-
-            return View(reservation);
-        }
-
-        // POST: Reservations/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var reservation = await _context.Reservations.FindAsync(id);
-            if (reservation != null)
-            {
-                _context.Reservations.Remove(reservation);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        private bool ReservationExists(int id)
-        {
-            return _context.Reservations.Any(e => e.Id == id);
         }
     }
 }

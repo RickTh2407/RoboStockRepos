@@ -22,7 +22,8 @@ namespace RoboStock.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //Specify Box
+            // Specify Box
+            // Ensures that every box belongs to a cabinet and contains one component + makes sure that there is an unique position
             modelBuilder.Entity<Box>()
                 .HasIndex(b => new { b.PaternosterId, b.Position })
                 .IsUnique();
@@ -45,7 +46,7 @@ namespace RoboStock.Data
                 .HasForeignKey(v => v.ReportId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //Data seed Box
+            // Data seed Box
             Box boxEntity = new Box()
             {
                 Id = 1,
@@ -59,7 +60,8 @@ namespace RoboStock.Data
             modelBuilder.Entity<Box>()
                 .HasData(boxEntity);
 
-            //Specify ComponentOrder
+            // Specify ComponentOrder
+            // Specifies on a many-to-many relationship
             modelBuilder.Entity<ComponentOrder>()
                 .HasKey(v => new { v.OrderId, v.ComponentId });
 
@@ -73,7 +75,7 @@ namespace RoboStock.Data
                 .WithMany(c => c.Orders)
                 .HasForeignKey(v => v.ComponentId);
 
-            //Data seed ComponentOrder
+            // Data seed ComponentOrder
             ComponentOrder componentOrderEntity = new ComponentOrder()
             {
                 ComponentId = 1,
@@ -83,7 +85,8 @@ namespace RoboStock.Data
             modelBuilder.Entity<ComponentOrder>()
                 .HasData(componentOrderEntity);
 
-            //Specify Component
+            // Specify Component
+            // Specifies that each component can appear in multiple boxes and orders + category and types combo is unique
             modelBuilder.Entity<Component>()
                 .Property(v => v.Type)
                 .HasMaxLength(30);
@@ -101,7 +104,7 @@ namespace RoboStock.Data
                 .WithMany()
                 .HasForeignKey(v => v.ReportId);
 
-            //Data seed Component
+            // Data seed Component
             Component componentEntity = new Component()
             {
                 Id = 1,
@@ -113,14 +116,15 @@ namespace RoboStock.Data
             modelBuilder.Entity<Component>()
                 .HasData(componentEntity);
 
-            //Specify Order
+            // Specify Order
+            // Specifies that each order belongs to a user (the warehouse-worker in this case) + deleting a user will not delete the assigned orders
             modelBuilder.Entity<Order>()
                 .HasOne(v => v.User)
                 .WithMany(u => u.Orders)
                 .HasForeignKey(v => v.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //Data seed Order
+            // Data seed Order
             Order orderEntity = new Order()
             {
                 Id = 1,
@@ -131,7 +135,8 @@ namespace RoboStock.Data
             modelBuilder.Entity<Order>()
                 .HasData(orderEntity);
 
-            //Specify Paternoster
+            // Specify Paternoster
+            // Specifies that a cabinet can have many boxes
             modelBuilder.Entity<Paternoster>()
                 .Property(v => v.Location)
                 .HasMaxLength(10);
@@ -141,7 +146,7 @@ namespace RoboStock.Data
                 .WithMany()
                 .HasForeignKey(v => v.ReportId);
 
-            //Data seed Paternoster
+            // Data seed Paternoster
             Paternoster paternosterEntity = new Paternoster()
             {
                 Id = 1,
@@ -152,12 +157,13 @@ namespace RoboStock.Data
             modelBuilder.Entity<Paternoster>()
                 .HasData(paternosterEntity);
 
-            //Specify Report
+            // Specify Report
+            // Specifies report... for now only used for monitoring purposes (now for the dashboards and later on for generated reports of the cabinets)
             modelBuilder.Entity<Report>()
                 .Property(v => v.Name)
                 .HasMaxLength(30);
 
-            //Data seed Report
+            // Data seed Report
             Report reportEntity = new Report()
             {
                 Id = 1,
@@ -167,7 +173,8 @@ namespace RoboStock.Data
             modelBuilder.Entity<Report>()
                 .HasData(reportEntity);
 
-            //Specify Reservation
+            // Specify Reservation
+            // Specifies that reservation belongs to an order and a component
             modelBuilder.Entity<Reservation>()
                 .HasOne(v => v.Order)
                 .WithMany(c => c.Reservations)
@@ -178,7 +185,7 @@ namespace RoboStock.Data
                 .WithMany(c => c.Reservations)
                 .HasForeignKey(r => r.ComponentId);
 
-            //Data seed Reservation
+            // Data seed Reservation
             Reservation reservationEntity = new Reservation()
             {
                 Id = 1,
@@ -190,7 +197,8 @@ namespace RoboStock.Data
             modelBuilder.Entity<Reservation>()
                 .HasData(reservationEntity);
 
-            //Specify User
+            // Specify User
+            // Makes it easier to create a cookie based on a string
             modelBuilder.Entity<User>()
                 .Property(v => v.Name)
                 .HasMaxLength(30);
@@ -203,7 +211,7 @@ namespace RoboStock.Data
                 .Property(u => u.AccessLevel)
                 .HasConversion<string>();
 
-            //Data seed User
+            // Data seed User
             User userEntity = new User()
             {
                 Id = 1,

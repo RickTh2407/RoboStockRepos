@@ -38,7 +38,7 @@ namespace RoboStock
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler("/Reports/Error");
                 app.UseHsts();
             }
 

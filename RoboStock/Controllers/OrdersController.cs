@@ -19,10 +19,12 @@ namespace RoboStock.Controllers
 
         public OrdersController(RoboStockDB context)
         {
+            // Dependency injection
             _context = context;
         }
 
         // GET: Orders/Index
+        // Displays all orders with their respectful users and components for admins
         public async Task<IActionResult> Index()
         {
             var orders = await _context.Orders
@@ -35,6 +37,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Orders/OrdersWorker
+        // Displays all orders assigned to the logged-in warehouse-worker + a filter button to show all unnecesary completed orders
         public async Task<IActionResult> OrdersWorker(bool showCompleted = false)
         {
             var username = HttpContext.Session.GetString("UserName");
@@ -73,6 +76,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Orders/GetOrderDetails/5
+        // Loads all detailed info for an order like components, their requested amounts and related cabinets (so the workers doesn't need to search for so long or start remembering every component's location like a Dark Souls veteran)
         public async Task<IActionResult> GetOrderDetails(int id)
         {
             var order = await _context.Orders
@@ -88,6 +92,7 @@ namespace RoboStock.Controllers
         }
 
         // POST: Orders/MarkAsCompleted/5
+        // Updates the order's status, which results into subtracting the amount within the box, or adding to it, depending on the order type
         [HttpPost]
         public async Task<IActionResult> MarkAsCompleted(int id)
         {
@@ -122,6 +127,7 @@ namespace RoboStock.Controllers
         }
 
         // GET /Orders/GetReservationRows/5
+        // Loads the form to select what the warehouse-worker is missing for their active orders
         public async Task<IActionResult> GetReservationRows(int id)
         {
             var rows = await _context.ComponentOrder
@@ -138,14 +144,16 @@ namespace RoboStock.Controllers
             return PartialView("_ReservationRowsPartial", rows);
         }
 
+        //POST: Orders/MarkAsWaiting/5
+        // Marks an order's status as waiting and stores a reservation for the needed components
         [HttpPost]
         public async Task<IActionResult> MarkAsWaiting(int id, [FromBody] JsonElement[] lines)
         {
             Console.WriteLine($"Received {lines.Length} lines");
-            foreach (var je in lines)
+            foreach (var i in lines)
             {
-                int cmpId = je.GetProperty("componentId").GetInt32();
-                int toReserve = je.GetProperty("toReserve").GetInt32();
+                int cmpId = i.GetProperty("componentId").GetInt32();
+                int toReserve = i.GetProperty("toReserve").GetInt32();
 
                 if (toReserve <= 0) continue;
 
@@ -165,26 +173,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
-        // GET: Orders/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var order = await _context.Orders
-                .Include(o => o.User)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-
-            return View(order);
-        }
-
         // GET: Orders/Create
+        // Loads the form for creating a new order + loads list of warehouse-workers and active component categories and corresponding types
         public async Task<IActionResult> Create()
         {
             var worker = await _context.Users
@@ -203,8 +193,7 @@ namespace RoboStock.Controllers
         }
 
         // POST: Orders/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Creates a new order from earlier requested info inside of the GET part
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(int userId, string type, List<ComponentOrder> components)
@@ -238,7 +227,8 @@ namespace RoboStock.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        // GET: Orders/GetComponentsForCategory
+        // Collects all components for a dropdown list
         [HttpGet]
         public async Task<IActionResult> GetComponentsForCategory(string category)
         {
@@ -254,6 +244,8 @@ namespace RoboStock.Controllers
             return Json(comps);
         }
 
+        // GET: Orders/GetOrderWithComponents
+        // Retrieves all components from a selected order
         [HttpGet]
         public async Task<IActionResult> GetOrderWithComponents(int id)
         {
@@ -285,6 +277,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Orders/EditModal/5
+        // Loads the order + associated components into modal for editing + list loads
         public async Task<IActionResult> EditModal(int id)
         {
             var order = await _context.Orders
@@ -309,6 +302,8 @@ namespace RoboStock.Controllers
             return PartialView("_OrderEditPartial", order);
         }
 
+        // POST: Order/EditSave
+        // Saves edits from the modal
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditSave(int Id, int UserId, List<ComponentOrder> components)
@@ -362,6 +357,7 @@ namespace RoboStock.Controllers
         }
 
         // POST: Orders/Delete/5
+        // Deletes the order by Id
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
@@ -373,21 +369,6 @@ namespace RoboStock.Controllers
             await _context.SaveChangesAsync();
 
             return Ok(new { message = "Order deleted successfully" });
-        }
-
-        // POST: Orders/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var order = await _context.Orders.FindAsync(id);
-            if (order != null)
-            {
-                _context.Orders.Remove(order);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
         }
 
         private bool OrderExists(int id)

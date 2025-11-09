@@ -1,6 +1,7 @@
 ﻿@using RoboStock.Models
 @inject IHttpContextAccessor HttpContextAccessor
 @{
+    <!-- Cookie data  -->
     var user = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
     var accessLevel = HttpContextAccessor.HttpContext?.Session.GetString("AccessLevel");
     bool isLoggedIn = !string.IsNullOrEmpty(user);

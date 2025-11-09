@@ -16,10 +16,12 @@ namespace RoboStock.Controllers
 
         public PaternostersController(RoboStockDB context)
         {
+            // Dependency injection
             _context = context;
         }
 
         // GET: Paternosters for admins
+        // Collects all cabinets with their amount of boxes for admin's
         public async Task<IActionResult> Index()
         {
             var cabinets = await _context.PaternosterCabinets
@@ -38,6 +40,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Paternosters for workers
+        // Collects all cabinets for the warehouse-workers (i know it's the same thing, but it's just for convenience purposes)
         public async Task<IActionResult> IndexWorker()
         {
             var cabinets = await _context.PaternosterCabinets
@@ -55,57 +58,16 @@ namespace RoboStock.Controllers
             return View(cabinets);
         }
 
-        // GET: Paternosters/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var paternoster = await _context.PaternosterCabinets
-                .Include(p => p.Report)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (paternoster == null)
-            {
-                return NotFound();
-            }
-
-            return View(paternoster);
-        }
-
         // GET: Paternosters/Create
+        // Opens the form to create a new cabinet and loads the next suggested location letter into the input bar
         public IActionResult Create()
         {
             ViewBag.SuggestedLetter = GenerateNextLetterAsync().Result;
             return View();
         }
 
-        public async Task<string> GenerateNextPaternosterLocationAsync()
-        {
-            var existing = await _context.PaternosterCabinets
-                .Select(p => p.Location)
-                .ToListAsync();
-
-            char nextLetter = 'A';
-
-            if (existing.Any())
-            {
-                var usedLetters = existing
-                    .Where(loc => !string.IsNullOrWhiteSpace(loc))
-                    .Select(loc => loc.ToUpper()[0])
-                    .OrderBy(c => c)
-                    .ToList();
-
-                nextLetter = (char)(usedLetters.Last() + 1);
-            }
-
-            return nextLetter.ToString();
-        }
-
         // POST: Paternosters/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Creates a new cabinet from the filled in create-form + auto-generated the location to the suggested letter if not filled in
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Paternoster model)
@@ -127,6 +89,7 @@ namespace RoboStock.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // Generated the next letter for a new cabinet
         private async Task<string> GenerateNextLetterAsync()
         {
             var used = await _context.PaternosterCabinets
@@ -140,6 +103,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Paternosters/Edit/5
+        // Loads the selected cabinet for editing
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -158,8 +122,7 @@ namespace RoboStock.Controllers
         }
 
         // POST: Paternosters/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Updates cabinet with changed data
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Location,Capacity,ReportId")] Paternoster paternoster)
@@ -193,33 +156,22 @@ namespace RoboStock.Controllers
             return View(paternoster);
         }
 
-        // GET: Paternosters/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var paternoster = await _context.PaternosterCabinets
-                .Include(p => p.Report)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (paternoster == null)
-            {
-                return NotFound();
-            }
-
-            return View(paternoster);
-        }
-
         // POST: Paternosters/Delete/5
+        // Deletes selected cabinet by Id + if there are boxes, give a message that it is simply not possible (i know that the DBContext already does this, but it would either just... not do anything)
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var paternoster = await _context.PaternosterCabinets.FindAsync(id);
+            var paternoster = await _context.PaternosterCabinets
+                .Include(p => p.Boxes)
+                .FirstOrDefaultAsync(p => p.Id == id);
+            
             if (paternoster != null)
             {
                 _context.PaternosterCabinets.Remove(paternoster);
+            }
+            if (paternoster.Boxes != null && paternoster.Boxes.Any())
+            {
+                return BadRequest("Kast kan niet verwijderd worden omdat er nog boxen in staan.");
             }
 
             await _context.SaveChangesAsync();

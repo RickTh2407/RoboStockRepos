@@ -62,7 +62,7 @@
             });
         });
 
-        // Open modal on button click
+        // Open delete-modal on button click
         document.querySelectorAll('.deleteCabinetBtn').forEach(btn => {
             btn.addEventListener('click', e => {
                 e.stopPropagation();
@@ -80,8 +80,12 @@
         document.getElementById('confirmDelBtn').addEventListener('click', async () => {
             if (!cabinetIdToDelete) return;
                   const res = await fetch(`/Paternosters/Delete/${cabinetIdToDelete}`, { method: 'POST' });
-            if (res.ok) location.reload();
-            else alert('Verwijderen mislukt.');
+            if (res.ok) { 
+                location.reload();
+            }else {
+                const msg = await res.text();
+                alert(msg || 'Verwijderen mislukt.');
+            }
         });
 
         // Cancel delete

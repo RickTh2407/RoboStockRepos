@@ -16,10 +16,12 @@ namespace RoboStock.Controllers
 
         public ComponentsController(RoboStockDB context)
         {
+            // Dependency injection
             _context = context;
         }
 
         // GET: Components
+
         public async Task<IActionResult> Index()
         {
             var roboStockDB = _context.Components;
@@ -28,7 +30,8 @@ namespace RoboStock.Controllers
             return View(await roboStockDB.ToListAsync());
         }
 
-        // GET: Components/
+        // GET: Components/GetComponentDetails
+        // Returns specific component data used in modals
         public async Task<IActionResult> GetComponentDetails(int id)
         {
             var component = await _context.Components
@@ -84,6 +87,8 @@ namespace RoboStock.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // GET: Components/GetTypesByCategory
+        // Returns a JSON list of component types belonging to the associated category (it's hard to use a list for a list item, so i had to go with Json dictionaries)
         [HttpGet]
         public async Task<IActionResult> GetTypesByCategory(string category)
         {
@@ -96,6 +101,8 @@ namespace RoboStock.Controllers
             return Json(types);
         }
 
+        // POST: Components/AddCategory
+        // Creates a new category
         public async Task<IActionResult> AddCategory([FromBody] string category)
         {
             if (string.IsNullOrWhiteSpace(category))
@@ -117,6 +124,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
+        //POST: Components/AddType
+        //Adds a new type to an existing category
         [HttpPost]
         public async Task<IActionResult> AddType([FromBody] dynamic data)
         {
@@ -142,8 +151,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
-
-        //Dataloader for the modal to load
+        // GET: Components/LoadData
+        // Loads categories and types for dropdowns within modals (Yes, i wanted to try something fancy)
         private async Task LoadData(Component? component = null)
         {
             ViewBag.Categories = await _context.Components
@@ -159,10 +168,13 @@ namespace RoboStock.Controllers
                 .ToListAsync();
         }
 
+        // POST: Components/CreateComponentModal
+        // Adds new component to form within modal
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateComponentModal(Component model)
         {
+            //fallback to LoadData
             if (!ModelState.IsValid)
             {
                 await LoadData();
@@ -175,8 +187,8 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
-
         // GET: Components/Edit/5
+        // Opens the edit view + dropdown data will be loaded
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -189,8 +201,7 @@ namespace RoboStock.Controllers
         }
 
         // POST: Components/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Updates a component's category, type or amount (Sidenote: Amount is practicly automatic and is only meant for "whoops, i stole a screw" (typical ADHD) or if something didn't save)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Category,Type,Amount")] Component component)
@@ -218,19 +229,8 @@ namespace RoboStock.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Components/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null) return NotFound();
-
-            var component = await _context.Components
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (component == null) return NotFound();
-
-            return View(component);
-        }
-
         // POST: Components/Delete/5
+        // Removes a component by Id
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

@@ -2,6 +2,7 @@
 @inject IHttpContextAccessor HttpContextAccessor
 @{
     ViewData["Title"] = "Settings";
+    <!-- Cookie data -->
     var user = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
     var accessLevel = HttpContextAccessor.HttpContext?.Session.GetString("AccessLevel");
     bool isLoggedIn = !string.IsNullOrEmpty(user);

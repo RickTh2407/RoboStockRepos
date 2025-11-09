@@ -93,7 +93,9 @@
             const data = await res.json();
 
             const footer = document.getElementById('details-footer');
-            footer.innerHTML = ""; // clear previous buttons just in case
+            
+            // clear previous buttons just in case
+            footer.innerHTML = ""; 
 
         if (data.accessLevel === "Administrator") {
             if (data.status === "Aangevraagd") {

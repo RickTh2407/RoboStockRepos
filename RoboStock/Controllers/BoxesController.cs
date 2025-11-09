@@ -16,10 +16,13 @@ namespace RoboStock.Controllers
 
         public BoxesController(RoboStockDB context)
         {
+            // Dependency injection
             _context = context;
         }
 
         // GET: Boxes for admins
+        // Display all boxes per cabinet
+        // Also collects all data from boxes like categories, cabinet info and next free positions (this for new boxes)
         public async Task<IActionResult> Index(int? paternosterId)
         {
             var query = _context.Boxes
@@ -60,6 +63,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Boxes for workers
+        // Returns same data as Index(), but with a simplified interface without action buttons
         public async Task<IActionResult> IndexWorker(int? paternosterId)
         {
             var query = _context.Boxes
@@ -89,14 +93,12 @@ namespace RoboStock.Controllers
             ViewBag.Categories = Component.CategoryListed() ?? new List<string>();
             ViewBag.Types = Component.TypeListed ?? new List<string>();
 
-            Console.WriteLine($"[IndexWorker] Found {boxes.Count} boxes for Paternoster {paternosterId}");
-
             return View(boxes);
         }
 
         // POST: Boxes/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Creates a new box via a modal and creates a new component if needed + checks for a duplcate position number and makes sure that components are linked
+        // + saves to the database
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateModal(Box box)
@@ -120,7 +122,7 @@ namespace RoboStock.Controllers
             if (exists)
                 return BadRequest("Deze positie bestaat al in deze kast.");
 
-            // Component logic
+            // Component implementation
             var component = await _context.Components
                 .FirstOrDefaultAsync(c => c.Category == box.Component.Category &&
                                             c.Type == box.Component.Type);
@@ -148,6 +150,7 @@ namespace RoboStock.Controllers
             return Ok();
         }
 
+        // Checks if the cabinet is full
         [HttpGet]
         public async Task<IActionResult> CanCreateBox()
         {
@@ -163,6 +166,7 @@ namespace RoboStock.Controllers
         }
 
         // GET: Boxes/Edit/5
+        // Loads the selected box with its components into a modal for editing.
         public async Task<IActionResult> EditModal(int? id)
         {
             var box = await _context.Boxes
@@ -175,66 +179,8 @@ namespace RoboStock.Controllers
             return PartialView("_EditPartial", box);
         }
 
-        // POST: Boxes/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Position,MaxCapacity,MinCapacity,ComponentId,PaternosterId,ReportId")] Box box)
-        {
-            if (id != box.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(box);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!BoxExists(box.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", box.ComponentId);
-            ViewData["PaternosterId"] = new SelectList(_context.PaternosterCabinets, "Id", "Location", box.PaternosterId);
-            ViewData["ReportId"] = new SelectList(_context.Reports, "Id", "Type", box.ReportId);
-            return View(box);
-        }
-
-        // GET: Boxes/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var box = await _context.Boxes
-                .Include(b => b.Component)
-                .Include(b => b.Paternoster)
-                .Include(b => b.Report)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (box == null)
-            {
-                return NotFound();
-            }
-
-            return View(box);
-        }
-
         // POST: Boxes/Delete/5
+        // Removes the box from the database by its ID
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
