@@ -113,7 +113,7 @@ namespace RoboStock.Controllers
         public async Task<IActionResult> MarkAsOrdered(int id)
         {
             var reservation = await _context.Reservations
-                .Where(r => r.OrderId == id)
+                .Where(r => r.Id == id)
                 .ToListAsync();
 
             foreach (var r in reservation)
@@ -129,7 +129,7 @@ namespace RoboStock.Controllers
         public async Task<IActionResult> MarkAsArrived(int id)
         {
             var reservation = await _context.Reservations
-                .Where(r => r.OrderId == id)
+                .Where(r => r.Id == id)
                 .ToListAsync();
 
             foreach (var r in reservation)
@@ -146,7 +146,7 @@ namespace RoboStock.Controllers
         {
             var reservation = await _context.Reservations
                 .Include(r => r.Component)
-                .Where(r => r.OrderId == id)
+                .Where(r => r.Id == id)
                 .ToListAsync();
 
             foreach (var r in reservation)
@@ -162,23 +162,6 @@ namespace RoboStock.Controllers
 
             await _context.SaveChangesAsync();
             return Ok();
-        }
-
-        // POST: Reservations/Create
-        // can be deleted??? ♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫♫????
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Amount,OrderId,ComponentId,Status")] Reservation reservation)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Add(reservation);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["ComponentId"] = new SelectList(_context.Components, "Id", "Name", reservation.ComponentId);
-            ViewData["OrderId"] = new SelectList(_context.Orders, "Id", "Status", reservation.OrderId);
-            return View(reservation);
         }
     }
 }

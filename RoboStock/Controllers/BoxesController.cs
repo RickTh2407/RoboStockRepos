@@ -42,6 +42,7 @@ namespace RoboStock.Controllers
                       .Select(p => p.Location)
                       .FirstOrDefaultAsync()
                 : null;
+
             ViewBag.MaxPosition = paternosterId.HasValue
                 ? await _context.PaternosterCabinets
                       .Where(p => p.Id == paternosterId)

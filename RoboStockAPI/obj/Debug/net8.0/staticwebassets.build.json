@@ -1,18 +1,6 @@
 {
   "Version": 1,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "Hash": "T87ClU4LmAP2y2384u+OeNmP0dPVdJsyG7g1nVjQLZM=",
-=======
-  "Hash": "KTRxd5W0xzWAVONyOpDYBj2fTchaYthj503ABWAtT24=",
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-  "Hash": "KTRxd5W0xzWAVONyOpDYBj2fTchaYthj503ABWAtT24=",
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-  "Hash": "KTRxd5W0xzWAVONyOpDYBj2fTchaYthj503ABWAtT24=",
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+  "Hash": "UoGTbouH61I3Ol831iWY970pRbPqvQmlxEo8qXiwyVE=",
   "Source": "RoboStockAPI",
   "BasePath": "_content/RoboStockAPI",
   "Mode": "Default",
@@ -4940,7 +4928,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 30 Sep 2025 14:40:46 GMT"
+          "Value": "Tue, 30 Sep 2025 14:40:48 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4985,7 +4973,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 30 Sep 2025 14:40:46 GMT"
+          "Value": "Tue, 30 Sep 2025 14:40:48 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5022,7 +5010,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5067,7 +5055,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5104,7 +5092,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5149,7 +5137,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6170,7 +6158,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6207,7 +6195,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6252,7 +6240,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6289,7 +6277,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6334,7 +6322,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6371,7 +6359,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6416,7 +6404,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6453,7 +6441,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6498,7 +6486,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6535,7 +6523,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6580,7 +6568,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6617,7 +6605,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6662,7 +6650,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6699,7 +6687,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6744,7 +6732,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6781,7 +6769,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6826,7 +6814,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6863,7 +6851,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6908,7 +6896,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6953,7 +6941,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6990,7 +6978,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7027,7 +7015,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7072,7 +7060,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7109,7 +7097,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7154,7 +7142,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7191,7 +7179,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7236,7 +7224,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7273,7 +7261,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7318,7 +7306,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7355,7 +7343,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7392,7 +7380,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7429,7 +7417,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7474,7 +7462,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7519,7 +7507,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7564,7 +7552,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7609,7 +7597,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7646,7 +7634,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7691,7 +7679,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7728,7 +7716,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7765,7 +7753,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7802,7 +7790,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7847,7 +7835,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7892,7 +7880,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7937,7 +7925,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7974,7 +7962,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8019,7 +8007,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8056,7 +8044,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8093,7 +8081,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8130,7 +8118,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8175,7 +8163,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8220,7 +8208,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8257,7 +8245,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8302,7 +8290,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8339,7 +8327,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8384,7 +8372,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8421,7 +8409,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8458,7 +8446,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8503,7 +8491,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8548,7 +8536,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8585,7 +8573,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8630,7 +8618,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8667,7 +8655,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8704,7 +8692,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8749,7 +8737,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8786,7 +8774,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8831,7 +8819,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8876,7 +8864,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8913,7 +8901,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8958,7 +8946,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8995,7 +8983,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9040,7 +9028,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9085,7 +9073,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9122,7 +9110,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9167,7 +9155,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9204,7 +9192,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9241,7 +9229,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9286,7 +9274,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9323,7 +9311,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9368,7 +9356,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9405,7 +9393,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9442,7 +9430,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9487,7 +9475,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9532,7 +9520,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9569,7 +9557,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9614,7 +9602,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9651,7 +9639,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9688,7 +9676,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9725,7 +9713,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9770,7 +9758,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9815,7 +9803,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9860,7 +9848,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9897,7 +9885,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9942,7 +9930,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -9987,7 +9975,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10024,7 +10012,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10069,7 +10057,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10114,7 +10102,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10151,7 +10139,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10188,7 +10176,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10233,7 +10221,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10270,7 +10258,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10315,7 +10303,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10352,7 +10340,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10397,7 +10385,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10434,7 +10422,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10471,7 +10459,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10516,7 +10504,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10553,7 +10541,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10598,7 +10586,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10635,7 +10623,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10680,7 +10668,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10725,7 +10713,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10762,7 +10750,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10807,7 +10795,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10844,7 +10832,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10889,7 +10877,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 14 Sep 2025 21:53:11 GMT"
+          "Value": "Wed, 05 Nov 2025 20:43:25 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10926,19 +10914,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-          "Value": "Wed, 05 Nov 2025 19:30:41 GMT"
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+          "Value": "Thu, 13 Nov 2025 00:21:49 GMT"
         }
       ],
       "EndpointProperties": [
@@ -10975,19 +10951,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-          "Value": "Wed, 05 Nov 2025 19:30:41 GMT"
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:54 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+          "Value": "Thu, 13 Nov 2025 00:21:49 GMT"
         }
       ],
       "EndpointProperties": [
@@ -11032,19 +10996,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-          "Value": "Wed, 05 Nov 2025 19:30:42 GMT"
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+          "Value": "Thu, 13 Nov 2025 00:21:51 GMT"
         },
         {
           "Name": "Link",
@@ -11093,19 +11045,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-          "Value": "Wed, 05 Nov 2025 19:30:42 GMT"
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
-=======
-          "Value": "Thu, 09 Oct 2025 14:51:56 GMT"
->>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+          "Value": "Thu, 13 Nov 2025 00:21:51 GMT"
         },
         {
           "Name": "Link",

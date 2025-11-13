@@ -13,13 +13,12 @@ namespace RoboStock.Models
         
         [ForeignKey("Order")]
         public int OrderId { get; set; }
-        [NotMapped]
         public Order Order { get; set; }
         
         [ForeignKey("Component")]
         public int ComponentId { get; set; }
-        [NotMapped]
         public Component Component { get; set; }
+
         public string Status { get; set; } = "Aangevraagd";
 
         public static List<string> StatusList()

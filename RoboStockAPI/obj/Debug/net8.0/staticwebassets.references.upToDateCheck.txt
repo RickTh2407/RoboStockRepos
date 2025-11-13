@@ -49,3 +49,8 @@ C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticweba
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
 =======
 >>>>>>> parent of 0cfd0e1 (Admin and worker side functioning (mostly))
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\rickt\source\repos\RoboStockRepos\RoboStock\obj\Debug\net8.0\staticwebassets.build.json
