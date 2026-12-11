@@ -1,2 +1,2 @@
 # RoboStockRepos
- Schoolproject: B2C2-2024: Web Applications 2025
+Web applications for a warehouse robot-arm system (2025)
